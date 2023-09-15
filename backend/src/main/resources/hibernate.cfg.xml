@@ -1,0 +1,31 @@
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+        <!-- JDBC Database connection settings -->
+        <property name="connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="connection.url">jdbc:mysql://localhost:3306/certivide?useUnicode=true&amp;characterEncoding=UTF-8?serverTimezone=GMT%2B8</property>
+        <property name="connection.username">jasper</property>
+        <property name="connection.password">123456</property>
+
+        <!--C3P0-->
+        <property name="hibernate.c3p0.acquire_increment">10</property>
+        <property name="hibernate.c3p0.idle_test_period">10000</property>
+        <property name="hibernate.c3p0.timeout">5000</property>
+        <property name="hibernate.c3p0.max_size">30</property>
+        <property name="hibernate.c3p0.max_statements">10</property>
+
+        <!--Mysql database-->
+        <property name="dialect">org.hibernate.dialect.MySQLDialect</property>
+
+        <!--print SQL-->
+        <property name="show_sql">true</property>
+
+        <!--format SQL-->
+        <property name="format_sql">true</property>
+
+
+    </session-factory>
+</hibernate-configuration>
