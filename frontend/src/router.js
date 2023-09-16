@@ -1,0 +1,26 @@
+import Vue from 'vue'
+import Router from 'vue-router'
+
+import ElementUI from 'element-ui';
+import 'element-ui/lib/theme-chalk/index.css';
+//import { component } from 'vue/types/umd';
+//import { component } from 'vue/types/umd';
+
+Vue.use(ElementUI);
+Vue.use(Router)
+
+export default new Router({
+  routes: [
+    {
+      path: '/home',
+      component: () => import('@/view/MainPage/Home.vue'),
+      meta: {
+        keepAlive: true    //true为需要缓存，false为不需要缓存（不需要的也可以不加）
+      },
+    },
+    {
+      path: '/',
+      redirect: '/home'
+    },
+  ]
+})

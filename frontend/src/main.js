@@ -1,0 +1,40 @@
+import Vue from 'vue'
+import App from './App';
+
+import router from './router.js';
+import store from './store.js';
+
+import axios from 'axios'
+import VueAxios from 'vue-axios'
+import Vuex from 'vuex'
+
+import bcrypt from 'bcryptjs';
+
+
+import './assets/style/global.css'
+
+router.beforeEach((to, from, next) => {
+  if (to.path === '/profile') {
+    let token = store.getters.getToken
+    if (!token) {
+      next('/signIn')
+    }
+  }
+  next()
+})
+Vue.config.productionTip = false
+Vue.use(bcrypt)
+Vue.use(VueAxios, axios);
+Vue.use(Vuex)
+
+new Vue
+  (
+    {
+      router,  // es6语法，相当于router:router,
+      store,
+      render: h => h(App)
+    }
+  ).$mount('#app')
+
+
+/*global value */
