@@ -2,19 +2,21 @@
 
 ## How to use github:
 
-0.clone:
+### 0.clone:
 `git clone https://github.sydney.edu.au/jyon5793/ELEC5619_Group52_Assignment2.git`
 
-0.set account
+### 0.set account
 ```
 git config --global user.email "your Unikey@uni.sydney.edu.au"
 git config --global user.name "your name"
 ```
 
-1.pull
+### 1.pull
+Please make sure to pull update code before starting your work EVERYTIME.
+
 `git pull`
 
-2.push
+### 2.push
 ```
 $ git add .
 # Adds the file to your local repository and stages it for commit. 
