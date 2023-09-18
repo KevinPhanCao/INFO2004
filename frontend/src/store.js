@@ -8,10 +8,9 @@ Vue.use(Vuex)
 // 存储所有数据的状态
 const state = {
     isLogin: false,
-    token: '',
+    token: '', //登陆状态
     email: '',
     id: '',
-    trolley: new Array(),
     totalPrice: 0
 }
 
@@ -28,19 +27,6 @@ const getters = {
     getId(state) {
         return state.id
     },
-    getTrolley(state) {
-        return state.trolley
-    },
-    getPrice(state) {
-        /*更新价格 */
-        let sum = 0
-        for (var key in state.trolley) {
-            console.log(state.trolley[key].value.price)
-            console.log(state.trolley[key].value.quantity)
-            sum += state.trolley[key].value.price * state.trolley[key].value.quantity
-        }
-        return sum
-    }
 }
 
 //唯一修改本地值的方法（同步阻塞）
@@ -62,25 +48,6 @@ const mutations = {
     $_setId(state, data) {
         state.id = data
     },
-    /*key是id，value是{title,price,quantity} */
-    $_addItem(state, data) {
-        if (state.trolley[data.key]) {
-            data.value.quantity += state.trolley[data.key].value.quantity
-            state.trolley[data.key] = data
-        } else {
-            state.trolley[data.key] = data
-        }
-    },
-    $_modifyItem(state, data) {
-        if (data.value.quantity > 0) {
-            state.trolley[data.key].value.quantity = data.value.quantity
-        } else {
-            delete state.trolley[data.key]
-        }
-    },
-    $_resetTrolley(state) {
-        state.trolley = new Array()
-    }
 
 }
 

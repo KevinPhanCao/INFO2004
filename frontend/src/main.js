@@ -13,8 +13,9 @@ import bcrypt from 'bcryptjs';
 
 import './assets/style/global.css'
 
-router.beforeEach((to, from, next) => {
-  if (to.path === '/profile') {
+/*router.beforeEach((to, from, next) => {
+  //guard
+    if (to.path === '/profile') {
     let token = store.getters.getToken
     if (!token) {
       next('/signIn')
@@ -22,6 +23,8 @@ router.beforeEach((to, from, next) => {
   }
   next()
 })
+*/
+
 Vue.config.productionTip = false
 Vue.use(bcrypt)
 Vue.use(VueAxios, axios);
