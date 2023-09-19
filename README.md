@@ -11,12 +11,12 @@ git config --global user.email "your Unikey@uni.sydney.edu.au"
 git config --global user.name "your name"
 ```
 
-### 1.pull
+### 1.pull (or use IDE)
 Please make sure to pull update code before starting your work EVERYTIME.
 
 `git pull`
 
-### 2.push
+### 2.push (or use IDE)
 ```
 $ git add .
 # Adds the file to your local repository and stages it for commit. 
