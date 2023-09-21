@@ -21,6 +21,9 @@ export function checkPass1(password) {
     if (!reg_number.test(password)) {
         return 'miss_number'
     }
+    if (!reg_uppercase.test(password)&&!reg_lowercase.test(password)) {
+        return 'miss_alphabet'
+    }
     if (!reg_uppercase.test(password)) {
         return 'miss_uppercase'
     }

@@ -22,5 +22,21 @@ export default new Router({
       path: '/',
       redirect: '/home'
     },
+    {
+      path: '/login',
+        component: () => import('@/view/LoginPage/SignIn.vue')
+    },
+    {
+      path: '/signUp',
+      component: () => import('@/view/LoginPage/SignUp.vue')
+    },
+    {
+      path: '/resetPassword',
+      component: () => import('@/view/LoginPage/ResetPassword.vue')
+    },
+    {
+      path: '/verify',
+      component: () => import('@/view/LoginPage/Verify.vue')
+    },
   ]
 })
