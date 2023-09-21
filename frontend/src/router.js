@@ -10,33 +10,33 @@ Vue.use(ElementUI);
 Vue.use(Router)
 
 export default new Router({
-  routes: [
-    {
-      path: '/home',
-      component: () => import('@/view/MainPage/Home.vue'),
-      meta: {
-        keepAlive: true    //true为需要缓存，false为不需要缓存（不需要的也可以不加）
-      },
-    },
-    {
-      path: '/',
-      redirect: '/home'
-    },
-    {
-      path: '/login',
-        component: () => import('@/view/LoginPage/SignIn.vue')
-    },
-    {
-      path: '/signUp',
-      component: () => import('@/view/LoginPage/SignUp.vue')
-    },
-    {
-      path: '/resetPassword',
-      component: () => import('@/view/LoginPage/ResetPassword.vue')
-    },
-    {
-      path: '/verify',
-      component: () => import('@/view/LoginPage/Verify.vue')
-    },
-  ]
+    routes: [
+        {
+            path: '/home',
+            component: () => import('@/view/MainPage/Home.vue'),
+            meta: {
+                keepAlive: true    //true为需要缓存，false为不需要缓存（不需要的也可以不加）
+            },
+        },
+        {
+            path: '/',
+            redirect: '/home'
+        },
+        {
+            path: '/login',
+            component: () => import('@/view/LoginPage/SignIn.vue')
+        },
+        {
+            path: '/signUp',
+            component: () => import('@/view/LoginPage/SignUp.vue')
+        },
+        {
+            path: '/resetPassword',
+            component: () => import('@/view/LoginPage/ResetPassword.vue')
+        },
+        {
+            path: '/verify',
+            component: () => import('@/view/LoginPage/Verify.vue')
+        },
+    ]
 })
