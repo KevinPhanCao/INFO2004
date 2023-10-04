@@ -3,15 +3,15 @@ import axios from "axios";
 import store from '@/store.js';
 
 const instance = axios.create({
-    baseURL: 'http://localhost:3000/',
+    baseURL: 'http://localhost:8080/',
 });
 
 // 添加请求拦截器(前端->后端)
 instance.interceptors.request.use(function (config) {
-    // 在发送请求之前做些什么(判断用户是否是登陆状态）
+    /* 在发送请求之前做些什么(判断用户是否是登陆状态）*/
     const token = store.state.token;
     console.log(token)
-    token && (config.headers.Authorization = token);
+    /* token && (config.headers.Authorization = token);*/
     return config
 }, function (error) {
     // 对请求错误做些什么
