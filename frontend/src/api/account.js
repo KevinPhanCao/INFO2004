@@ -1,0 +1,61 @@
+/*存储所有和登录注册相关的接口*/
+import request from '@/utils/request'
+
+//login
+export function submitLogin(data) {
+    return request({
+        url: '/account/signIn',
+        method: 'post',
+        data
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
+
+//signUp
+export function submitSignUp(data) {
+    return request({
+        url: '/account/verify',
+        method: 'post',
+        data
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
+
+//verify_email
+export function verifyEmail(data) {
+    return request({
+        url: '/account/verify_reset',
+        method: 'post',
+        data
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
+
+//返回token供后台注册
+export function returnToken4SignUp(params) {
+    return request({
+        url: '/account/signUp',
+        params
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
+
+//重置密码
+export function resetPass(data) {
+    return request({
+        url: '/account/reset',
+        method: 'post',
+        data
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
