@@ -22,6 +22,7 @@ export default new Router({
             path: '/',
             redirect: '/home'
         },
+
         {
             path: '/login',
             component: () => import('@/view/LoginPage/SignIn.vue')
@@ -38,5 +39,15 @@ export default new Router({
             path: '/verify',
             component: () => import('@/view/LoginPage/Verify.vue')
         },
+        {
+            path: '/profile',
+            component: () => import('@/view/ProfilePage/profile.vue')
+        },
+        {
+            path: '/chat',
+            component: () => import('@/view/ProfilePage/chat.vue')
+        },
+        
+        
     ]
 })
