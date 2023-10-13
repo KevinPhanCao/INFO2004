@@ -1,11 +1,9 @@
 <template>
 <div class = "screen">
-  
   <!--index bar-->
-
   <div class = "index-bar">
+
       <div class ="container">
-        
         <div class="items">
           <router-link to="/home" class="link">
             <i class="el-icon-house"/>
@@ -15,8 +13,8 @@
           <i class="el-icon-bell"/>
           </router-link>
         </div>
-      </div>
 
+      </div>
   </div>
 
   <!--side bar -->
@@ -24,7 +22,7 @@
       <el-menu class="menu">
         <el-menu-item index="1">
 
-          <router-link to="/">
+          <router-link to="/profile">
             <i class="el-icon-edit"></i>
             <span> Edit Profile </span>
           </router-link>
@@ -32,7 +30,7 @@
         </el-menu-item>
         
         <el-menu-item index="2">
-          <router-link to="/">
+          <router-link to="/notification">
           <i class="el-icon-bell"></i>
           <span> Noticification </span>
           </router-link>
@@ -46,19 +44,16 @@
         </el-menu-item>
 
         <el-menu-item index="4">
-          <router-link to="/">
+          <router-link to="/chat">
           <i class="el-icon-question"></i>
           <span>  Help </span>
           </router-link>
         </el-menu-item>
       </el-menu>
-
   </div>
 
 <!--Main -->
-
 <div class="main">
-
   <div class="content">
     <div class="edit">
     Edit Profile
@@ -70,14 +65,14 @@
         <el-col :span="6">
         <el-form ref="form" >
         <el-form-item>First Name
-        <el-input></el-input>
+        <el-input type="text"></el-input>
         </el-form-item>
         </el-form>
         </el-col>
         <el-col :span="6">
         <el-form ref="form" >
         <el-form-item>Last Name
-        <el-input></el-input>
+        <el-input type="text"></el-input>
         </el-form-item>
         </el-form>
         </el-col>
@@ -86,7 +81,7 @@
           <el-col :span="12"> 
           <el-form ref="form">
             <el-form-item >Email
-            <el-input></el-input>
+            <el-input type="text"></el-input>
             </el-form-item>
             </el-form>
             </el-col>
@@ -95,7 +90,7 @@
           <el-col :span="12"> 
           <el-form ref="form">
             <el-form-item >Address
-            <el-input></el-input>
+            <el-input type="text"></el-input>
             </el-form-item>
             </el-form>
             </el-col>
@@ -104,7 +99,7 @@
           <el-col :span="12"> 
           <el-form ref="form">
             <el-form-item >Contact Number
-            <el-input></el-input>
+            <el-input type="number"></el-input>
             </el-form-item>
             </el-form>
             </el-col>
@@ -113,7 +108,7 @@
           <el-col :span="12"> 
           <el-form ref="form">
             <el-form-item >Password
-            <el-input></el-input>
+            <el-input type="password"></el-input>
             </el-form-item>
             </el-form>
             </el-col>
@@ -170,7 +165,6 @@ export default {
   overflow: hidden;
 }
 
-
 .container{
     width: 100%;
     height: 100%;
@@ -179,11 +173,9 @@ export default {
 .container .items{
   font-size: 30px;
   display: grid;
-  gap: 40px;
+  gap: 10px;
   padding-top: 100px;
-  allign-items: center;
   justify-content: center;
-
 }
 .container .items .link{
   color: #fe8025;
