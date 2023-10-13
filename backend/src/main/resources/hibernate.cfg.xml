@@ -6,9 +6,9 @@
     <session-factory>
         <!-- JDBC Database connection settings -->
         <property name="connection.driver_class">com.mysql.cj.jdbc.Driver</property>
-        <property name="connection.url">jdbc:mysql://localhost:3306/certivide?useUnicode=true&amp;characterEncoding=UTF-8?serverTimezone=GMT%2B8</property>
-        <property name="connection.username">jasper</property>
-        <property name="connection.password">123456</property>
+        <property name="connection.url">jdbc:mysql://34.87.243.24:3306/master_database?useUnicode=true&amp;characterEncoding=UTF-8?serverTimezone=GMT%2B8</property>
+        <property name="connection.username">ELEC5619</property>
+        <property name="connection.password">ELEC5619</property>
 
         <!--C3P0-->
         <property name="hibernate.c3p0.acquire_increment">10</property>
