@@ -3,7 +3,6 @@
     <!--左侧-->
     <!--left-->
     <div class="left_container">
-      <img src="@/assets/images/LoginPage/banner.png">
     </div>
     <!--右侧-->
     <!--right-->
@@ -205,7 +204,7 @@ export default {
                 } else {
                   /*error*/
                   console.log(res.msg)
-                  if (res.msg.indexOf("email") != '-1') {
+                  if (res.msg.indexOf("email") != '-1') { //如果后端返回的错误信息里有email，以下类推
                     this.errorMsg.mailErrorMsg = 'Unverified email address'
                   }
                   if (res.msg.indexOf("user") != '-1') {

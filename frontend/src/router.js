@@ -38,5 +38,9 @@ export default new Router({
             path: '/verify',
             component: () => import('@/view/LoginPage/Verify.vue')
         },
+        {
+            path: '/navigation',
+            component: () => import('@/components/NavigationBarLight.vue')
+        },
     ]
 })
