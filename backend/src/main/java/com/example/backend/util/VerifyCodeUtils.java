@@ -38,7 +38,7 @@ public class VerifyCodeUtils {
         g.fillRect(1, 1, width - 1, height - 1);
         g.setColor(new Color(102, 102, 102));
         g.drawRect(0, 0, width - 1, height - 1);
-        g.setFont(new Font("宋体", Font.PLAIN, 21));
+        g.setFont(new Font("Serif", Font.PLAIN, 21));
 
         g.setColor(getRandColor(160, 200));
 

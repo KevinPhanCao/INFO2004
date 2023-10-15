@@ -23,7 +23,7 @@ public class CertivideAuthenticationFailureHandler implements AuthenticationFail
     @Override
     public void onAuthenticationFailure(HttpServletRequest request, HttpServletResponse response,
             AuthenticationException exception) throws IOException, ServletException {
-        response.setStatus(HttpServletResponse.SC_OK); // 调用sendError之后就不能再写了，所以要用setStatus
+        response.setStatus(HttpServletResponse.SC_OK);
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         logger.error("", exception);
         RestResult<?> result = new RestResult<>(ErrorEnum.AUTHENTICATION_FAILED.getCode(), exception.getMessage());
