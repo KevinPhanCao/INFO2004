@@ -1,24 +1,64 @@
 package com.example.backend.entity;
 
-import lombok.Data;
-
+import javax.persistence.Column;
+import javax.persistence.Convert;
+import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import java.io.Serializable;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.Table;
 
-@Data
-public class Participation implements Serializable {
+import com.example.backend.constant.ParticipationStatus;
+import com.example.backend.entity.converter.ParticipationStatusConverter;
+
+@Table(name = "participation")
+@Entity
+public class Participation {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
     private Long id;
+    @Column(name = "status")
+    @Convert(converter = ParticipationStatusConverter.class)
+    private ParticipationStatus status;
+    @JoinColumn(name = "user_id")
+    @ManyToOne
+    private User user;
+    @JoinColumn(name = "event_id")
+    @ManyToOne
+    private Event event;
 
-    //pending , confirmation, confirmed, canceled, finished
-    private String status;
+    public Long getId() {
+        return id;
+    }
 
-    private Long userId;
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    private Long eventId;
+    public ParticipationStatus getStatus() {
+        return status;
+    }
 
+    public void setStatus(ParticipationStatus status) {
+        this.status = status;
+    }
 
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public Event getEvent() {
+        return event;
+    }
+
+    public void setEvent(Event event) {
+        this.event = event;
+    }
 }
