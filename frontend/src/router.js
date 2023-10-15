@@ -42,15 +42,5 @@ export default new Router({
             path: '/navigation',
             component: () => import('@/components/NavigationBarLight.vue')
         },
-        {
-            path: '/profile',
-            component: () => import('@/view/ProfilePage/profile.vue')
-        },
-        {
-            path: '/chat',
-            component: () => import('@/view/ProfilePage/chat.vue')
-        },
-
-
     ]
 })
