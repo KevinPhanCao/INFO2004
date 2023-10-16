@@ -1,0 +1,40 @@
+package com.example.backend.controller;
+
+import javax.validation.Valid;
+
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.backend.controller.model.UserSignupRequestVO;
+import com.example.backend.entity.User;
+import com.example.backend.service.OrganizationService;
+import com.example.backend.service.RoleService;
+import com.example.backend.service.UserService;
+
+@RestController
+@RequestMapping("/user")
+public class UserController {
+    @Autowired
+    private UserService userService;
+    @Autowired
+    private OrganizationService organizationService;
+    @Autowired
+    private RoleService roleService;
+
+    @PostMapping("/signup")
+    public void signup(@Valid @RequestBody UserSignupRequestVO requestVO) {
+        User user = new User();
+        BeanUtils.copyProperties(requestVO, user);
+        if (requestVO.getOrgId() != null) {
+            organizationService.findById(requestVO.getOrgId()).ifPresent(user::setOrganization);
+        }
+        if (requestVO.getRoleId() != null) {
+            roleService.findById(requestVO.getRoleId()).ifPresent(user::setRole);
+        }
+        userService.saveUser(user);
+    }
+}

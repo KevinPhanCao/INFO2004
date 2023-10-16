@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: backend-application
+  profiles:
+    active: dev
+  jpa:
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        implicit_naming_strategy: default
+  datasource:
+    url: jdbc:mysql://34.87.243.24:3306/master_database
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ELEC5619
+    password: ELEC5619
+    hikari:
+      minimum-idle: 1
+      maximum-pool-size: 10
+      idle-timeout: 60000
+  session:
+    timeout: 3600
+server:
+  forward-headers-strategy: framework
+  max-http-request-header-size: -1
+  servlet:
+    session:
+      cookie:
+        name: SESSION
+        max-age: -1

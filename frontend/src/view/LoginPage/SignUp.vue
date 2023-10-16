@@ -160,6 +160,7 @@ export default {
                     }
                   })
                 } else {
+                  //这里改成不跳转
                   console.log(res.msg)
                   this.$router.push({
                     path: '/verify',

@@ -1,0 +1,107 @@
+package com.example.backend.controller;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+
+import javax.validation.Valid;
+
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.backend.controller.model.CommentRequestVO;
+import com.example.backend.controller.model.CommentResponseVO;
+import com.example.backend.controller.model.EventRequestVO;
+import com.example.backend.controller.model.EventResponseVO;
+import com.example.backend.entity.Comment;
+import com.example.backend.entity.Event;
+import com.example.backend.security.user.User;
+import com.example.backend.service.CommentService;
+import com.example.backend.service.EventService;
+
+import io.swagger.v3.oas.annotations.Parameter;
+
+@RestController
+@RequestMapping("/event")
+public class EventController {
+    @Autowired
+    private EventService eventService;
+    @Autowired
+    private CommentService commentService;
+
+    @GetMapping("/events")
+    public Page<EventResponseVO> findAllEvents(@RequestParam String keyword, Pageable pageable) {
+        Page<Event> events = eventService.findByKeywordContainsOrderByStartTimeDesc(keyword, pageable);
+        return events.map(event -> {
+            EventResponseVO responseVO = new EventResponseVO();
+            BeanUtils.copyProperties(event, responseVO);
+            if (event.getCategory() != null) {
+                responseVO.setCategoryName(event.getCategory().getName());
+            }
+            return responseVO;
+        });
+    }
+
+    @PostMapping("/events")
+    public void createEvent(@Parameter(hidden = true) User user, @Valid @RequestBody EventRequestVO requestVO) {
+        Event event = new Event();
+        BeanUtils.copyProperties(requestVO, event);
+        event.setUser(user.getUser());
+        eventService.save(event);
+    }
+
+    @PutMapping("/events/{id}")
+    public void saveEvent(@PathVariable Long id, @Valid @RequestBody EventRequestVO requestVO) {
+        eventService.findById(id).ifPresent(event -> {
+            BeanUtils.copyProperties(requestVO, event);
+            eventService.save(event);
+        });
+    }
+
+    @DeleteMapping("/events/{id}")
+    public void deleteEvent(@PathVariable Long id) {
+        eventService.deleteById(id);
+    }
+
+    @GetMapping("/events/{id}/comments")
+    public List<CommentResponseVO> getComment(@PathVariable Long id) {
+        List<CommentResponseVO> responseVOs = new ArrayList<>();
+        eventService.findById(id).ifPresent(event -> {
+            Set<Comment> comments = event.getComments();
+            comments.forEach(comment -> {
+                CommentResponseVO responseVO = new CommentResponseVO();
+                BeanUtils.copyProperties(comment, responseVO);
+                responseVO.setEmail(comment.getUser().getEmail());
+                responseVO.setFirstName(comment.getUser().getFirstName());
+                responseVO.setLastName(comment.getUser().getLastName());
+                responseVOs.add(responseVO);
+            });
+        });
+        return responseVOs;
+    }
+
+    @PostMapping("/events/{id}/comments")
+    public void createComment(@Parameter(hidden = true) User user, @PathVariable Long id,
+            @Valid @RequestBody CommentRequestVO requestVO) {
+        eventService.findById(id).ifPresent(event -> {
+            Comment comment = new Comment();
+            BeanUtils.copyProperties(requestVO, comment);
+            comment.setTimestamp(LocalDateTime.now());
+            comment.setEvent(event);
+            comment.setUser(user.getUser());
+            commentService.save(comment);
+        });
+    }
+}
