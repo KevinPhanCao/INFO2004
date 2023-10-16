@@ -14,9 +14,11 @@ import javax.persistence.Table;
 
 import com.example.backend.constant.FeedbackType;
 import com.example.backend.entity.converter.FeedbackTypeConverter;
+import lombok.Data;
 
 @Table(name = "feedback")
 @Entity
+@Data
 public class Feedback {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -33,43 +35,4 @@ public class Feedback {
     @ManyToOne
     private User user;
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public FeedbackType getType() {
-        return type;
-    }
-
-    public void setType(FeedbackType type) {
-        this.type = type;
-    }
-
-    public String getContent() {
-        return content;
-    }
-
-    public void setContent(String content) {
-        this.content = content;
-    }
-
-    public LocalDateTime getTimestamp() {
-        return timestamp;
-    }
-
-    public void setTimestamp(LocalDateTime timestamp) {
-        this.timestamp = timestamp;
-    }
-
-    public User getUser() {
-        return user;
-    }
-
-    public void setUser(User user) {
-        this.user = user;
-    }
 }

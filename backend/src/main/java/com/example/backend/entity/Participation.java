@@ -12,9 +12,11 @@ import javax.persistence.Table;
 
 import com.example.backend.constant.ParticipationStatus;
 import com.example.backend.entity.converter.ParticipationStatusConverter;
+import lombok.Data;
 
 @Table(name = "participation")
 @Entity
+@Data
 public class Participation {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -30,35 +32,4 @@ public class Participation {
     @ManyToOne
     private Event event;
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public ParticipationStatus getStatus() {
-        return status;
-    }
-
-    public void setStatus(ParticipationStatus status) {
-        this.status = status;
-    }
-
-    public User getUser() {
-        return user;
-    }
-
-    public void setUser(User user) {
-        this.user = user;
-    }
-
-    public Event getEvent() {
-        return event;
-    }
-
-    public void setEvent(Event event) {
-        this.event = event;
-    }
 }

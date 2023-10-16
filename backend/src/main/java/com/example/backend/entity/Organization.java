@@ -10,10 +10,13 @@ import javax.persistence.Table;
 
 import com.example.backend.constant.OrganizationStatus;
 import com.example.backend.entity.converter.OrganizationStatusConverter;
+import lombok.Data;
 
 @Table(name = "organization")
 @Entity
+@Data
 public class Organization {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
@@ -28,43 +31,5 @@ public class Organization {
     @Convert(converter = OrganizationStatusConverter.class)
     private OrganizationStatus status;
 
-    public Long getId() {
-        return id;
-    }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
-
-    public OrganizationStatus getStatus() {
-        return status;
-    }
-
-    public void setStatus(OrganizationStatus status) {
-        this.status = status;
-    }
 }
