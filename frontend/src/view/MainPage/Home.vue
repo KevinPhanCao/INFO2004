@@ -61,9 +61,98 @@
         </el-carousel-item>
       </el-carousel>
     </div>
-    <!--寻找活动-->
+    <!--分割线-->
+    <!--div class="body_block img_hr">
+      <img src="@/assets/images/HomePage/hr.png">
+    </div-->
+    <!--最新活动-->
     <div class="body_block">
-      <h2 class="body_block_title">Find Events</h2>
+      <h2 class="body_block_title">Latest Events</h2>
+      <!--贴图页-->
+      <div class="latest_events">
+        <div class="latest_events_img left">
+          <img src="@/assets/images/HomePage/latest_events.png">
+        </div>
+        <!--内容页-->
+        <div class="latest_events_context left">
+          <el-collapse v-model="activeName" accordion>
+            <el-collapse-item title="音乐" name="1">
+              <div v-for="index in 3" class="latest_events_contexts_item">
+                <!--标题-->
+                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
+                <!--说明-->
+                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" >
+                  Leave the crowds behind as you enter the Sydney Opera House, then settle back for an evening of opera’s most beautiful music, at the Opera Gala Concert. Make this your most glamorous New Year ever.
+                </div>
+                <!--日期-->
+                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_date">
+                  31 DECEMBER 2023
+                </div>
+                <!--地点-->
+                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_info">
+                  <b>SYDNEY OPERA HOUSE</b>
+                </div>
+              </div>
+            </el-collapse-item>
+            <el-collapse-item title="美术" name="2">
+              <div v-for="index in 3" class="latest_events_contexts_item">
+                <!--标题-->
+                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
+                <!--说明-->
+                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" >
+                  Leave the crowds behind as you enter the Sydney Opera House, then settle back for an evening of opera’s most beautiful music, at the Opera Gala Concert. Make this your most glamorous New Year ever.
+                </div>
+                <!--日期-->
+                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_date">
+                  31 DECEMBER 2023
+                </div>
+                <!--地点-->
+                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_info">
+                  <b>SYDNEY OPERA HOUSE</b>
+                </div>
+              </div>
+            </el-collapse-item>
+            <el-collapse-item title="体育" name="3">
+              <div v-for="index in 3" class="latest_events_contexts_item">
+                <!--标题-->
+                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
+                <!--说明-->
+                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" >
+                  Leave the crowds behind as you enter the Sydney Opera House, then settle back for an evening of opera’s most beautiful music, at the Opera Gala Concert. Make this your most glamorous New Year ever.
+                </div>
+                <!--日期-->
+                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_date">
+                  31 DECEMBER 2023
+                </div>
+                <!--地点-->
+                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_info">
+                  <b>SYDNEY OPERA HOUSE</b>
+                </div>
+              </div>
+            </el-collapse-item>
+            <el-collapse-item title="教育" name="4">
+              <div v-for="index in 3" class="latest_events_contexts_item">
+                <!--标题-->
+                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
+                <!--说明-->
+                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" >
+                  Leave the crowds behind as you enter the Sydney Opera House, then settle back for an evening of opera’s most beautiful music, at the Opera Gala Concert. Make this your most glamorous New Year ever.
+                </div>
+                <!--日期-->
+                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_date">
+                  31 DECEMBER 2023
+                </div>
+                <!--地点-->
+                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_info">
+                  <b>SYDNEY OPERA HOUSE</b>
+                </div>
+              </div>
+            </el-collapse-item>
+          </el-collapse>
+        </div>
+      </div>
+
+
     </div>
     <!--发布活动-->
     <div class="body_block">
@@ -109,11 +198,9 @@
       </div>
 
     </div>
-
   </div>
   <!--header-->
   <div class="footer">
-
     <!--信息-->
     <div class="footer_list">
       <ul class="footer_logo">
@@ -296,15 +383,50 @@ export default {
   font-weight: bold;
   margin-top: 2px;
 }
+/*分割线*/
+.img_hr{
+  height: 130px;
+  overflow: hidden;
+  margin-left: 8%;
+  margin-right: 5%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  img{
+    width: 100%;
+  }
+}
+/*最新活动*/
+.latest_events{
+  height: 600px;
+  margin-left: 8%;
+  margin-top: 30px;
+  margin-bottom: 8%;
+}
 
-/*寻找活动*/
+.latest_events_img{
+  width: 30%;
+  height: 100%;
+  overflow: hidden;
+  img{
+    width: auto;
+    height: 100%;
+  }
+}
+
+.latest_events_context{
+  margin-left: 5%;
+  width: 60%;
+  height: 100%;
+}
 
 /*发布活动*/
 .publish_events{
   height: 300px;
   margin-left: 8%;
   margin-top: 30px;
-  margin-bottom: 5%;
+  margin-bottom: 6.5%;
 }
 /*文章导航*/
 .publish_events_guide{
