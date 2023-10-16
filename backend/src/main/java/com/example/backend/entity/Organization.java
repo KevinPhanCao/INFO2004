@@ -1,11 +1,14 @@
 package com.example.backend.entity;
 
+import java.sql.Blob;
+
 import javax.persistence.Column;
 import javax.persistence.Convert;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.Lob;
 import javax.persistence.Table;
 
 import com.example.backend.constant.OrganizationStatus;
@@ -27,6 +30,9 @@ public class Organization {
     @Column(name = "status")
     @Convert(converter = OrganizationStatusConverter.class)
     private OrganizationStatus status;
+    @Lob
+    @Column(name = "documentation", columnDefinition="BLOB")
+    private byte[] documentation;
 
     public Long getId() {
         return id;
@@ -66,5 +72,13 @@ public class Organization {
 
     public void setStatus(OrganizationStatus status) {
         this.status = status;
+    }
+
+    public byte[] getDocumentation() {
+        return documentation;
+    }
+
+    public void setDocumentation(byte[] documentation) {
+        this.documentation = documentation;
     }
 }
