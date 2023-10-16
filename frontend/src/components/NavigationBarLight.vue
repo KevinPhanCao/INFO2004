@@ -5,7 +5,7 @@
             <el-menu-item class="title"><img  src="@/assets/images/certivide.png" > </el-menu-item>
             <!--右边的功能栏-->
             <el-submenu index="6" class="right">
-              <template slot="title" class="multi-language-container"><img class="multi-language" src="@/assets/images/multi-language.png"></template>
+              <template slot="title" class="multi-language-container"><img class="multi-language" src="@/assets/images/icons/multi-language.png"></template>
               <el-menu-item index="2-1">English</el-menu-item>
               <el-menu-item index="2-2">简体中文</el-menu-item>
             </el-submenu>
