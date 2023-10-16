@@ -1,19 +1,27 @@
 package com.example.backend.controller;
 
 import java.io.IOException;
+import java.util.Optional;
+
+import javax.servlet.http.HttpServletResponse;
 
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.example.backend.annotation.RawResponse;
 import com.example.backend.constant.OrganizationStatus;
 import com.example.backend.controller.model.OrganizationResponseVO;
 import com.example.backend.entity.Organization;
@@ -31,7 +39,6 @@ public class OrganizationController {
     private OrganizationService organizationService;
 
     /**
-     *
      * @param user
      * @param file accecpt an official documentation of pdf format
      * @throws IOException
@@ -67,6 +74,18 @@ public class OrganizationController {
             BeanUtils.copyProperties(organization, responseVO);
         });
         return responseVO;
+    }
+
+    @RawResponse
+    @GetMapping(value = "/download/{id}", produces = MediaType.APPLICATION_OCTET_STREAM_VALUE)
+    public @ResponseBody Resource downloadDocumentation(@Parameter(hidden = true) HttpServletResponse response,
+            @PathVariable Long id) {
+        Optional<Organization> optional = organizationService.findById(id);
+        if (optional.isEmpty()) {
+            return null;
+        }
+        response.setHeader("Content-disposition", "attachment; filename=documentation.pdf");
+        return new ByteArrayResource(optional.get().getDocumentation());
     }
 
     @PostMapping("/review/{id}")
