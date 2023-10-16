@@ -8,7 +8,7 @@ import com.example.backend.entity.User;
 
 public interface UserService extends UserDetailsService {
 
-    User saveUser(User user);
+    void signup(User user);
 
     Optional<User> findById(Long id);
 }

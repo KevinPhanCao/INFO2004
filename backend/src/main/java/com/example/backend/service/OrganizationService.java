@@ -10,11 +10,11 @@ import com.example.backend.entity.User;
 
 public interface OrganizationService {
 
+    void signup(Organization organization, User user);
+
     Organization save(Organization organization);
 
     Optional<Organization> findById(Long id);
 
     Page<Organization> findAll(Pageable pageable);
-
-    void submitVerification(Organization organization, User user);
 }

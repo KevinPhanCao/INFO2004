@@ -13,6 +13,4 @@ public class UserSignupRequestVO {
     private String firstName;
     private String lastName;
     private String avatar;
-    private Long orgId;
-    private Long roleId; // student or institution
 }

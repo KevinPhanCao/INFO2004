@@ -8,9 +8,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.example.backend.constant.OrganizationStatus;
 import com.example.backend.entity.Organization;
 import com.example.backend.entity.User;
 import com.example.backend.repository.OrganizationRepository;
+import com.example.backend.repository.RoleRepository;
 import com.example.backend.repository.UserRepository;
 import com.example.backend.service.OrganizationService;
 
@@ -20,6 +22,18 @@ public class OrganizationServiceImpl implements OrganizationService {
     private OrganizationRepository organizationRepository;
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private RoleRepository roleRepository;
+
+    @Transactional
+    @Override
+    public void signup(Organization organization, User user) {
+        organization.setStatus(OrganizationStatus.NOT_AUTHENTICATED);
+        organization = organizationRepository.save(organization);
+        user.setOrganization(organization);
+        roleRepository.findByName("organization").ifPresent(user::setRole);
+        userRepository.save(user);
+    }
 
     @Override
     public Organization save(Organization organization) {
@@ -34,13 +48,5 @@ public class OrganizationServiceImpl implements OrganizationService {
     @Override
     public Page<Organization> findAll(Pageable pageable) {
         return organizationRepository.findAll(pageable);
-    }
-
-    @Transactional
-    @Override
-    public void submitVerification(Organization organization, User user) {
-        organization = organizationRepository.save(organization);
-        user.setOrganization(organization);
-        userRepository.save(user);
     }
 }
