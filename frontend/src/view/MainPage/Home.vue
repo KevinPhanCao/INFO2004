@@ -67,7 +67,10 @@
     </div-->
     <!--最新活动-->
     <div class="body_block">
-      <h2 class="body_block_title">Latest Events</h2>
+        <h2 class="body_block_title">Latest Events
+        <img class="latest_events_title_img" src="@/assets/images/icons/refresh.png">
+        </h2>
+
       <!--贴图页-->
       <div class="latest_events">
         <div class="latest_events_img left">
@@ -238,6 +241,8 @@ export default {
       searchForm: {
         event: '',
       },
+      /*控制最新活动的*/
+      activeName: '1'
     }
   },
   components: {
@@ -256,6 +261,7 @@ export default {
   background-repeat:no-repeat;
   background-size:100% auto;
   background-position: 100% 30%;
+  cursor: default;
 }
 /*-----------header-----------*/
 .header{
@@ -365,23 +371,34 @@ export default {
   margin-top: 5px;
   font-size: 0.8em;
   color: #575757;
+  cursor: pointer;
 }
 .TrendingEvents_item_txt_title{
   color: #ec467a;
   font-weight: bold;
   margin-top: 20px;
   font-size: 1em;
+  cursor: pointer;
+}
+.latest_events_title_img{
+  width: 20px;
+  height: 20px;
+  margin-left: 10px;
+  cursor: pointer;
 }
 .TrendingEvents_item_txt_text{
   max-height:100px;
   overflow: hidden;
+  cursor: pointer;
 }
 .TrendingEvents_item_txt_date{
   margin-top: 10px;
+  cursor: pointer;
 }
 .TrendingEvents_item_txt_info{
   font-weight: bold;
   margin-top: 2px;
+  cursor: pointer;
 }
 /*分割线*/
 .img_hr{
