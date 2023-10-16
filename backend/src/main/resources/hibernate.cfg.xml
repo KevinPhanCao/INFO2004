@@ -6,7 +6,7 @@
     <session-factory>
         <!-- JDBC Database connection settings -->
         <property name="connection.driver_class">com.mysql.cj.jdbc.Driver</property>
-        <property name="connection.url">jdbc:mysql://34.87.243.24:3306/master_database?useUnicode=true&amp;characterEncoding=UTF-8?serverTimezone=GMT%2B8</property>
+        <property name="connection.url">jdbc:mysql://34.87.243.24:3306/master_database?serverTimezone=GMT%2B8</property>
         <property name="connection.username">ELEC5619</property>
         <property name="connection.password">ELEC5619</property>
 
@@ -19,13 +19,15 @@
 
         <!--Mysql database-->
         <property name="dialect">org.hibernate.dialect.MySQLDialect</property>
-
         <!--print SQL-->
         <property name="show_sql">true</property>
-
         <!--format SQL-->
         <property name="format_sql">true</property>
+        <property name="hibernate.hbm2ddl.auto">update</property>
+        <!-- JPA 自动扫描实体类 -->
+        <property name="hibernate.archive.autodetection">class, hbm</property>
 
+        <mapping resource="com/example/backend/entity/User.hbm.xml"/>
 
     </session-factory>
 </hibernate-configuration>

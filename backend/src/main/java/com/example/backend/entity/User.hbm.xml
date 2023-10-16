@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="com.example.backend.entity.User" table="user">
+        <!--主键自增-->
+        <id name="id">
+            <generator class="identity" />
+        </id>
+        <!--属性映射-->
+        <property name="email"/>
+        <property name="password"/>
+
+        <!-- Add more properties for other fields as needed -->
+
+    </class>
+</hibernate-mapping>
