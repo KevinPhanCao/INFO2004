@@ -9,18 +9,11 @@ import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import org.springframework.http.MediaType;
 import org.springframework.security.web.session.InvalidSessionStrategy;
 import org.springframework.util.StringUtils;
 
-import com.example.backend.exception.ErrorEnum;
-import com.example.backend.http.RestResult;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 
 public class CertivideInvalidSessionStrategy implements InvalidSessionStrategy {
-    private static final ObjectMapper mapper = new ObjectMapper();
-    private static final RestResult<?> result = new RestResult<>(ErrorEnum.HTTP_UNAUTHORIZED);
     private final List<String> cookieNamesToClear;
 
     public CertivideInvalidSessionStrategy(String... cookieNamesToClear) {
@@ -39,8 +32,6 @@ public class CertivideInvalidSessionStrategy implements InvalidSessionStrategy {
             cookie.setSecure(request.isSecure());
             response.addCookie(cookie);
         }
-        response.setStatus(HttpServletResponse.SC_OK);
-        response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-        mapper.writeValue(response.getOutputStream(), result);
+        response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
     }
 }
