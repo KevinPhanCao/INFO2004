@@ -16,7 +16,7 @@ public class UserActivityLog implements Serializable {
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @Column(name = "description")
+    @Column(name = "action_type")
     @Convert(converter = UserActivityLogActionTypeConverter.class)
     private String actionType;
     @Column(name = "description")
