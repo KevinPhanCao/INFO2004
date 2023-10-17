@@ -12,7 +12,6 @@ import com.example.backend.constant.OrganizationStatus;
 import com.example.backend.entity.Organization;
 import com.example.backend.entity.User;
 import com.example.backend.repository.OrganizationRepository;
-import com.example.backend.repository.RoleRepository;
 import com.example.backend.repository.UserRepository;
 import com.example.backend.service.OrganizationService;
 
@@ -22,8 +21,6 @@ public class OrganizationServiceImpl implements OrganizationService {
     private OrganizationRepository organizationRepository;
     @Autowired
     private UserRepository userRepository;
-    @Autowired
-    private RoleRepository roleRepository;
 
     @Transactional
     @Override
@@ -31,7 +28,6 @@ public class OrganizationServiceImpl implements OrganizationService {
         organization.setStatus(OrganizationStatus.NOT_AUTHENTICATED);
         organization = organizationRepository.save(organization);
         user.setOrganization(organization);
-        roleRepository.findByName("organization").ifPresent(user::setRole);
         userRepository.save(user);
     }
 
