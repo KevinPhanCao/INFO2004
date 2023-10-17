@@ -1,7 +1,11 @@
 package com.example.backend.service.impl;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
+import com.example.backend.entity.Category;
+import com.example.backend.repository.CategoryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
@@ -16,6 +20,9 @@ import com.example.backend.service.EventService;
 public class EventServiceImpl implements EventService {
     @Autowired
     private EventRepository eventRepository;
+
+    @Autowired
+    private CategoryRepository categoryRepository;
 
     public Page<Event> findAll(Event example, Pageable pageable) {
         return eventRepository.findAll(Example.of(example), pageable);
@@ -35,5 +42,14 @@ public class EventServiceImpl implements EventService {
 
     public void deleteById(Long id) {
         eventRepository.deleteById(id);
+    }
+
+    /*
+    * Latest Events on home page
+    * */
+    @Override
+    public List<List<Event>> findLatestEvents() {
+        List<Long> categoriesId = categoryRepository.findAllCategories();
+        return categoriesId.stream().map(eventRepository::findTop3ByCategoryOrderByStartTimeDesc).collect(Collectors.toList());
     }
 }

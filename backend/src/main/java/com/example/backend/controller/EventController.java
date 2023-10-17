@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import javax.validation.Valid;
 
@@ -11,6 +12,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -103,5 +105,25 @@ public class EventController {
             comment.setUser(user.getUser());
             commentService.save(comment);
         });
+    }
+
+    @GetMapping("/latestEvents")
+    public List<List<EventResponseVO>> latestEvents(){
+        List<List<Event>> latestEvents = eventService.findLatestEvents();
+
+        return latestEvents.stream()
+                .map(list ->
+                        list.stream()
+                                .map(event -> {
+                                    EventResponseVO responseVO = new EventResponseVO();
+                                    BeanUtils.copyProperties(event, responseVO);
+                                    if (event.getCategory() != null) {
+                                        responseVO.setCategoryName(event.getCategory().getName());
+                                    }
+                                    return responseVO;
+                                })
+                                .collect(Collectors.toList()) // 将流重新收集为列表
+                )
+                .collect(Collectors.toList());  // 将外层流重新收集为列表
     }
 }

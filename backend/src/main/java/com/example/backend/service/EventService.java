@@ -1,5 +1,6 @@
 package com.example.backend.service;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.domain.Page;
@@ -18,4 +19,6 @@ public interface EventService {
     Optional<Event> findById(Long id);
 
     void deleteById(Long id);
+
+    List<List<Event>> findLatestEvents();
 }
