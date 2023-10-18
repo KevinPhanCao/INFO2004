@@ -15,8 +15,10 @@ public class EventCategory implements Serializable {
     private Long id;
     @Column(name = "name")
     private String name;
-    @Column(name = "parent_category_id")
-    private Long parentCategoryId;
+    @JoinColumn(name = "parent_category_id")
+    @ManyToOne
+    private EventCategory parentCategory;
+
 
 
 }

@@ -34,11 +34,11 @@ public class Event {
     private LocalDateTime startTime;
     @Column(name = "end_time")
     private LocalDateTime endTime;
-    @Column(name = "keyword")
+    @Column(name = "keywords")
     private String keyword;
     @JoinColumn(name = "category_id")
     @ManyToOne
-    private Category category;
+    private EventCategory category;
     @JoinColumn(name = "publisher_id")
     @ManyToOne
     private User user;
