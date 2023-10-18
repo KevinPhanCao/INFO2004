@@ -8,6 +8,8 @@ import java.util.stream.Collectors;
 
 import javax.validation.Valid;
 
+import com.example.backend.entity.EventCategory;
+import com.example.backend.repository.CategoryRepository;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -42,6 +44,8 @@ public class EventController {
     private EventService eventService;
     @Autowired
     private CommentService commentService;
+    @Autowired
+    private CategoryRepository categoryRepository;
 
     @GetMapping("/events")
     public Page<EventResponseVO> findAllEvents(@RequestParam String keyword, Pageable pageable) {
@@ -61,6 +65,11 @@ public class EventController {
         Event event = new Event();
         BeanUtils.copyProperties(requestVO, event);
         event.setUser(user.getUser());
+        if(requestVO.getCategoryId()!=null){
+            EventCategory category = categoryRepository.findById(requestVO.getCategoryId()).get();
+            category.setParentCategory(category);
+            event.setCategory(category);
+        }
         eventService.save(event);
     }
 
