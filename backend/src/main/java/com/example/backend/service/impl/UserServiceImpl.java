@@ -8,7 +8,6 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import com.example.backend.entity.User;
-import com.example.backend.repository.RoleRepository;
 import com.example.backend.repository.UserRepository;
 import com.example.backend.service.UserService;
 
@@ -16,8 +15,6 @@ import com.example.backend.service.UserService;
 public class UserServiceImpl implements UserService {
     @Autowired
     private UserRepository userRepository;
-    @Autowired
-    private RoleRepository roleRepository;
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
@@ -30,7 +27,6 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void signup(User user) {
-        roleRepository.findByName("student").ifPresent(user::setRole);
         userRepository.save(user);
     }
 

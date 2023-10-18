@@ -18,7 +18,7 @@ import com.example.backend.service.RoleService;
 import com.example.backend.service.UserService;
 
 @RestController
-@RequestMapping("/signup")
+@RequestMapping("/user")
 public class UserController {
     @Autowired
     private UserService userService;
@@ -27,14 +27,14 @@ public class UserController {
     @Autowired
     private RoleService roleService;
 
-    @PostMapping("/user")
+    @PostMapping("/signup/individual")
     public void signupUser(@Valid @RequestBody UserSignupRequestVO requestVO) {
         User user = new User();
         BeanUtils.copyProperties(requestVO, user);
         userService.signup(user);
     }
 
-    @PostMapping("/organization")
+    @PostMapping("/signup/organization")
     public void signupOrganization(@Valid @RequestBody OrganizationSignupRequestVO requestVO) {
         Organization organization = new Organization();
         BeanUtils.copyProperties(requestVO, organization);
