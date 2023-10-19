@@ -2,12 +2,12 @@ package com.example.backend.controller;
 
 import javax.validation.Valid;
 
+import com.example.backend.exception.BackendException;
+import com.example.backend.exception.ErrorEnum;
+import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import com.example.backend.controller.model.OrganizationSignupRequestVO;
 import com.example.backend.controller.model.UserSignupRequestVO;
@@ -42,4 +42,6 @@ public class UserController {
         BeanUtils.copyProperties(requestVO, user);
         organizationService.signup(organization, user);
     }
+
+
 }

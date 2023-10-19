@@ -1,0 +1,47 @@
+package com.example.backend.service.impl;
+
+import com.example.backend.constant.ParticipationStatus;
+import com.example.backend.entity.Event;
+import com.example.backend.entity.Participation;
+import com.example.backend.entity.User;
+import com.example.backend.repository.EventRepository;
+import com.example.backend.repository.ParticipationRepository;
+import com.example.backend.repository.UserRepository;
+import com.example.backend.service.ParticipationService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.Optional;
+
+@Service
+public class ParticipationServiceImpl implements ParticipationService {
+
+    @Autowired
+    private EventRepository eventRepository;
+
+    @Autowired
+    private ParticipationRepository participationRepository;
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Override
+    public boolean participation(User user, Long eventId) {
+        Optional<Event> optionalEvent = eventRepository.findById(eventId);
+        if (optionalEvent.isPresent()) {
+            Event event = optionalEvent.get();
+            Participation participation = new Participation();
+            participation.setUser(user);
+            participation.setEvent(event);
+            participation.setStatus(ParticipationStatus.PENDING);
+            participationRepository.save(participation);
+            event.getParticipations().add(participation);
+            eventRepository.save(event);
+            user.getParticipations().add(participation);
+            userRepository.save(user);
+            return true;
+        } else {
+            return false;
+        }
+    }
+}

@@ -11,4 +11,5 @@ public interface UserService extends UserDetailsService {
     void signup(User user);
 
     Optional<User> findById(Long id);
+
 }

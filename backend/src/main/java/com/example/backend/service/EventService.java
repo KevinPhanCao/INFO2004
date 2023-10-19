@@ -21,4 +21,6 @@ public interface EventService {
     void deleteById(Long id);
 
     List<List<Event>> findLatestEvents();
+
+    Page<Event> findAllByOrderByParticipationsSizeDesc(Pageable pageable);
 }

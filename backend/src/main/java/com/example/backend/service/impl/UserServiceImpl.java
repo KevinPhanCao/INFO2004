@@ -2,6 +2,11 @@ package com.example.backend.service.impl;
 
 import java.util.Optional;
 
+import com.example.backend.constant.ParticipationStatus;
+import com.example.backend.entity.Event;
+import com.example.backend.entity.Participation;
+import com.example.backend.repository.EventRepository;
+import com.example.backend.repository.ParticipationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -15,6 +20,12 @@ import com.example.backend.service.UserService;
 public class UserServiceImpl implements UserService {
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private EventRepository eventRepository;
+
+    @Autowired
+    private ParticipationRepository participationRepository;
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
@@ -34,4 +45,6 @@ public class UserServiceImpl implements UserService {
     public Optional<User> findById(Long id) {
         return userRepository.findById(id);
     }
+
+
 }

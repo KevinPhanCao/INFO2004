@@ -3,18 +3,10 @@ package com.example.backend.entity;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Set;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
+import javax.persistence.*;
 
 @Table(name = "event")
 @Entity
@@ -44,6 +36,7 @@ public class Event {
     private User user;
     @OneToMany(mappedBy = "event", fetch = FetchType.LAZY)
     private Set<Comment> comments;
-
+    @OneToMany(mappedBy = "event", fetch = FetchType.LAZY)
+    private Set<Participation> participations;
 
 }

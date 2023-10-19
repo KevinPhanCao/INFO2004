@@ -13,6 +13,7 @@ import com.example.backend.repository.CategoryRepository;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -134,5 +135,21 @@ public class EventController {
                                 .collect(Collectors.toList()) // 将流重新收集为列表
                 )
                 .collect(Collectors.toList());  // 将外层流重新收集为列表
+    }
+
+    @GetMapping("/trendingEvents")
+    public Page<EventResponseVO> getTrendingEvents(
+            @RequestParam(name = "page",defaultValue = "0") int page,
+            @RequestParam(name = "size",defaultValue = "4") int size){
+        Pageable pageable = PageRequest.of(page, size);
+        Page<Event> events = eventService.findAllByOrderByParticipationsSizeDesc(pageable);
+        return events.map(event -> {
+            EventResponseVO responseVO = new EventResponseVO();
+            BeanUtils.copyProperties(event, responseVO);
+            if (event.getCategory() != null) {
+                responseVO.setCategoryName(event.getCategory().getName());
+            }
+            return responseVO;
+        });
     }
 }

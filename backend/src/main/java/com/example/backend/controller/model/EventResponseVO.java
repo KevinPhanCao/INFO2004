@@ -18,4 +18,5 @@ public class EventResponseVO {
     private LocalDateTime endTime;
     private String keyword;
     private String categoryName;
+    private int numParticipation;
 }

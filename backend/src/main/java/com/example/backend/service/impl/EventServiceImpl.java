@@ -52,4 +52,9 @@ public class EventServiceImpl implements EventService {
         List<Long> categoriesId = categoryRepository.findAllCategories();
         return categoriesId.stream().map(eventRepository::findTop3ByCategoryOrderByStartTimeDesc).collect(Collectors.toList());
     }
+
+    @Override
+    public Page<Event> findAllByOrderByParticipationsSizeDesc(Pageable pageable) {
+        return eventRepository.findAllByOrderByParticipationsSizeDesc(pageable);
+    }
 }

@@ -24,4 +24,7 @@ public interface EventRepository extends JpaRepository<Event, Long> {
                     "LIMIT 3",
             nativeQuery = true)
     List<Event> findTop3ByCategoryOrderByStartTimeDesc(Long categoryId);
+
+    // 分页查询并按参与人数排序
+    Page<Event> findAllByOrderByParticipationsSizeDesc(Pageable pageable);
 }
