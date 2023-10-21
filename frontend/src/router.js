@@ -12,6 +12,10 @@ Vue.use(Router)
 export default new Router({
     routes: [
         {
+            path: '/navigation',
+            component: () => import('@/components/NavigationBar.vue')
+        },
+        {
             path: '/home',
             component: () => import('@/view/MainPage/Home.vue'),
             meta: {
@@ -37,10 +41,11 @@ export default new Router({
         {
             path: '/verify',
             component: () => import('@/view/LoginPage/Verify.vue')
+        },{
+            path: '/onlineChat',
+            component: () => import('@/view/ChatPage/Chat.vue')
         },
-        {
-            path: '/navigation',
-            component: () => import('@/components/NavigationBar.vue')
-        },
+
+
     ]
 })
