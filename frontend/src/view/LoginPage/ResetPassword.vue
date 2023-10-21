@@ -28,6 +28,11 @@
         </el-form-item>
       </el-form>
     </div>
+    <!--切换语言-->
+    <div class="change_lang">
+      <div @click="changeLang('en')"> English </div>
+      <div @click="changeLang('zh')"> 简体中文 </div>
+    </div>
   </div>
 </template>
 
@@ -98,6 +103,9 @@ export default {
     }
   },
   methods: {
+    changeLang(lang){
+      i18n.locale=lang;
+    },
     changePass() {
       this.$refs.formRef.validate((valid) => {
             let password = encrypt(this.form.password)
@@ -192,12 +200,25 @@ export default {
 }
 
 .login_submit {
-  margin-top: 30px;
+  margin-top: 20px;
   display: flex;
   justify-content: flex-end;
 }
 
 button {
   width: 300px;
+}
+
+.change_lang {
+  position: absolute;
+  bottom: 30px;
+
+  div {
+    float: left;
+    color: gray;
+    margin-left: 20px;
+    cursor: pointer;
+    font-size: 0.5em;
+  }
 }
 </style>

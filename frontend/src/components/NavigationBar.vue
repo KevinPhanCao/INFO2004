@@ -7,8 +7,8 @@
             <!--多语言-->
             <el-submenu index="6" class="right">
               <template slot="title" class="multi-language-container"><img class="multi-language" src="@/assets/images/icons/multi-language.png"></template>
-              <el-menu-item index="2-1">English</el-menu-item>
-              <el-menu-item index="2-2">简体中文</el-menu-item>
+              <el-menu-item index="6-1" @click="changeLang('en')">English</el-menu-item>
+              <el-menu-item index="6-2" @click="changeLang('zh')">简体中文</el-menu-item>
             </el-submenu>
             <!--登出-->
             <el-menu-item index="5" class="right signOut" @click="SignOut()" v-show="this.$store.getters.getLoginState">{{$t('navigation.signOut')}}
@@ -36,6 +36,8 @@
 </template>
 
 <script>
+import i18n from "@/lang";
+
 export default {
     props: {
         /*是否显示额外功能栏*/
@@ -51,6 +53,9 @@ export default {
         };
     },
     methods: {
+      changeLang(lang){
+        i18n.locale=lang;
+      },
         /*跳转 */
         goHome() {
             this.$router.push('/home')

@@ -15,7 +15,7 @@ const messages={
     }
 }
 const i18n= new vueI18n({
-    locale:'zh', //这里回来估计要改成全局的
+    locale:'en', //这里回来估计要改成全局的
     messages
 })
 

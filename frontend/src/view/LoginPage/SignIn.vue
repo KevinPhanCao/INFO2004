@@ -75,6 +75,13 @@
         <div class="to_signUp">
           <a href="#" @click="goSignUp()">{{$t('login.jumpSignUp')}}</a>
         </div>
+
+      </div>
+
+      <!--切换语言-->
+      <div class="change_lang">
+        <div @click="changeLang('en')"> English </div>
+        <div @click="changeLang('zh')"> 简体中文 </div>
       </div>
     </div>
   </div>
@@ -147,6 +154,9 @@ export default {
   },
   /*methods involved*/
   methods: {
+    changeLang(lang){
+      i18n.locale=lang;
+    },
     /*重置表单事件*/
     /*Reset form*/
     resetForm(formName) {
@@ -337,7 +347,7 @@ export default {
 }
 
 .login_submit {
-  margin-top: 30px;
+  margin-top: 20px;
 }
 
 button {
@@ -355,6 +365,18 @@ button {
 .to_signUp > a {
   text-decoration: none;
   color: #0000d4;
+}
+
+.change_lang{
+  position: absolute;
+  bottom: 30px;
+  div{
+    float: left;
+    color: gray;
+    margin-left: 20px;
+    cursor: pointer;
+    font-size: 0.5em;
+  }
 }
 </style>
   

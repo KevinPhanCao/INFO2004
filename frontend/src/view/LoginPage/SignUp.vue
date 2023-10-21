@@ -47,6 +47,11 @@
           </div>
         </el-form>
       </div>
+      <!--切换语言-->
+      <div class="change_lang">
+        <div @click="changeLang('en')"> English </div>
+        <div @click="changeLang('zh')"> 简体中文 </div>
+      </div>
     </div>
   </div>
 </template>
@@ -136,6 +141,9 @@ export default {
   },
 
   methods: {
+    changeLang(lang){
+      i18n.locale=lang;
+    },
     /*登录验证
      *这里不止是对rules进行校验，后端校验的内容也会出现在这里 */
     login(formName) {
@@ -199,10 +207,14 @@ export default {
   width: 100%;
   min-height: 100%;
   background-color: #eeeeee;
+}
+.login_box{
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-direction: column;
 }
+
 
 .el-form-item {
   width: 300px;
@@ -220,7 +232,7 @@ export default {
   cursor: pointer;
   text-align: center;
   display: block;
-  margin-bottom: 65px;
+  margin-bottom: 45px;
   margin-top: 60px;
 }
 
@@ -239,7 +251,7 @@ export default {
 }
 
 .login_submit {
-  margin-top: 30px;
+  margin-top: 20px;
 }
 
 button {
@@ -260,6 +272,19 @@ button {
 
 .identity_radio {
   margin-bottom: 0px;
+}
+
+.change_lang {
+  position: absolute;
+  bottom: 30px;
+
+  div {
+    float: left;
+    color: gray;
+    margin-left: 15px;
+    cursor: pointer;
+    font-size: 0.5em;
+  }
 }
 </style>
   
