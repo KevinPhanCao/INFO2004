@@ -1,10 +1,5 @@
 <template>
-  <div class="login_container">
-    <div class="login_box">
-      <!--标题-->
-      <div class="title" @click="goHome()">
-        <img src="@/assets/images/certivide.png">
-      </div>
+  <div class="signUp_component">
       <div>
         <h3>{{$t('login.signUp')}}</h3>
         <!-- 登录表单 -->
@@ -39,20 +34,11 @@
 
           <!-- 按钮 -->
           <el-form-item class="login_submit">
-            <el-button type="primary" @click="login('loginForm')" round="true">{{$t('login.signUp')}}</el-button>
+            <el-button type="primary" @click="login('loginForm')" round>{{$t('login.signUp')}}</el-button>
           </el-form-item>
-          <!--跳转到注册界面-->
-          <div class="to_signIn">
-            <a href="#" @click="goSignIn()">{{$t('login.jumpSignIn')}}</a>
-          </div>
+
         </el-form>
       </div>
-      <!--切换语言-->
-      <div class="change_lang">
-        <div @click="changeLang('en')"> English </div>
-        <div @click="changeLang('zh')"> 简体中文 </div>
-      </div>
-    </div>
   </div>
 </template>
 
@@ -215,30 +201,13 @@ export default {
   align-items: center;
   flex-direction: column;
 }
-
-
 .el-form-item {
   width: 300px;
   margin: auto;
   margin-bottom: 12px;
 }
-
 /deep/ .el-form--label-top .el-form-item__label {
   padding-bottom: 0px;
-}
-
-/*文字标题返回主页啦 */
-.title {
-  color: rgb(38, 38, 38);
-  cursor: pointer;
-  text-align: center;
-  display: block;
-  margin-bottom: 45px;
-  margin-top: 60px;
-}
-
-.title > img {
-  width: 300px;
 }
 
 .name_form {
@@ -259,33 +228,8 @@ button {
   width: 300px;
 }
 
-.to_signIn {
-  float: right;
-  font-size: 10px;
-  text-decoration: none;
-  margin-right: 15px;
-}
-
-.to_signIn a {
-  text-decoration: none;
-  color: #0000d4;
-}
-
 .identity_radio {
   margin-bottom: 0px;
-}
-
-.change_lang {
-  position: absolute;
-  bottom: 30px;
-
-  div {
-    float: left;
-    color: gray;
-    margin-left: 15px;
-    cursor: pointer;
-    font-size: 0.5em;
-  }
 }
 </style>
   

@@ -1,20 +1,6 @@
 <template>
-  <div class="login_container">
-    <!--左侧-->
-    <!--left-->
-    <div class="left_container">
-    </div>
-    <!--右侧-->
-    <!--right-->
-    <div class="right_container">
-      <!--标题-->
-      <!--logo-->
-      <div class="title" @click="goHome()">
-        <img src="@/assets/images/certivide.png">
-      </div>
-
+  <div class="login_component">
       <!--登陆界面-->
-      <!--1.login page-->
       <div class="main_form" v-show="!reset_password">
         <h3>{{$t('login.signIn')}}</h3>
         <el-form :model="loginForm" ref="loginFormRef" :rules="loginForm_rules">
@@ -39,18 +25,13 @@
           <!-- 按钮 -->
           <!-- button -->
           <el-form-item class="login_submit">
-            <el-button type="primary" @click="login('loginForm')" round="true">{{$t('login.signIn')}}</el-button>
+            <el-button type="primary" @click="login('loginForm')" round>{{$t('login.signIn')}}</el-button>
           </el-form-item>
 
         </el-form>
-        <!--跳转到注册界面-->
-        <div class="to_signUp">
-          <a href="#" @click="goSignUp()">{{$t('login.jumpSignUp')}}</a>
-        </div>
-      </div>
 
+      </div>
       <!--重置密码界面-->
-      <!--2.reset password page-->
       <div class="main_form" v-show="reset_password">
         <h3>{{$t('login.ForgetPassword')}}</h3>
         <!-- 重置密码表单 -->
@@ -65,25 +46,14 @@
 
           <!-- 按钮 -->
           <el-form-item class="login_submit">
-            <el-button type="primary" @click="sendEmail('loginForm')" round="true">{{$t('login.sendEmail')}}</el-button>
+            <el-button type="primary" @click="sendEmail('loginForm')" round>{{$t('login.sendEmail')}}</el-button>
           </el-form-item>
           <el-form-item>
-            <el-button @click="goLogin('loginForm')" round="true">{{$t('login.Back')}}</el-button>
+            <el-button @click="goLogin('loginForm')" round>{{$t('login.Back')}}</el-button>
           </el-form-item>
         </el-form>
-        <!--跳转到注册界面-->
-        <div class="to_signUp">
-          <a href="#" @click="goSignUp()">{{$t('login.jumpSignUp')}}</a>
-        </div>
 
       </div>
-
-      <!--切换语言-->
-      <div class="change_lang">
-        <div @click="changeLang('en')"> English </div>
-        <div @click="changeLang('zh')"> 简体中文 </div>
-      </div>
-    </div>
   </div>
 </template>
 
@@ -286,57 +256,8 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.login_container {
-  width: 100%;
-  height: 100%;
-  background-color: #eeeeee;
-}
-
-.login_container > div {
-  float: left;
-}
-
-.left_container {
-  width: 0%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.right_container {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-}
-
-.left_container > img {
-  width: 100%;
-}
-
-.el-form-item {
-  width: 300px;
-  margin: auto;
-  margin-bottom: 12px;
-}
-
-/*文字标题返回主页啦 */
-.title {
-  color: rgb(38, 38, 38);
-  cursor: pointer;
-  text-align: center;
-  display: block;
-  margin-bottom: 75px;
-  margin-top: 60px;
-}
-
-.title > img {
-  width: 300px;
-}
-
 .main_form {
-  min-height: 400px;
+  min-height: 300px;
 }
 
 .forget_password {
@@ -366,18 +287,6 @@ button {
 .to_signUp > a {
   text-decoration: none;
   color: #0000d4;
-}
-
-.change_lang{
-  position: absolute;
-  bottom: 30px;
-  div{
-    float: left;
-    color: gray;
-    margin-left: 20px;
-    cursor: pointer;
-    font-size: 0.5em;
-  }
 }
 </style>
   

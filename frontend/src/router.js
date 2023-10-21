@@ -28,11 +28,7 @@ export default new Router({
         },
         {
             path: '/login',
-            component: () => import('@/view/LoginPage/SignIn.vue')
-        },
-        {
-            path: '/signUp',
-            component: () => import('@/view/LoginPage/SignUp.vue')
+            component: () => import('@/view/LoginPage/LoginPage.vue')
         },
         {
             path: '/resetPassword',

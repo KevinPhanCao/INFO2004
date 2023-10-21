@@ -1,8 +1,8 @@
 <template>
     <div>
-        <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" >
+        <el-menu default-active="0" class="el-menu-demo" mode="horizontal" >
             <!--网站标题-->
-            <el-menu-item class="title"><img  src="@/assets/images/certivide.png" > </el-menu-item>
+            <el-menu-item class="title"><img  src="@/assets/images/certivide.png"  @click="goHome()"> </el-menu-item>
             <!--右边的功能栏-->
             <!--多语言-->
             <el-submenu index="6" class="right">
@@ -45,8 +45,6 @@ export default {
     },
     data() {
         return {
-          /*主页的跳转*/
-          show_page: null,
           form: {
             eventKeyWord: '',
           },
