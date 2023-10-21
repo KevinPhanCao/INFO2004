@@ -146,6 +146,7 @@ public class EventController {
         return events.map(event -> {
             EventResponseVO responseVO = new EventResponseVO();
             BeanUtils.copyProperties(event, responseVO);
+            responseVO.setNumParticipation(event.getParticipations().size());
             if (event.getCategory() != null) {
                 responseVO.setCategoryName(event.getCategory().getName());
             }

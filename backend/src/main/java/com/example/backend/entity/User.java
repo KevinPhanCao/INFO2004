@@ -1,17 +1,22 @@
 package com.example.backend.entity;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import javax.persistence.*;
+import java.util.HashSet;
 import java.util.Set;
+import java.util.TreeSet;
 
 @Table(name = "User")
 @Entity
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @Data
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
+    @EqualsAndHashCode.Include
     private Long id;
     @Column(name = "email")
     private String email;
@@ -30,6 +35,6 @@ public class User {
     @JoinColumn(name = "role_id")
     private Role role;
     @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
-    private Set<Participation> participations;
+    private Set<Participation> participations = new HashSet<>();
 
 }

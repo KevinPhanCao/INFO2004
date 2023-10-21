@@ -3,8 +3,10 @@ package com.example.backend.entity;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.TreeSet;
 
 import javax.persistence.*;
 
@@ -37,6 +39,6 @@ public class Event {
     @OneToMany(mappedBy = "event", fetch = FetchType.LAZY)
     private Set<Comment> comments;
     @OneToMany(mappedBy = "event", fetch = FetchType.LAZY)
-    private Set<Participation> participations;
+    private Set<Participation> participations = new HashSet<>();
 
 }

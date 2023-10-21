@@ -1,5 +1,6 @@
 package com.example.backend.repository;
 
+import com.example.backend.entity.Participation;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -12,6 +13,7 @@ import java.util.List;
 
 @Transactional(readOnly = true)
 public interface EventRepository extends JpaRepository<Event, Long> {
+
 
     Page<Event> findByKeywordContainsOrderByStartTimeDesc(String keyword, Pageable pageable);
 
@@ -26,5 +28,6 @@ public interface EventRepository extends JpaRepository<Event, Long> {
     List<Event> findTop3ByCategoryOrderByStartTimeDesc(Long categoryId);
 
     // 分页查询并按参与人数排序
+    @Query("SELECT e FROM Event e ORDER BY SIZE(e.participations) DESC")
     Page<Event> findAllByOrderByParticipationsSizeDesc(Pageable pageable);
 }

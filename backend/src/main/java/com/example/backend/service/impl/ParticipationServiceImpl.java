@@ -8,6 +8,7 @@ import com.example.backend.repository.EventRepository;
 import com.example.backend.repository.ParticipationRepository;
 import com.example.backend.repository.UserRepository;
 import com.example.backend.service.ParticipationService;
+import org.hibernate.Hibernate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -27,6 +28,11 @@ public class ParticipationServiceImpl implements ParticipationService {
 
     @Override
     public boolean participation(User user, Long eventId) {
+        Optional<Participation> res = participationRepository.findByEvent_IdAndUser_Id(user.getId(), eventId);
+        if(res.isPresent()){
+            System.out.println(res.get().getId());
+            return false;
+        }
         Optional<Event> optionalEvent = eventRepository.findById(eventId);
         if (optionalEvent.isPresent()) {
             Event event = optionalEvent.get();
@@ -35,10 +41,6 @@ public class ParticipationServiceImpl implements ParticipationService {
             participation.setEvent(event);
             participation.setStatus(ParticipationStatus.PENDING);
             participationRepository.save(participation);
-            event.getParticipations().add(participation);
-            eventRepository.save(event);
-            user.getParticipations().add(participation);
-            userRepository.save(user);
             return true;
         } else {
             return false;
