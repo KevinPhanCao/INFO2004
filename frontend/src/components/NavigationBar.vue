@@ -1,6 +1,6 @@
 <template>
     <div>
-        <el-menu default-active="1" class="el-menu-demo" mode="horizontal" >
+        <el-menu default-active="0" class="el-menu-demo" mode="horizontal" >
             <!--网站标题-->
             <el-menu-item class="title"><img  src="@/assets/images/certivide.png" > </el-menu-item>
             <!--右边的功能栏-->
