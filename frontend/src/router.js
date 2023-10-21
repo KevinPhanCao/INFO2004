@@ -40,7 +40,7 @@ export default new Router({
         },
         {
             path: '/navigation',
-            component: () => import('@/components/NavigationBarLight.vue')
+            component: () => import('@/components/NavigationBar.vue')
         },
     ]
 })

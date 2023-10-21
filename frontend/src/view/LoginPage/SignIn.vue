@@ -16,64 +16,64 @@
       <!--登陆界面-->
       <!--1.login page-->
       <div class="main_form" v-show="!reset_password">
-        <h3>Sign In</h3>
+        <h3>{{$t('login.signIn')}}</h3>
         <el-form :model="loginForm" ref="loginFormRef" :rules="loginForm_rules">
           <!-- 邮箱 -->
           <!-- mail -->
-          <el-form-item label="Email address" prop="email" :error="errorMsg.mailErrorMsg">
-            <el-input placeholder="Pleas enter your email address" type="text" v-model="loginForm.email"
+          <el-form-item :label="$t('login.email')" prop="email" :error="errorMsg.mailErrorMsg">
+            <el-input :placeholder="$t('login.emailInfo')" type="text" v-model="loginForm.email"
                       autocomplete="off"></el-input>
           </el-form-item>
 
           <!-- 密码 -->
           <!-- password -->
-          <el-form-item label="Password" prop="password" :error="errorMsg.passErrorMsg">
-            <el-input placeholder="Please enter your password" v-model="loginForm.password"
+          <el-form-item :label="$t('login.password')" prop="password" :error="errorMsg.passErrorMsg">
+            <el-input :placeholder="$t('login.passwordInfo')" v-model="loginForm.password"
                       show-password></el-input>
           </el-form-item>
 
           <div class="forget_password">
-            <a @click="goResetPass()">Forget Password? </a>
+            <a @click="goResetPass()">{{$t('login.forgetPassword')}}</a>
           </div>
 
           <!-- 按钮 -->
           <!-- button -->
           <el-form-item class="login_submit">
-            <el-button type="primary" @click="login('loginForm')" round="true">Sign In</el-button>
+            <el-button type="primary" @click="login('loginForm')" round="true">{{$t('login.signIn')}}</el-button>
           </el-form-item>
 
         </el-form>
         <!--跳转到注册界面-->
         <div class="to_signUp">
-          <a href="#" @click="goSignUp()">Don't have an account? Join now!</a>
+          <a href="#" @click="goSignUp()">{{$t('login.jumpSignUp')}}</a>
         </div>
       </div>
 
       <!--重置密码界面-->
       <!--2.reset password page-->
       <div class="main_form" v-show="reset_password">
-        <h3>Forget Password</h3>
+        <h3>{{$t('login.ForgetPassword')}}</h3>
         <!-- 重置密码表单 -->
         <!-- form -->
         <el-form :model="sendEmailForm" ref="sendEmailFormRef" :rules="loginForm_rules">
           <!-- 邮箱 -->
           <!-- mail -->
-          <el-form-item label="Email address" prop="email" :error="errorMsg.sendEmailErrMsg">
-            <el-input placeholder="Pleas enter your email address" type="text"
+          <el-form-item :label="$t('login.email')" prop="email" :error="errorMsg.sendEmailErrMsg">
+            <el-input :placeholder="$t('login.emailInfo')" type="text"
                       v-model="sendEmailForm.email" autocomplete="off"></el-input>
           </el-form-item>
 
           <!-- 按钮 -->
           <el-form-item class="login_submit">
-            <el-button type="primary" @click="sendEmail('loginForm')" round="true">Send a email</el-button>
+            <el-button type="primary" @click="sendEmail('loginForm')" round="true">{{$t('login.sendEmail')}}</el-button>
           </el-form-item>
           <el-form-item>
-            <el-button @click="goLogin('loginForm')" round="true">Back</el-button>
+            <el-button @click="goLogin('loginForm')" round="true">{{$t('login.Back')}}</el-button>
           </el-form-item>
         </el-form>
         <!--跳转到注册界面-->
         <div class="to_signUp">
-          <a href="#" @click="goSignUp()">Don't have an account? Join now!</a>
+          <a href="#" @click="goSignUp()">{{$t('login.jumpSignUp')}}</a>
         </div>
       </div>
     </div>
@@ -81,6 +81,7 @@
 </template>
 
 <script>
+import i18n from '@/lang'
 import jwtDecode from 'jwt-decode'
 
 import {isEmail} from '@/utils/validator'
@@ -98,7 +99,7 @@ export default {
     /*Implementation of verification rules and error messages */
     let validateEmail = (rule, value, callback) => {
       if (!isEmail(value)) {
-        callback(new Error('Email is invalid'))
+        callback(new Error(i18n.t('login.invalidEmail')))
       } else {
         callback()
       }
@@ -121,14 +122,14 @@ export default {
       loginForm_rules: {
         email: [
           {
-            required: true, message: 'Email address is required', trigger: 'blur'
+            required: true, message: i18n.t('login.requireEmail'), trigger: 'blur'
           }, {
             validator: validateEmail, trigger: 'blur'
           }
         ],
         password: [
           {
-            required: true, message: 'Password is required', trigger: 'blur'
+            required: true, message: i18n.t('login.requirePassword'), trigger: 'blur'
           }
         ]
       },
@@ -205,13 +206,13 @@ export default {
                   /*error*/
                   console.log(res.msg)
                   if (res.msg.indexOf("email") != '-1') { //如果后端返回的错误信息里有email，以下类推
-                    this.errorMsg.mailErrorMsg = 'Unverified email address'
+                    this.errorMsg.mailErrorMsg = i18n.t('login.unverifiedEmail')
                   }
                   if (res.msg.indexOf("user") != '-1') {
-                    this.errorMsg.mailErrorMsg = 'No such user'
+                    this.errorMsg.mailErrorMsg = i18n.t('login.noSuchUser')
                   }
                   if (res.msg.indexOf("password") != '-1') {
-                    this.errorMsg.passErrorMsg = 'Incorrect password'
+                    this.errorMsg.passErrorMsg = i18n.t('login.incorrectPassword')
                   }
                 }
               })
@@ -246,10 +247,10 @@ export default {
                   console.log(res)
                   if (res.code == '500') {
                     if (res.msg.indexOf("email") != '-1') {
-                      this.errorMsg.sendEmailErrMsg = 'Unverified email address'
+                      this.errorMsg.sendEmailErrMsg = i18n.t('login.unverifiedEmail')
                     }
                     if (res.msg.indexOf("user") != '-1') {
-                      this.errorMsg.sendEmailErrMsg = 'No such user'
+                      this.errorMsg.sendEmailErrMsg = i18n.t('login.noSuchUser')
                     }
                   } else {
                     this.$router.push({

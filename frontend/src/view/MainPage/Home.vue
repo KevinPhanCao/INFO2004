@@ -3,7 +3,7 @@
   <!--header-->
   <div class="header">
     <!--导航栏-->
-    <NavigationBarLight></NavigationBarLight>
+    <NavigationBar :show_full_func="show_full_func"></NavigationBar>
     <!--背景图-->
     <div class="header_img"></div>
     <!--标题区域-->
@@ -13,13 +13,13 @@
        <img src="@/assets/images/certivide-white.png" alt="web logo">
       </div >
       <!--副标题-->
-      <div class="sub_title">Navigate the Campus, Explore Endless Event Delights, All in Your Hands!</div>
+      <div class="sub_title">{{$t('home.subtitle')}}</div>
     </div>
     <!--搜索框区域-->
     <div class="search_bar">
       <el-form ref="form" :model="searchForm" label-width="0px">
         <el-form-item>
-          <el-input v-model="searchForm.event" placeholder="Enter your interests, activity category, location... and press Enter to search."></el-input>
+          <el-input v-model="searchForm.event" :placeholder="$t('home.searchArea')"></el-input>
         </el-form-item>
         <!--搜索按钮-->
         <!--el-button icon="el-icon-search" circle class="search_button" @click="searchByTitle('form')">
@@ -31,7 +31,7 @@
   <div class="body">
     <!--热门活动-->
     <div class="body_block">
-      <h2 class="body_block_title">Featured and Trending Events</h2>
+      <h2 class="body_block_title">{{$t('home.hotEvents')}}</h2>
       <el-carousel indicator-position="outside" >
         <el-carousel-item v-for="item in 4" :key="item" class="TrendingEvents_container">
           <!--艺术类-->
@@ -67,7 +67,7 @@
     </div-->
     <!--最新活动-->
     <div class="body_block">
-        <h2 class="body_block_title">Latest Events
+        <h2 class="body_block_title">{{$t('home.latestEvents')}}
         <img class="latest_events_title_img" src="@/assets/images/icons/refresh.png">
         </h2>
 
@@ -159,7 +159,7 @@
     </div>
     <!--发布活动-->
     <div class="body_block">
-      <h2 class="body_block_title">Publish Events</h2>
+      <h2 class="body_block_title">{{$t('home.publishEvents')}}</h2>
       <div  class="publish_events">
         <div class="publish_events_guide left">
           <!--新人向导-->
@@ -169,12 +169,11 @@
               <img src="@/assets/images/HomePage/new_user_guide.jpg">
             </div>
             <!--标题-->
-            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">New User Guide</div>
+            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">{{$t('home.newUserGuide')}}</div>
 
             <!--说明-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" >
-              New to the Website? First-time event posting?
-              If you're unfamiliar with the process or requirements, please click here to access our guide for assistance.
+              {{$t('home.newUserGuideInfo')}}
             </div>
 
           </div>
@@ -185,18 +184,18 @@
               <img src="@/assets/images/HomePage/organization_identity.jpg">
             </div>
             <!--标题-->
-            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">Organization Identity</div>
+            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">{{$t('home.organizationIdentity')}}</div>
 
             <!--说明-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" >
-              If you are representing an organization and need to authenticate your institutional identity while publishing an event, please select this option.
+              {{$t('home.organizationIdentityInfo')}}
             </div>
 
           </div>
         </div>
         <!--发布活动-->
         <div class="publish_events_button left">
-          <div>Publish Your Event</div>
+          <div>{{$t('home.publishUrEvent')}}</div>
         </div>
       </div>
 
@@ -213,20 +212,20 @@
         </li>
       </ul>
         <ul>
-          <li class="footer_list_title">Help Center</li>
-          <li><a href="#">Event Guidelines</a></li>
-          <li><a href="#">Review Standards</a></li>
+          <li class="footer_list_title">{{$t('home.helpCenter')}}</li>
+          <li><a href="#">{{$t('home.eventGuidelines')}}</a></li>
+          <li><a href="#">{{$t('home.reviewStandards')}}</a></li>
         </ul>
         <ul>
-          <li class="footer_list_title">About Us</li>
-          <li><a href="#">Company Introduction</a></li>
-          <li><a href="#">Privacy Policy</a></li>
+          <li class="footer_list_title">{{$t('home.aboutUs')}}</li>
+          <li><a href="#">{{$t('home.companyIntroduction')}}</a></li>
+          <li><a href="#">{{$t('home.privacyPolicy')}}</a></li>
 
         </ul>
         <ul>
-          <li class="footer_list_title">Contact Us</li>
-          <li><a href="#">Feedback Page</a></li>
-          <li><a href="#">Business Cooperation</a></li>
+          <li class="footer_list_title">{{$t('home.contactUs')}}</li>
+          <li><a href="#">{{$t('home.feedbackPage')}}</a></li>
+          <li><a href="#">{{$t('home.businessCooperation')}}</a></li>
         </ul>
       </div>
   </div>
@@ -234,19 +233,21 @@
 </template>
 
 <script>
-import NavigationBarLight from '@/components/NavigationBarLight.vue'
+import NavigationBar from '@/components/NavigationBar.vue'
 export default {
   data() {
     return {
       searchForm: {
         event: '',
       },
+      /*展示导航栏的内容*/
+      show_full_func: false, //是否显示导航栏
       /*控制最新活动的*/
       activeName: '1'
     }
   },
   components: {
-    NavigationBarLight
+    NavigationBar
   },
   methods: {
   }

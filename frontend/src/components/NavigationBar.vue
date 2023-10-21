@@ -4,19 +4,33 @@
             <!--网站标题-->
             <el-menu-item class="title"><img  src="@/assets/images/certivide.png" > </el-menu-item>
             <!--右边的功能栏-->
+            <!--多语言-->
             <el-submenu index="6" class="right">
               <template slot="title" class="multi-language-container"><img class="multi-language" src="@/assets/images/icons/multi-language.png"></template>
               <el-menu-item index="2-1">English</el-menu-item>
               <el-menu-item index="2-2">简体中文</el-menu-item>
             </el-submenu>
-            <el-menu-item index="5" class="right signOut" @click="SignOut()" v-show="this.$store.getters.getLoginState">Sign
-                Out</el-menu-item>
+            <!--登出-->
+            <el-menu-item index="5" class="right signOut" @click="SignOut()" v-show="this.$store.getters.getLoginState">{{$t('navigation.signOut')}}
+            </el-menu-item>
+            <!--个人中心-->
             <el-menu-item index="3" class="right Profile" @click="goProfile()"
-                v-show="this.$store.getters.getLoginState">Profile</el-menu-item>
+                v-show="this.$store.getters.getLoginState">{{$t('navigation.profile')}}</el-menu-item>
+            <!--登录-->
             <el-menu-item index="2" class="right signIn" @click="goSignIn()"
-                v-show="!this.$store.getters.getLoginState">Sign In</el-menu-item>
-            <!--el-menu-item index="1" class="right" @click="goHome()">Home</el-menu-item-->
-
+                v-show="!this.$store.getters.getLoginState">{{$t('navigation.signIn')}}</el-menu-item>
+            <!--主页-->
+            <el-menu-item index="1" class="right" @click="goHome()" v-show="show_full_func">{{$t('navigation.home')}}</el-menu-item>
+            <!--搜索框-->
+            <div class="right search_bar" v-show="show_full_func">
+              <el-form ref="form" :model="form" label-width="0px">
+                <el-form-item>
+                  <el-input v-model="form.eventKeyWord" :placeholder="$t('navigation.searchEvents')"></el-input>
+                </el-form-item>
+                <el-button icon="el-icon-search" circle class="search_button" @click="searchByTitle('form')">
+                </el-button>
+              </el-form>
+            </div>
         </el-menu>
     </div>
 </template>
@@ -25,16 +39,15 @@
 export default {
     props: {
         /*是否显示额外功能栏*/
-        show_extra_func: Boolean,
-        /*显示所有的品牌列表 */
-        brand_list: Array,
-        /*显示最大价格 */
-        max_price: Number
+        show_full_func: Boolean,
     },
     data() {
         return {
-            /*主页的跳转*/
-            show_page: null
+          /*主页的跳转*/
+          show_page: null,
+          form: {
+            eventKeyWord: '',
+          },
         };
     },
     methods: {
@@ -43,7 +56,7 @@ export default {
             this.$router.push('/home')
         },
         goSignIn() {
-            this.$router.push('/signIn')
+            this.$router.push('/login')
         },
         SignOut() {
             this.$confirm('Do you want to sign out?', 'Alert', {
@@ -120,6 +133,24 @@ export default {
   max-width: 50%;
   max-height: 50%;
   margin-top: -7%;
+}
+
+/*搜索框 */
+.search_bar {
+  height: 60px;
+  line-height: 60px;
+}
+.el-form-item {
+  margin: 0px;
+  display: inline-block;
+}
+/*搜索按钮*/
+.search_button {
+  margin-left: 9px;
+  margin-right: 10px;
+}
+.el-button.is-circle {
+  padding: 11px;
 }
 
 </style>

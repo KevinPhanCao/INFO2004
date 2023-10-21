@@ -6,44 +6,44 @@
         <img src="@/assets/images/certivide.png">
       </div>
       <div>
-        <h3>Sign Up</h3>
+        <h3>{{$t('login.signUp')}}</h3>
         <!-- 登录表单 -->
         <el-form :model="loginForm" ref="loginFormRef" :rules="loginForm_rules" label-position="top">
           <!-- 邮箱 -->
-          <el-form-item label="Email address" prop="email">
-            <el-input placeholder="Pleas enter your email address" type="text" v-model="loginForm.email"
+          <el-form-item :label="$t('login.email')" prop="email">
+            <el-input :placeholder="$t('login.emailInfo')" type="text" v-model="loginForm.email"
                       autocomplete="off"></el-input>
           </el-form-item>
           <!--姓名-->
           <!-- 名 -->
-          <el-form-item label="Name" prop="firstName" class="name_form">
-            <el-input placeholder="First name" type="text"
+          <el-form-item :label="$t('login.name')" prop="firstName" class="name_form">
+            <el-input  :placeholder="$t('login.firstName')" type="text"
                       v-model="loginForm.firstName" autocomplete="off"></el-input>
           </el-form-item>
           <!-- 姓 -->
           <el-form-item label=" " prop="lastName" class="name_form last_name">
-            <el-input placeholder="Last name" type="text" v-model="loginForm.lastName"
+            <el-input :placeholder="$t('login.lastName')" type="text" v-model="loginForm.lastName"
                       autocomplete="off"></el-input>
           </el-form-item>
 
           <!-- 密码 -->
-          <el-form-item label="Password" prop="password">
-            <el-input placeholder="Please enter your password" v-model="loginForm.password"
+          <el-form-item :label="$t('login.password')" prop="password">
+            <el-input :placeholder="$t('login.passwordInfo')"  v-model="loginForm.password"
                       show-password></el-input>
           </el-form-item>
           <!-- 重复一遍密码-->
-          <el-form-item label="Confirm password" prop="checkPass">
-            <el-input placeholder="Please confirm your password" v-model="loginForm.checkPass"
+          <el-form-item :label="$t('login.confirmPassword')" prop="checkPass">
+            <el-input :placeholder="$t('login.confirmPasswordInfo')" v-model="loginForm.checkPass"
                       show-password></el-input>
           </el-form-item>
 
           <!-- 按钮 -->
           <el-form-item class="login_submit">
-            <el-button type="primary" @click="login('loginForm')" round="true">Sign Up</el-button>
+            <el-button type="primary" @click="login('loginForm')" round="true">{{$t('login.signUp')}}</el-button>
           </el-form-item>
           <!--跳转到注册界面-->
           <div class="to_signIn">
-            <a href="#" @click="goSignIn()">Already have an account? Sign in</a>
+            <a href="#" @click="goSignIn()">{{$t('login.jumpSignIn')}}</a>
           </div>
         </el-form>
       </div>
@@ -52,6 +52,8 @@
 </template>
 
 <script>
+import i18n from '@/lang'
+
 import {checkLength} from '@/utils/validator'
 import {isEmail} from '@/utils/validator'
 import {checkPass1} from '@/utils/validator'
@@ -66,28 +68,28 @@ export default {
     /*验证 */
     let validateEmail = (rule, value, callback) => {
       if (!isEmail(value)) {
-        callback(new Error('Email address is invalid.'))
+        callback(new Error(i18n.t('login.invalidEmail')))
       } else {
         callback()
       }
     };
     let validatePass1 = (rule, value, callback) => {
       if (!checkLength(8, value)) {
-        callback(new Error('Password must have a minimum of 8 characters.'))
+        callback(new Error(i18n.t('login.invalidPasswordLength')))
       }
       ;
       let check_result = checkPass1(value)
       if (check_result == 'miss_number') {
-        callback(new Error('Password must include a number.'))
+        callback(new Error(i18n.t('login.passwordLackNumber')))
       } else if (check_result == 'miss_alphabet') {
-        callback(new Error('Password must contain at least one letter.'))
+        callback(new Error(i18n.t('login.passwordLackLetter')))
       } else {
         callback()
       }
     };
     let validatePass2 = (rule, value, callback) => {
       if (!checkPass2(this.loginForm.password, value)) {
-        callback(new Error('Does not match password field.'))
+        callback(new Error(i18n.t('login.passwordNotMatch')))
       } else {
         callback()
       }
@@ -106,25 +108,25 @@ export default {
       loginForm_rules: {
         email: [
           {
-            required: true, message: 'Email address is required.', trigger: 'blur'
+            required: true, message: i18n.t('login.requireEmail'), trigger: 'blur'
           }, {
             validator: validateEmail, trigger: 'blur'
           }
         ],
         firstName: [
           {
-            required: true, message: 'First name is required.', trigger: 'blur'
+            required: true, message:i18n.t('login.requireFirstName'), trigger: 'blur'
           }
         ],
         password: [
           {
-            required: true, message: 'Password is required.', trigger: 'blur'
+            required: true, message: i18n.t('login.requirePassword'), trigger: 'blur'
           }, {
             validator: validatePass1, trigger: 'blur'
           }
         ], checkPass: [
           {
-            required: true, message: 'Pleas confirm your password.', trigger: 'blur'
+            required: true, message: i18n.t('login.requireRePassword'), trigger: 'blur'
           }, {
             validator: validatePass2, trigger: 'blur'
           }

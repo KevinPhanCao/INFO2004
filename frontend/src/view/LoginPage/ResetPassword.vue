@@ -6,25 +6,25 @@
       <img src="@/assets/images/certivide.png">
     </div>
     <div>
-      <h3>Reset Password</h3>
+      <h3>{{$t('login.ResetPassword')}}</h3>
       <el-form ref="formRef" :model="form" :rules="form_rules" label-position="left">
         <!-- 邮箱 -->
-        <el-form-item label="Email address" prop="email" ref="emailRef">
+        <el-form-item :label="$t('login.email')" prop="email" ref="emailRef">
           <el-input type="text" v-model="form.email" :disabled="true"></el-input>
         </el-form-item>
         <!-- 密码 -->
-        <el-form-item label="Password" prop="password">
-          <el-input placeholder="Please enter your password" v-model="form.password"
+        <el-form-item :label="$t('login.password')" prop="password">
+          <el-input :placeholder="$t('login.passwordInfo')" v-model="form.password"
                     show-password></el-input>
         </el-form-item>
         <!-- 重复一遍密码-->
-        <el-form-item label="Confirm password" prop="checkPass">
-          <el-input placeholder="Please confirm your password" v-model="form.checkPass"
+        <el-form-item :label="$t('login.confirmPassword')"  prop="checkPass">
+          <el-input :placeholder="$t('login.confirmPasswordInfo')" v-model="form.checkPass"
                     show-password></el-input>
         </el-form-item>
 
         <el-form-item class="login_submit">
-          <el-button type="primary" @click="changePass" round="true">Change Password</el-button>
+          <el-button type="primary" @click="changePass" round="true">{{$t('login.ChangePassword')}}</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -32,6 +32,8 @@
 </template>
 
 <script>
+import i18n from "@/lang";
+
 import {checkLength} from '@/utils/validator'
 import {checkPass1} from '@/utils/validator'
 import {checkPass2} from '@/utils/validator'
@@ -51,21 +53,21 @@ export default {
   data() {/*验证 */
     let validatePass1 = (rule, value, callback) => {
       if (!checkLength(8, value)) {
-        callback(new Error('Password must have a minimum of 8 characters.'))
+        callback(new Error(i18n.t('login.invalidPasswordLength')))
       }
       ;
       let check_result = checkPass1(value)
       if (check_result == 'miss_number') {
-        callback(new Error('Password must include a number.'))
+        callback(new Error(i18n.t('login.passwordLackNumber')))
       } else if (check_result == 'miss_alphabet') {
-        callback(new Error('Password must contain at least one letter.'))
+        callback(new Error(i18n.t('login.passwordLackLetter')))
       } else {
         callback()
       }
     };
     let validatePass2 = (rule, value, callback) => {
       if (!checkPass2(this.form.password, value)) {
-        callback(new Error('Does not match password field.'))
+        callback(new Error(i18n.t('login.passwordNotMatch')))
       } else {
         callback()
       }
@@ -80,14 +82,14 @@ export default {
           }, form_rules: {
         password: [
           {
-            required: true, message: 'Password is required.', trigger: 'blur'
+            required: true, message: i18n.t('login.requirePassword'), trigger: 'blur'
           },
           {}, {
             validator: validatePass1, trigger: 'blur'
           }
         ], checkPass: [
           {
-            required: true, message: 'Pleas confirm your password.', trigger: 'blur'
+            required: true, message: i18n.t('login.requireRePassword'), trigger: 'blur'
           }, {
             validator: validatePass2, trigger: 'blur'
           }
@@ -150,7 +152,7 @@ export default {
         this.$refs.emailRef.resetField();
         let default_pass = this.form.email;
         if (newValue != default_pass) {
-          alert('What are you doing?')
+          alert(i18n.t('login.easterEgg'))
         }
       }
     },
