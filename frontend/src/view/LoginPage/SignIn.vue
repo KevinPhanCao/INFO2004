@@ -330,7 +330,7 @@ export default {
 
 .forget_password {
   color: gray;
-  font-size: 10px;
+  font-size: 13px;
   cursor: pointer;
   display: flex;
   justify-content: flex-end;
@@ -347,7 +347,7 @@ button {
 .to_signUp {
   display: flex;
   justify-content: flex-end;
-  font-size: 5px;
+  font-size: 10px;
   text-decoration: none;
   margin-right: 15px;
 }

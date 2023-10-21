@@ -248,7 +248,7 @@ button {
 
 .to_signIn {
   float: right;
-  font-size: 5px;
+  font-size: 10px;
   text-decoration: none;
   margin-right: 15px;
 }
