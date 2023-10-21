@@ -3,6 +3,7 @@ import vueI18n from 'vue-i18n'
 
 import enLocale from './en'
 import zhLocale from './zh'
+import store from "@/store";
 
 Vue.use(vueI18n)
 
@@ -15,7 +16,7 @@ const messages={
     }
 }
 const i18n= new vueI18n({
-    locale:'en', //这里回来估计要改成全局的
+    locale:store.getters.getLang, //这里回来估计要改成全局的
     messages
 })
 

@@ -5,7 +5,7 @@
 </template>
 
 <script>
-
+document.documentElement.setAttribute('lang', 'en');
 export default {
 
 }

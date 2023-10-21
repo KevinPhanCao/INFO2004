@@ -155,6 +155,7 @@ export default {
   /*methods involved*/
   methods: {
     changeLang(lang){
+      this.$store.commit('$_setLang', lang)
       i18n.locale=lang;
     },
     /*重置表单事件*/

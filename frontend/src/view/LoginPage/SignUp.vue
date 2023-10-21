@@ -142,6 +142,7 @@ export default {
 
   methods: {
     changeLang(lang){
+      this.$store.commit('$_setLang', lang)
       i18n.locale=lang;
     },
     /*登录验证

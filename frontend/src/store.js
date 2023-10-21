@@ -11,7 +11,7 @@ const state = {
     token: '', //登陆状态
     email: '',
     id: '',
-    totalPrice: 0
+    lang:'en', //默认语言
 }
 
 const getters = {
@@ -27,6 +27,9 @@ const getters = {
     getId(state) {
         return state.id
     },
+    getLang(state){
+        return state.lang
+    }
 }
 
 //唯一修改本地值的方法（同步阻塞）
@@ -36,6 +39,10 @@ const mutations = {
         //window.localStorage.setItem("token", value)
         state.isLogin = true
     },
+    $_setLang(state, lang) { // 设置存储token
+        state.lang = lang;
+    },
+
     $_removeToken(state) {  // 删除token
         state.token = '';
         state.isLogin = false
