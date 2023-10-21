@@ -34,7 +34,7 @@
 
           <!-- 按钮 -->
           <el-form-item class="login_submit">
-            <el-button type="primary" @click="login('loginForm')" round="true">{{$t('login.signUp')}}</el-button>
+            <el-button type="primary" @click="login('loginForm')" round>{{$t('login.signUp')}}</el-button>
           </el-form-item>
 
         </el-form>

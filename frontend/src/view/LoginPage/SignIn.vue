@@ -25,7 +25,7 @@
           <!-- 按钮 -->
           <!-- button -->
           <el-form-item class="login_submit">
-            <el-button type="primary" @click="login('loginForm')" round="true">{{$t('login.signIn')}}</el-button>
+            <el-button type="primary" @click="login('loginForm')" round>{{$t('login.signIn')}}</el-button>
           </el-form-item>
 
         </el-form>
@@ -46,10 +46,10 @@
 
           <!-- 按钮 -->
           <el-form-item class="login_submit">
-            <el-button type="primary" @click="sendEmail('loginForm')" round="true">{{$t('login.sendEmail')}}</el-button>
+            <el-button type="primary" @click="sendEmail('loginForm')" round>{{$t('login.sendEmail')}}</el-button>
           </el-form-item>
           <el-form-item>
-            <el-button @click="goLogin('loginForm')" round="true">{{$t('login.Back')}}</el-button>
+            <el-button @click="goLogin('loginForm')" round>{{$t('login.Back')}}</el-button>
           </el-form-item>
         </el-form>
 
