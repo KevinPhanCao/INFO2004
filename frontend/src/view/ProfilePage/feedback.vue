@@ -2,7 +2,7 @@
 <div class="home">
   <!--header-->
   <div class="header">
-    <NavigationBarLight></NavigationBarLight>
+    <NavigationBar :show_full_func="show_full_func"></NavigationBar>
     <div class="header_img"></div>
     <div class="title">
       <!--主标题-->
@@ -28,17 +28,21 @@
 
 </template>
 <script>
-import NavigationBarLight from '@/components/NavigationBarLight.vue'
+import NavigationBar from '@/componenets/NavigationBar.vue'
+
 export default {
+  props: {
+  show_full_func: Boolean,
+  },
+
   data() {
     return {
-      searchForm: {
-        event: '',
-      },
+    show_extra_func: null,
+
     }
   },
   components: {
-    NavigationBarLight
+    NavigationBar
   },
   methods: {
   }
