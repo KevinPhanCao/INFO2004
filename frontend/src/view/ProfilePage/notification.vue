@@ -1,5 +1,7 @@
 <template>
 <div class = "screen">
+  <NavigationBar :show_full_func="show_full_func"></NavigationBar>
+
   <!--index bar-->
   <div class = "index-bar">
       <div class ="container">
@@ -18,7 +20,7 @@
   <!--side bar -->
   <div class = "side-bar">
       <el-menu class="menu">
-        <el-menu-item index="1">
+        <el-menu-item index="1" v-show="show_full_func">
 
           <router-link to="/profile">
             <i class="el-icon-edit"></i>
@@ -27,21 +29,21 @@
 
         </el-menu-item>
         
-        <el-menu-item index="2">
+        <el-menu-item index="2" v-show="show_full_func">
           <router-link to="/notification">
           <i class="el-icon-bell"></i>
           <span> Noticification </span>
           </router-link>
         </el-menu-item>
 
-        <el-menu-item index="3" >
+        <el-menu-item index="3" v-show="show_full_func" >
           <router-link to="/">
           <i class="el-icon-setting"></i>
           <span> Appearance </span>
           </router-link>
         </el-menu-item>
 
-        <el-menu-item index="4">
+        <el-menu-item index="4" v-show="show_full_func">
           <router-link to="/chat">
           <i class="el-icon-question"></i>
           <span>  Help </span>
@@ -61,17 +63,19 @@
 </div>
 </template>
 <script>
+import NavigationBar from '@/componenets/NavigationBar.vue'
 
 export default {
+  props: {
+  show_full_func: Boolean,
+  },
+
   data() {
     return {
+    show_extra_func: null,
+
     }
   },
-  components: {
-  },
-  methods: {
-  }
-}
 </script>
 
 

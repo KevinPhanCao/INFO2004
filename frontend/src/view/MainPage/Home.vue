@@ -163,7 +163,7 @@
       <div  class="publish_events">
         <div class="publish_events_guide left">
           <!--新人向导-->
-          <div class="publish_events_guide_article card left">
+          <div class="publish_events_guide_article card left" @click="goAnnouncement('User Guide')">
             <!--图片-->
             <div class="publish_events_guide_article_img">
               <img src="@/assets/images/HomePage/new_user_guide.jpg">
@@ -201,7 +201,7 @@
 
     </div>
   </div>
-  <!--header-->
+  <!--footer-->
   <div class="footer">
     <!--信息-->
     <div class="footer_list">
@@ -213,13 +213,13 @@
       </ul>
         <ul>
           <li class="footer_list_title">{{$t('home.helpCenter')}}</li>
-          <li><a href="#">{{$t('home.eventGuidelines')}}</a></li>
-          <li><a href="#">{{$t('home.reviewStandards')}}</a></li>
+          <li><a href="#" @click="goAnnouncement('Event Guide')">{{$t('home.eventGuidelines')}}</a></li>
+          <li><a href="#" @click="goAnnouncement('Review Standards')">{{$t('home.reviewStandards')}}</a></li>
         </ul>
         <ul>
           <li class="footer_list_title">{{$t('home.aboutUs')}}</li>
-          <li><a href="#">{{$t('home.companyIntroduction')}}</a></li>
-          <li><a href="#">{{$t('home.privacyPolicy')}}</a></li>
+          <li><a href="#" @click="goAnnouncement('Company Introduction')">{{$t('home.companyIntroduction')}}</a></li>
+          <li><a href="#" @click="goAnnouncement('Privacy Policy')">{{$t('home.privacyPolicy')}}</a></li>
 
         </ul>
         <ul>
@@ -250,6 +250,9 @@ export default {
     NavigationBar
   },
   methods: {
+    goAnnouncement(page_name){
+      this.$router.push({name:'announcement',params:{active_page: page_name}})
+    }
   }
 }
 </script>

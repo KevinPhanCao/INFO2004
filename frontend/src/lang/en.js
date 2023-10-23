@@ -65,6 +65,7 @@ export default {
         privacyPolicy:'Privacy Policy',
         contactUs:'Contact Us',
         feedbackPage:'Feedback Page',
-        businessCooperation:'Business Cooperation'
+        businessCooperation:'Business Cooperation',
+        announcement:'Announcement'
     }
 }
