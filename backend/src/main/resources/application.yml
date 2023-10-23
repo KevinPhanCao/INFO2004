@@ -30,3 +30,7 @@ server:
       cookie:
         name: SESSION
         max-age: -1
+cors:
+  configuration:
+    allowed-origins: '*'
+    allowed-methods: GET, POST
