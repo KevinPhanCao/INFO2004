@@ -3,6 +3,7 @@ package com.example.backend.entity.converter;
 import javax.persistence.AttributeConverter;
 import javax.persistence.Converter;
 
+import org.springframework.context.annotation.Bean;
 import org.springframework.util.StringUtils;
 
 import com.example.backend.constant.ParticipationStatus;

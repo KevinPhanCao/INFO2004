@@ -4,6 +4,7 @@ import com.example.backend.constant.ParticipationStatus;
 import com.example.backend.entity.Event;
 import com.example.backend.entity.Participation;
 import com.example.backend.entity.User;
+import com.example.backend.entity.converter.ParticipationStatusConverter;
 import com.example.backend.repository.EventRepository;
 import com.example.backend.repository.ParticipationRepository;
 import com.example.backend.repository.UserRepository;
@@ -12,6 +13,7 @@ import org.hibernate.Hibernate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -25,6 +27,7 @@ public class ParticipationServiceImpl implements ParticipationService {
 
     @Autowired
     private UserRepository userRepository;
+
 
     @Override
     public boolean participation(User user, Long eventId) {
@@ -46,4 +49,28 @@ public class ParticipationServiceImpl implements ParticipationService {
             return false;
         }
     }
+
+    @Override
+    public List<Participation> findParticipations(User user, String status) {
+        ParticipationStatusConverter converter = new ParticipationStatusConverter();
+        System.out.println(status);
+        if(status==null || status.equals("")) {
+            System.out.println("111");
+            return participationRepository.findAllByUser_Id(user.getId());
+        }
+        else {
+            System.out.println("222");
+            return participationRepository.findAllByUser_IdAndStatus(user.getId(), converter.convertToEntityAttribute(status));
+        }
+    }
+
+    @Override
+    public void updateStatus(String status,Long eventId, Long userId) {
+        Participation participation = participationRepository.findByEvent_IdAndUser_Id(eventId,userId).get();
+        ParticipationStatusConverter converter = new ParticipationStatusConverter();
+        participation.setStatus(converter.convertToEntityAttribute(status));
+        participationRepository.save(participation);
+    }
+
+
 }

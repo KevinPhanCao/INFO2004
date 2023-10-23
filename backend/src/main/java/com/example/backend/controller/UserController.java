@@ -2,8 +2,11 @@ package com.example.backend.controller;
 
 import javax.validation.Valid;
 
+import com.example.backend.controller.model.UserInfoRequestV0;
+import com.example.backend.controller.model.UserResponseV0;
 import com.example.backend.exception.BackendException;
 import com.example.backend.exception.ErrorEnum;
+import com.example.backend.repository.UserRepository;
 import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +20,8 @@ import com.example.backend.service.OrganizationService;
 import com.example.backend.service.RoleService;
 import com.example.backend.service.UserService;
 
+import java.util.Optional;
+
 @RestController
 @RequestMapping("/user")
 public class UserController {
@@ -26,6 +31,9 @@ public class UserController {
     private OrganizationService organizationService;
     @Autowired
     private RoleService roleService;
+    @Autowired
+    private UserRepository userRepository;
+
 
     @PostMapping("/signup/individual")
     public void signupUser(@Valid @RequestBody UserSignupRequestVO requestVO) {
@@ -43,5 +51,49 @@ public class UserController {
         organizationService.signup(organization, user);
     }
 
+    @PostMapping("/update")
+    public void updateInfo(@Valid @RequestBody UserInfoRequestV0 requestV0,@Parameter(hidden = true) com.example.backend.security.user.User user){
+        User user1 = new User();
+        BeanUtils.copyProperties(user.getUser(),user1);
+        user1.setFirstName(requestV0.getFirstName());
+        user1.setLastName(requestV0.getLastName());
+        user1.setAvatar(requestV0.getAvatar());
+        userRepository.save(user1);
+    }
 
+    @GetMapping
+    public UserResponseV0 getUser(Long userId){
+        Optional<User> optionalUser = userRepository.findById(userId);
+        if(optionalUser.isPresent()){
+            User user = optionalUser.get();
+            UserResponseV0 responseV0 = new UserResponseV0();
+            BeanUtils.copyProperties(user,responseV0);
+            if(user.getOrganization()!=null)
+                responseV0.setOrganizationName(user.getOrganization().getName());
+            if(user.getRole()!=null)
+                responseV0.setRoleName(user.getRole().getName());
+            return responseV0;
+        }
+        else
+            throw new BackendException(ErrorEnum.ERROR, "no such user id");
+    }
+
+    @GetMapping("/reset")
+    public void resetPsw(@Parameter(hidden = true) com.example.backend.security.user.User user,String oldPsw, String newPsw){
+        Optional<User> byId = userRepository.findById(user.getUser().getId());
+        if(byId.isPresent()){
+            if(!byId.get().getPassword().equals(oldPsw))
+                throw new BackendException(ErrorEnum.ERROR,"wrong old psw");
+            User user1 = new User();
+            BeanUtils.copyProperties(user.getUser(),user1);
+            user1.setPassword(newPsw);
+            userRepository.save(user1);
+        }
+        else
+            throw new BackendException(ErrorEnum.ERROR,"no such user");
+
+    }
 }
+
+
+

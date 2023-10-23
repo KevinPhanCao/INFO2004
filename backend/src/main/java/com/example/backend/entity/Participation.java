@@ -4,6 +4,7 @@ import javax.persistence.*;
 
 import com.example.backend.constant.ParticipationStatus;
 import com.example.backend.entity.converter.ParticipationStatusConverter;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -22,9 +23,11 @@ public class Participation {
     private ParticipationStatus status;
     @JoinColumn(name = "user_id")
     @ManyToOne(fetch = FetchType.LAZY)
+    @JsonBackReference
     private User user;
     @JoinColumn(name = "event_id")
     @ManyToOne(fetch = FetchType.LAZY)
+    @JsonBackReference
     private Event event;
 
 }

@@ -1,5 +1,6 @@
 package com.example.backend.entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import lombok.Data;
 
 import java.time.LocalDateTime;
@@ -39,6 +40,7 @@ public class Event {
     @OneToMany(mappedBy = "event", fetch = FetchType.LAZY)
     private Set<Comment> comments;
     @OneToMany(mappedBy = "event", fetch = FetchType.LAZY)
+    @JsonManagedReference
     private Set<Participation> participations = new HashSet<>();
 
 }
