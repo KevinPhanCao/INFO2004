@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.Optional;
 
 import javax.servlet.http.HttpServletResponse;
+import javax.validation.Valid;
 
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +16,7 @@ import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -24,6 +26,7 @@ import org.springframework.web.multipart.MultipartFile;
 import com.example.backend.annotation.RawResponse;
 import com.example.backend.constant.OrganizationStatus;
 import com.example.backend.controller.model.OrganizationResponseVO;
+import com.example.backend.controller.model.OrganizationSignupRequestVO;
 import com.example.backend.entity.Organization;
 import com.example.backend.exception.BackendException;
 import com.example.backend.exception.ErrorEnum;
@@ -37,6 +40,14 @@ import io.swagger.v3.oas.annotations.Parameter;
 public class OrganizationController {
     @Autowired
     private OrganizationService organizationService;
+
+    @PostMapping("/submit")
+    public void submitOrganization(@Parameter(hidden = true) User user,
+            @Valid @RequestBody OrganizationSignupRequestVO requestVO) {
+        Organization organization = new Organization();
+        BeanUtils.copyProperties(requestVO, organization);
+        organizationService.signup(organization, user.getUser());
+    }
 
     /**
      * @param user

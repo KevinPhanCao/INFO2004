@@ -43,12 +43,10 @@ public class UserController {
     }
 
     @PostMapping("/signup/organization")
-    public void signupOrganization(@Valid @RequestBody OrganizationSignupRequestVO requestVO) {
-        Organization organization = new Organization();
-        BeanUtils.copyProperties(requestVO, organization);
+    public void signupOrganization(@Valid @RequestBody UserSignupRequestVO requestVO) {
         User user = new User();
         BeanUtils.copyProperties(requestVO, user);
-        organizationService.signup(organization, user);
+        userService.signup(user);
     }
 
     @PostMapping("/update")
