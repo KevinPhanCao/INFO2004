@@ -40,6 +40,10 @@ export default new Router({
         },{
             path: '/onlineChat',
             component: () => import('@/view/ChatPage/Chat.vue')
+        },{
+            path: '/announcement',
+            name:'announcement',
+            component: () => import('@/view/ANOPage/ANO.vue')
         },
 
 

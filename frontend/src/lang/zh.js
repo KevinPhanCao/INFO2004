@@ -65,6 +65,7 @@ export default {
         privacyPolicy:'隐私政策',
         contactUs:'联系我们',
         feedbackPage:'反馈页面',
-        businessCooperation:'商务合作'
+        businessCooperation:'商务合作',
+        announcement:'公告中心'
     }
 }
