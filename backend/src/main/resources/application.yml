@@ -22,6 +22,9 @@ spring:
       idle-timeout: 60000
   session:
     timeout: 3600
+  servlet:
+    multipart:
+      max-file-size: -1
 server:
   forward-headers-strategy: framework
   max-http-request-header-size: -1
