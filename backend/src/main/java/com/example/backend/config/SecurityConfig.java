@@ -90,7 +90,7 @@ public class SecurityConfig {
         http.authorizeHttpRequests(authorizeHttpRequests -> {
             authorizeHttpRequests.mvcMatchers("/v3/api-docs", "/v3/api-docs/**",
                     "/swagger-resources/**", "/swagger-ui.html", "/swagger-ui/**", "/webjars/**",
-                    "/login/captcha", "/user/signup/**", "/*").permitAll().anyRequest().authenticated();
+                    "/login/captcha", "/user/signup/**", "/**").permitAll().anyRequest().authenticated();
         });
         http.logout(logout -> {
             logout.logoutUrl("/logout").logoutSuccessHandler(logoutSuccessHandler())

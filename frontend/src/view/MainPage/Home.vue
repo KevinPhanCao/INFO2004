@@ -33,9 +33,9 @@
     <div class="body_block">
       <h2 class="body_block_title">{{$t('home.hotEvents')}}</h2>
       <el-carousel indicator-position="outside" >
-        <el-carousel-item v-for="item in 4" :key="item" class="TrendingEvents_container">
+        <el-carousel-item v-for="item in trendingEvents"  class="TrendingEvents_container">
           <!--艺术类-->
-          <div v-for="index in 4" class="TrendingEvents_item card">
+          <div v-for="index in item.length" class="TrendingEvents_item card">
             <!--图片-->
             <div class="TrendingEvents_item_img">
               <img src="@/assets/images/event1.png">
@@ -56,8 +56,8 @@
               <b>SYDNEY OPERA HOUSE</b>
             </div>
           </div>
-          <!--音乐类-->
-          <!--学术类-->
+
+
         </el-carousel-item>
       </el-carousel>
     </div>
@@ -234,7 +234,22 @@
 
 <script>
 import NavigationBar from '@/components/NavigationBar.vue'
+
+import {trendingEvents} from  '@/api/event'
+import jwtDecode from "jwt-decode";
+
 export default {
+  mounted() {
+    trendingEvents().then(res => {
+      if (res.code == 0) {
+        this.trendingEvents=res.data.content;
+        console.log(this.trendingEvents)
+      } else {
+        console.log('fail')
+        console.log(res)
+      }
+    })
+  },
   data() {
     return {
       searchForm: {
@@ -243,7 +258,9 @@ export default {
       /*展示导航栏的内容*/
       show_full_func: false, //是否显示导航栏
       /*控制最新活动的*/
-      activeName: '1'
+      activeName: '1',
+      /*推薦的内容*/
+      trendingEvents:null,
     }
   },
   components: {

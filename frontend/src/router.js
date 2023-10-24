@@ -40,8 +40,9 @@ export default new Router({
             path: '/announcement',
             name:'announcement',
             component: () => import('@/view/ANOPage/ANO.vue')
+        },{
+            path: '/share',
+            component: () => import('@/components/Share.vue')
         },
-
-
     ]
 })

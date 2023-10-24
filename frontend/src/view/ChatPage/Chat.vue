@@ -31,6 +31,12 @@ import { register } from 'vue-advanced-chat'
 register()
 
 export default {
+  mounted() {
+  //页面加载时读取聊天室的内容
+    },
+  components: {
+    NavigationBar
+  },
   data() {
     return {
       /*展示导航栏的内容*/
@@ -52,9 +58,6 @@ export default {
       messages: [],
       messagesLoaded: false
     }
-  },
-  components: {
-    NavigationBar
   },
   methods: {
     //负责发送信息的API
