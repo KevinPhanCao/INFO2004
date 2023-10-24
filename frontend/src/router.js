@@ -33,10 +33,6 @@ export default new Router({
         {
             path: '/resetPassword',
             component: () => import('@/view/LoginPage/ResetPassword.vue')
-        },
-        {
-            path: '/verify',
-            component: () => import('@/view/LoginPage/Verify.vue')
         },{
             path: '/onlineChat',
             component: () => import('@/view/ChatPage/Chat.vue')

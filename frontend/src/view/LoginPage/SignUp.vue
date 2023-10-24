@@ -149,22 +149,9 @@ export default {
               }).then(res => {
                 if (res.code == 200) {
                   console.log(res)
-                  this.$router.push({
-                    path: '/verify',
-                    query: {
-                      states: 0,
-                      email: this.loginForm.email
-                    }
-                  })
                 } else {
                   //这里改成不跳转
                   console.log(res.msg)
-                  this.$router.push({
-                    path: '/verify',
-                    query: {
-                      states: 2
-                    }
-                  })
                 }
               })
             } else {
