@@ -1,59 +1,68 @@
 <template>
   <div class="login_component">
-      <!--登陆界面-->
-      <div class="main_form" v-show="!reset_password">
-        <h3>{{$t('login.signIn')}}</h3>
-        <el-form :model="loginForm" ref="loginFormRef" :rules="loginForm_rules">
-          <!-- 邮箱 -->
-          <!-- mail -->
-          <el-form-item :label="$t('login.email')" prop="email" :error="errorMsg.mailErrorMsg">
-            <el-input :placeholder="$t('login.emailInfo')" type="text" v-model="loginForm.email"
-                      autocomplete="off"></el-input>
-          </el-form-item>
+    <!--登陆界面-->
+    <div class="main_form" v-show="!reset_password">
+      <h3>{{$t('login.signIn')}}</h3>
+      <el-form :model="loginForm" ref="loginFormRef" :rules="loginForm_rules">
+        <!-- 邮箱 -->
+        <!-- mail -->
+        <el-form-item :label="$t('login.email')" prop="email" :error="errorMsg.mailErrorMsg">
+          <el-input :placeholder="$t('login.emailInfo')" type="text" v-model="loginForm.email"
+                    autocomplete="off"></el-input>
+        </el-form-item>
 
-          <!-- 密码 -->
-          <!-- password -->
-          <el-form-item :label="$t('login.password')" prop="password" :error="errorMsg.passErrorMsg">
-            <el-input :placeholder="$t('login.passwordInfo')" v-model="loginForm.password"
-                      show-password></el-input>
-          </el-form-item>
+        <!-- 密码 -->
+        <!-- password -->
+        <el-form-item :label="$t('login.password')" prop="password" :error="errorMsg.passErrorMsg">
+          <el-input :placeholder="$t('login.passwordInfo')" v-model="loginForm.password"
+                    show-password></el-input>
+        </el-form-item>
 
-          <div class="forget_password">
-            <a @click="goResetPass()">{{$t('login.forgetPassword')}}</a>
+        <!-- 验证码 -->
+        <!-- captcha -->
+          <el-form-item :label="$t('login.captcha')" prop="captcha" :error="errorMsg.captchaErrorMsg" class="captcha_input left">
+            <el-input v-model="loginForm.captcha"></el-input>
+          </el-form-item>
+          <div label=" " class="captcha_img left">
+            <img :src="captcha_URL" @click="refresh_captcha()">
           </div>
+        <div class="clear"></div>
 
-          <!-- 按钮 -->
-          <!-- button -->
-          <el-form-item class="login_submit">
-            <el-button type="primary" @click="login('loginForm')" round>{{$t('login.signIn')}}</el-button>
-          </el-form-item>
+        <!-- 按钮 -->
+        <!-- button -->
+        <el-form-item class="login_submit">
+          <el-button type="primary" @click="login('loginForm')" round>{{$t('login.signIn')}}</el-button>
+        </el-form-item>
 
-        </el-form>
+        <div class="forget_password">
+          <a @click="goResetPass()">{{$t('login.forgetPassword')}}</a>
+        </div>
+      </el-form>
 
-      </div>
-      <!--重置密码界面-->
-      <div class="main_form" v-show="reset_password">
-        <h3>{{$t('login.ForgetPassword')}}</h3>
-        <!-- 重置密码表单 -->
-        <!-- form -->
-        <el-form :model="sendEmailForm" ref="sendEmailFormRef" :rules="loginForm_rules">
-          <!-- 邮箱 -->
-          <!-- mail -->
-          <el-form-item :label="$t('login.email')" prop="email" :error="errorMsg.sendEmailErrMsg">
-            <el-input :placeholder="$t('login.emailInfo')" type="text"
-                      v-model="sendEmailForm.email" autocomplete="off"></el-input>
-          </el-form-item>
+    </div>
+    <!--重置密码界面-->
+    <div class="main_form" v-show="reset_password">
+      <h3>{{$t('login.ForgetPassword')}}</h3>
+      <!-- 重置密码表单 -->
+      <!-- form -->
+      <el-form :model="sendEmailForm" ref="sendEmailFormRef" :rules="loginForm_rules">
+        <!-- 邮箱 -->
+        <!-- mail -->
+        <el-form-item :label="$t('login.email')" prop="email" :error="errorMsg.sendEmailErrMsg">
+          <el-input :placeholder="$t('login.emailInfo')" type="text"
+                    v-model="sendEmailForm.email" autocomplete="off"></el-input>
+        </el-form-item>
 
-          <!-- 按钮 -->
-          <el-form-item class="login_submit">
-            <el-button type="primary" @click="sendEmail('loginForm')" round>{{$t('login.sendEmail')}}</el-button>
-          </el-form-item>
-          <el-form-item>
-            <el-button @click="goLogin('loginForm')" round>{{$t('login.Back')}}</el-button>
-          </el-form-item>
-        </el-form>
+        <!-- 按钮 -->
+        <el-form-item class="login_submit">
+          <el-button type="primary" @click="sendEmail('loginForm')" round>{{$t('login.sendEmail')}}</el-button>
+        </el-form-item>
+        <el-form-item>
+          <el-button @click="goLogin('loginForm')" round>{{$t('login.Back')}}</el-button>
+        </el-form-item>
+      </el-form>
 
-      </div>
+    </div>
   </div>
 </template>
 
@@ -72,6 +81,10 @@ import {verifyEmail} from '@/api/account'
 /*bind data*/
 export default {
   /*All data on this page*/
+  props: {
+    /*是否重新访问了该页面*/
+    reset_password : Boolean,
+  },
   data() {
     /*Implementation of verification rules and error messages */
     let validateEmail = (rule, value, callback) => {
@@ -83,11 +96,13 @@ export default {
     }
     /*data*/
     return {
+      captcha_URL:'http://localhost:8080/login/captcha',
       /*Login form data*/
       loginForm:
           {
             email: '',
             password: '',
+            captcha:''
           },
       /*Reset password form data*/
       sendEmailForm: {
@@ -108,18 +123,24 @@ export default {
           {
             required: true, message: i18n.t('login.requirePassword'), trigger: 'blur'
           }
-        ]
+        ],
+        captcha: [
+          {
+            required: true, message: i18n.t('login.requireCaptcha'), trigger: 'blur'
+          }
+        ],
       },
       /*Error message interface*/
       errorMsg: {
         mailErrorMsg: '',
         passErrorMsg: '',
-        sendEmailErrMsg: ''
+        sendEmailErrMsg: '',
+        captchaErrorMsg:''
       },
 
       /*Control variable
       used to display the "Login Form" or "Reset Password Form" on this page*/
-      reset_password: false,
+      //reset_password: false,
     };
   },
   /*methods involved*/
@@ -133,13 +154,13 @@ export default {
     resetForm(formName) {
       this.$refs[formName].resetFields()
     },
+    refresh_captcha(){
+      this.captcha_URL=this.captcha_URL+'?';
+    },
     /*跳转事件*/
     /*jump event*/
     goHome() {
       this.$router.push('/home')
-    },
-    goSignUp() {
-      this.$router.push('/signUp')
     },
     goResetPass() {
       this.reset_password = true
@@ -256,37 +277,52 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.main_form {
-  min-height: 300px;
+.left{
+  float: left;
 }
 
+.clear{
+  clear: both;
+}
+
+.main_form {
+  //min-height: 300px;
+}
+
+.el-form-item {
+  width: 300px;
+  margin: auto;
+  margin-bottom: 10px;
+}
+/deep/ .el-form--label-top .el-form-item__label {
+  padding-bottom: 0px;
+}
+
+.captcha_input{
+  width: 160px;
+}
+.captcha_img{
+  width: 120px;
+  margin-left: 20px;
+  margin-top: 45px;
+  img{width: 100%}
+}
 .forget_password {
   color: gray;
-  font-size: 13px;
+  font-size: 11px;
   cursor: pointer;
   display: flex;
   justify-content: flex-end;
+  margin-bottom: 5px;
 }
 
 .login_submit {
-  margin-top: 20px;
+  margin-top: 15px;
 }
 
 button {
   width: 300px;
 }
 
-.to_signUp {
-  display: flex;
-  justify-content: flex-end;
-  font-size: 10px;
-  text-decoration: none;
-  margin-right: 15px;
-}
-
-.to_signUp > a {
-  text-decoration: none;
-  color: #0000d4;
-}
 </style>
   

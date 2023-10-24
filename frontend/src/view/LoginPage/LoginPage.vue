@@ -13,7 +13,7 @@
 
       <div class="login_components">
         <!--登陆界面-->
-        <SignIn v-show="current_page==='login'"></SignIn>
+        <SignIn v-show="current_page==='login'" :reset_password ="reset_password"></SignIn>
         <!--重置密码界面-->
         <!--注册界面-->
         <SignUp v-show="current_page==='signUp'"></SignUp>
@@ -51,12 +51,13 @@ export default {
       /*用于切换页面
       * login,forgetPassword,signUp */
       current_page: 'login',
+      reset_password :false
     };
   },
   components: {
     SignIn,
     SignUp
-},
+  },
   /*methods involved*/
   methods: {
     changeLang(lang) {
@@ -122,9 +123,9 @@ export default {
 
 .jump_page{
   float: right;
-  font-size: 10px;
+  font-size: 11px;
   text-decoration: none;
-  margin-right: 15px;
+  //margin-right: 15px;
   a {
     text-decoration: none;
     color: #0000d4;

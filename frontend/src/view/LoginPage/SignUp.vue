@@ -204,7 +204,7 @@ export default {
 .el-form-item {
   width: 300px;
   margin: auto;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 /deep/ .el-form--label-top .el-form-item__label {
   padding-bottom: 0px;
@@ -221,7 +221,7 @@ export default {
 }
 
 .login_submit {
-  margin-top: 20px;
+  margin-top: 19px;
 }
 
 button {
