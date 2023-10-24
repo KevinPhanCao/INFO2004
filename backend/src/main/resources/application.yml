@@ -25,6 +25,17 @@ spring:
   servlet:
     multipart:
       max-file-size: -1
+  mail:
+    host: smtp.qq.com
+    port: 465
+    username: 1136372712@qq.com
+    password: towruvxaupjqfgic
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
 server:
   forward-headers-strategy: framework
   max-http-request-header-size: -1
@@ -33,6 +44,7 @@ server:
       cookie:
         name: SESSION
         max-age: -1
+
 cors:
   configuration:
     allowed-origins: '*'
