@@ -33,9 +33,8 @@
     <div class="body_block">
       <h2 class="body_block_title">{{$t('home.hotEvents')}}</h2>
       <el-carousel indicator-position="outside" >
-        <el-carousel-item v-for="item in trendingEvents"  class="TrendingEvents_container">
-          <!--艺术类-->
-          <div v-for="index in item.length" class="TrendingEvents_item card">
+        <el-carousel-item v-for="item in 4"  class="TrendingEvents_container">
+          <div v-for="index in 4" class="TrendingEvents_item card">
             <!--图片-->
             <div class="TrendingEvents_item_img">
               <img src="@/assets/images/event1.png">
@@ -240,7 +239,7 @@ import jwtDecode from "jwt-decode";
 
 export default {
   mounted() {
-    trendingEvents().then(res => {
+    /*trendingEvents().then(res => {
       if (res.code == 0) {
         this.trendingEvents=res.data.content;
         console.log(this.trendingEvents)
@@ -248,7 +247,7 @@ export default {
         console.log('fail')
         console.log(res)
       }
-    })
+    })*/
   },
   data() {
     return {

@@ -1,18 +1,73 @@
 <template>
   <div class="share">
-    <div class="share_container">
-      <div>
-        <div class="circle"></div>
+
+    <div class="eventCard" ref="event">
+      <div class="button">
+        <i class="el-icon-circle-close" @click="hideShare"></i>
+        <i class="el-icon-download" @click="downloadImg"></i>
+      </div>
+      <div >
+        <div class="card_container">
+          <img src="@/assets/images/event1.png" class="image">
+        </div>
+        <div class="content" >
+          <div class="content_info left" >
+            <!--标题-->
+            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
+
+            <!--日期-->
+            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_date">
+              31 DECEMBER 2023
+            </div>
+            <!--地点-->
+            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_info">
+              <b>SYDNEY OPERA HOUSE</b>
+            </div>
+          </div>
+          <div class="content_QRcode left" ref="qrCodeUrl">
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
 <script>
+import QRCode from 'qrcodejs2';
+import {ToImage} from '@/utils/domToImg'
+
 export default {
+  mounted() {
+    console.log(this.centerDialogVisible)
+    var qrcode = new QRCode(this.$refs.qrCodeUrl, {
+      text: 'xxxx', // 需要转换为二维码的内容
+      width: 90,
+      height: 90,
+      colorDark: '#000000',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H
+    })
+  },
+  props:{
+    eventDetail:{
+      img:'1',
+      title:'2',
+      location:'3',
+      date:'4',
+      url:'5'
+    }
+  },
   data(){
     return{
       centerDialogVisible: false
+    }
+  },
+  methods:{
+    hideShare(){
+      this.$emit('hideShare',true)
+    },
+    downloadImg(){
+      ToImage(this.$refs.event)
     }
   }
 }
@@ -21,33 +76,86 @@ export default {
 <style scoped>
 .share{
   height: 100%;
-  width:100%
+  width:100%;
+  background-color: rgba(95, 95, 95, 0.2);
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
 }
-.share_container{
-  width: 200px;
-  height: 100px;
+.left{
+  float: left;
+}
+
+.eventCard{
+  width: 320px;
+  background-color: white;
+  border-radius: 4px;
+  border: 1px solid #ebeef5;
+  background-color: #fff;
+  color: #303133;
+  transition: .3s;
   position: relative;
-  background-color: #3498db; /* 矩形的背景颜色 */
 }
 
-.circle {
-  width: 100px;
-  height: 50px;
-  background-color: transparent; /* 洞的背景颜色为透明 */
+.button{
   position: absolute;
-  top: 25px; /* 调整洞的垂直位置，使其居中 */
-  left: 50px; /* 调整洞的水平位置，使其居中 */
+  z-index: 999;
+  top: -5px;
+  right: -40px;
+  font-size: 1.5em;
+  width: 1.5em;
 }
-
-.circle::before {
-  content: "";
+.button>i{
+  cursor: pointer;
+  padding-bottom: 5px;
+}
+.card_container{
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+}
+.card_container>img{
   display: block;
-  width: 40px; /* 洞的宽度 */
-  height: 40px; /* 洞的高度 */
-  background-color: #fff; /* 洞的颜色 */
-  position: absolute;
-  top: 5px; /* 调整洞的内部圆形的垂直位置，使其居中 */
-  left: 5px; /* 调整洞的内部圆形的水平位置，使其居中 */
-  border-radius: 50%; /* 让内部圆形成为一个圆 */
+  height: 100%;
+}
+.content{
+  width: 100%;
+
+}
+.content_info{
+  width: 62%;
+  padding: 14px;
+  padding-right: 0;
+}
+.content_QRcode{
+  width: 31%;
+  height: 20px;
+  margin-top: 15px;
+}
+.TrendingEvents_item_txt{
+  width: 90%;
+  margin-top: 3px;
+  font-size: 0.8em;
+  color: #575757;
+  cursor: pointer;
+}
+.TrendingEvents_item_txt_title{
+  color: #ec467a;
+  font-weight: bold;
+  margin-top: 5px;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+.TrendingEvents_item_txt_date{
+  margin-top: 10px;
+  cursor: pointer;
+}
+.TrendingEvents_item_txt_info{
+  font-weight: bold;
+  margin-top: 2px;
+  cursor: pointer;
 }
 </style>
