@@ -155,7 +155,7 @@ export default {
       this.$refs[formName].resetFields()
     },
     refresh_captcha(){
-      this.captcha_URL=this.captcha_URL+'?random='+Math.random() * 10;
+      this.captcha_URL='http://localhost:8080/login/captcha?random='+Math.random() * 10;
     },
     /*跳转事件*/
     /*jump event*/
