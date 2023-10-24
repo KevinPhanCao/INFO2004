@@ -32,9 +32,4 @@ public class Organization {
     @Column(name = "status")
     @Convert(converter = OrganizationStatusConverter.class)
     private OrganizationStatus status;
-
-    @Lob
-    @Column(name = "documentation", columnDefinition="BLOB")
-    private byte[] documentation;
-
 }

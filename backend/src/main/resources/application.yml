@@ -36,6 +36,7 @@ spring:
           auth: true
           ssl:
             enable: true
+            trust: smtp.qq.com
 server:
   forward-headers-strategy: framework
   max-http-request-header-size: -1

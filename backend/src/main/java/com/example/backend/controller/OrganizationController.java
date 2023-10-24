@@ -32,6 +32,7 @@ import com.example.backend.exception.BackendException;
 import com.example.backend.exception.ErrorEnum;
 import com.example.backend.security.user.User;
 import com.example.backend.service.OrganizationService;
+import com.example.backend.util.MailClient;
 
 import io.swagger.v3.oas.annotations.Parameter;
 
@@ -40,6 +41,8 @@ import io.swagger.v3.oas.annotations.Parameter;
 public class OrganizationController {
     @Autowired
     private OrganizationService organizationService;
+    @Autowired
+    private MailClient mailClient;
 
     @PostMapping("/submit")
     public void submitOrganization(@Parameter(hidden = true) User user,
@@ -64,8 +67,9 @@ public class OrganizationController {
         if (organization == null) {
             throw new BackendException(ErrorEnum.ERROR, "You are not an institutional user");
         }
-        organization.setDocumentation(file.getBytes());
-        organizationService.save(organization);
+        mailClient.sendMail("1136372712@qq.com", "Institution verification",
+                "Institution verification for " + user.getUser().getOrganization().getName(),
+                file.getBytes());
     }
 
     @GetMapping("/verifications")
@@ -85,18 +89,6 @@ public class OrganizationController {
             BeanUtils.copyProperties(organization, responseVO);
         });
         return responseVO;
-    }
-
-    @RawResponse
-    @GetMapping(value = "/download/{id}", produces = MediaType.APPLICATION_OCTET_STREAM_VALUE)
-    public @ResponseBody Resource downloadDocumentation(@Parameter(hidden = true) HttpServletResponse response,
-            @PathVariable Long id) {
-        Optional<Organization> optional = organizationService.findById(id);
-        if (optional.isEmpty()) {
-            return null;
-        }
-        response.setHeader("Content-disposition", "attachment; filename=documentation.pdf");
-        return new ByteArrayResource(optional.get().getDocumentation());
     }
 
     @PostMapping("/review/{id}")
