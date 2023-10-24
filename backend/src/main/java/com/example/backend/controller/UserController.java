@@ -4,16 +4,17 @@ import javax.validation.Valid;
 
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import com.example.backend.controller.model.UserSignupRequestVO;
 import com.example.backend.entity.User;
 import com.example.backend.service.OrganizationService;
 import com.example.backend.service.RoleService;
 import com.example.backend.service.UserService;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
 
 @RestController
 @RequestMapping("/user")
@@ -36,5 +37,14 @@ public class UserController {
             roleService.findById(requestVO.getRoleId()).ifPresent(user::setRole);
         }
         userService.saveUser(user);
+    }
+    @PutMapping("/{userId}/upload-avatar")
+    public ResponseEntity<Void> uploadAvatar(@RequestParam("file") MultipartFile file, @PathVariable("userId") Long userId) {
+        try {
+            userService.uploadAvatar(userId, file);
+            return ResponseEntity.ok().build();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 }

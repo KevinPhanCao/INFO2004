@@ -7,6 +7,7 @@ import java.util.Set;
 
 import javax.validation.Valid;
 
+import com.google.maps.model.PlaceDetails;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -30,6 +31,7 @@ import com.example.backend.entity.Event;
 import com.example.backend.security.user.User;
 import com.example.backend.service.CommentService;
 import com.example.backend.service.EventService;
+import com.example.backend.service.GoogleMapService;
 
 import io.swagger.v3.oas.annotations.Parameter;
 
@@ -40,6 +42,8 @@ public class EventController {
     private EventService eventService;
     @Autowired
     private CommentService commentService;
+    @Autowired
+    private GoogleMapService googleMapService;
 
     @GetMapping("/events")
     public Page<EventResponseVO> findAllEvents(@RequestParam String keyword, Pageable pageable) {
@@ -103,5 +107,21 @@ public class EventController {
             comment.setUser(user.getUser());
             commentService.save(comment);
         });
+    }
+    @PostMapping("/events")
+    public void showMap(@Parameter(hidden = true) User user, @Valid @RequestBody EventRequestVO requestVO) {
+        Event event = new Event();
+        BeanUtils.copyProperties(requestVO, event);
+        event.setUser(user.getUser());
+
+        // Suppose the request contains an address or place name
+        PlaceDetails placeDetails = googleMapService.getPlaceDetails(requestVO.getLocation());
+        if (placeDetails != null) {
+            // Store the latitude and longitude or other location details
+            event.setLatitude(placeDetails.geometry.location.lat);
+            event.setLongitude(placeDetails.geometry.location.lng);
+        }
+
+        eventService.save(event);
     }
 }

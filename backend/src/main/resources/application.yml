@@ -29,3 +29,6 @@ server:
       cookie:
         name: SESSION
         max-age: -1
+google:
+  maps:
+    apikey=YOUR_API_KEY:
