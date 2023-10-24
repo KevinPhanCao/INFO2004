@@ -40,6 +40,7 @@ export default {
         noSuchUser:'No such user',
         incorrectPassword:'Incorrect password',
         invalidPasswordLength:'Password must have a minimum of 8 characters.',
+        incorrectCaptcha:'Incorrect code',
         passwordLackNumber:'Password must include a number.',
         passwordLackLetter:'Password must contain at least one letter.',
         passwordNotMatch:'Does not match password field.',

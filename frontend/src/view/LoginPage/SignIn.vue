@@ -155,7 +155,7 @@ export default {
       this.$refs[formName].resetFields()
     },
     refresh_captcha(){
-      this.captcha_URL=this.captcha_URL+'?';
+      this.captcha_URL=this.captcha_URL+'?random='+Math.random() * 10;
     },
     /*跳转事件*/
     /*jump event*/
@@ -179,6 +179,7 @@ export default {
             //let password = encrypt(this.loginForm.password)
             this.errorMsg.passErrorMsg = ''
             this.errorMsg.mailErrorMsg = ''
+            this.errorMsg.captchaErrorMsg=''
             if (valid) {
               /*console.log(this.loginForm.email);
               console.log(this.loginForm.password);*/
@@ -186,8 +187,9 @@ export default {
               /*submit
               * Call the submitLogin method under submitLogin.js*/
               submitLogin({
-                email: this.loginForm.email,
-                password: this.loginForm.password
+                username: this.loginForm.email,
+                password: this.loginForm.password,
+                captcha:this.loginForm.captcha,
               }).then(res => {
                 /*response*/
                 /*success*/
@@ -215,6 +217,8 @@ export default {
                   }
                   if (res.msg.indexOf("password") != '-1') {
                     this.errorMsg.passErrorMsg = i18n.t('login.incorrectPassword')
+                  }if(res.msg.indexOf("captcha")!='-1'){
+                    this.errorMsg.captchaErrorMsg=i18n.t('login.incorrectCaptcha')
                   }
                 }
               })
@@ -302,10 +306,11 @@ export default {
   width: 160px;
 }
 .captcha_img{
-  width: 120px;
+  width: 118px;
   margin-left: 20px;
   margin-top: 45px;
   img{width: 100%}
+  cursor: pointer;
 }
 .forget_password {
   color: gray;

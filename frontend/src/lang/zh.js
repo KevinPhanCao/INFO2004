@@ -41,6 +41,7 @@ export default {
         incorrectPassword:'密码错误',
         invalidPasswordLength:'密码长度必须至少8个字符',
         passwordLackNumber:'密码必须包含数字',
+        incorrectCaptcha:'验证码错误',
         passwordLackLetter:'密码必须包含至少一个字母',
         passwordNotMatch:'两次输入的密码不一致',
         requireFirstName:'必须填写名字',
