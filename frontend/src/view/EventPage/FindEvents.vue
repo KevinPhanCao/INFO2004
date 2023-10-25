@@ -12,61 +12,62 @@
             <el-form-item label="Keywords" prop="keywords">
               <el-input v-model="eventForm.keywords"  ></el-input>
             </el-form-item>
-            <el-form-item label="活动时间">
-              <el-col :span="11">
-                <el-form-item prop="startDate">
-                  <el-date-picker type="date" placeholder="选择日期" v-model="eventForm.startDate" style="width: 100%;"></el-date-picker>
-                </el-form-item>
-              </el-col>
-              <el-col class="line" :span="1">-</el-col>
-              <el-col :span="11">
-                <el-form-item prop="endDate">
-                  <el-date-picker type="date" placeholder="选择日期" v-model="eventForm.endDate" style="width: 100%;"></el-date-picker>
-                </el-form-item>
-              </el-col>
-            </el-form-item>
-            <el-form-item label="活动类别" prop="category">
-              <el-checkbox-group v-model="eventForm.category">
-                <el-checkbox label="美食/餐厅线上活动" name="category"></el-checkbox>
-                <el-checkbox label="地推活动" name="category"></el-checkbox>
-                <el-checkbox label="线下主题活动" name="category"></el-checkbox>
-                <el-checkbox label="单纯品牌曝光" name="category"></el-checkbox>
-              </el-checkbox-group>
-            </el-form-item>
-            <el-form-item label="活动地点" prop="location">
-              <el-checkbox-group v-model="eventForm.location">
-                <el-checkbox label="美食/餐厅线上活动" name="location"></el-checkbox>
-                <el-checkbox label="地推活动" name="location"></el-checkbox>
-              </el-checkbox-group>
-            </el-form-item>
+
+            <el-collapse-transition>
+              <div v-show="show3">
+              <el-form-item label="活动时间">
+                <el-col :span="11">
+                  <el-form-item prop="startDate">
+                    <el-date-picker type="date" placeholder="选择日期" v-model="eventForm.startDate" style="width: 100%;"></el-date-picker>
+                  </el-form-item>
+                </el-col>
+                <el-col class="line" :span="1">-</el-col>
+                <el-col :span="11">
+                  <el-form-item prop="endDate">
+                    <el-date-picker type="date" placeholder="选择日期" v-model="eventForm.endDate" style="width: 100%;"></el-date-picker>
+                  </el-form-item>
+                </el-col>
+              </el-form-item>
+              <el-form-item label="活动类别" prop="category">
+                <el-checkbox-group v-model="eventForm.category">
+                  <el-checkbox label="美食/餐厅线上活动" name="category"></el-checkbox>
+                  <el-checkbox label="地推活动" name="category"></el-checkbox>
+                  <el-checkbox label="线下主题活动" name="category"></el-checkbox>
+                  <el-checkbox label="单纯品牌曝光" name="category"></el-checkbox>
+                </el-checkbox-group>
+              </el-form-item>
+              <el-form-item label="活动地点" prop="location">
+                <el-checkbox-group v-model="eventForm.location">
+                  <el-checkbox label="美食/餐厅线上活动" name="location"></el-checkbox>
+                  <el-checkbox label="地推活动" name="location"></el-checkbox>
+                </el-checkbox-group>
+              </el-form-item>
+              </div>
+            </el-collapse-transition>
             <el-form-item>
+              <el-button  type="primary" >提交</el-button>
               <el-button  @click="resetForm('eventForm')">重置表单</el-button>
             </el-form-item>
           </el-form>
+        <div @click="show3 = !show3" class="moreOption">
+          <span v-show="!show3">
+          <i class="el-icon-caret-bottom moreOption_button"></i>
+          </span>
+          <span v-show="show3">
+          <i class="el-icon-caret-top moreOption_button"></i>
+          </span>
 
-          <!--更详细的搜索-->
-          <!--div>
-            <el-button @click="show3 = !show3">Click Me</el-button>
-
-            <div style="margin-top: 20px; height: 200px;">
-              <el-collapse-transition>
-                <div v-show="show3">
-                  <div class="transition-box">el-collapse-transition</div>
-                  <div class="transition-box">el-collapse-transition</div>
-                </div>
-              </el-collapse-transition>
-            </div>
-          </div-->
+        </div>
 
       </div>
       <!--结果页面-->
       <div class="searchResult">
         <!--有多少条结果-->
-        <div>
+        <div class="searchResult_text">
           Find 10 results
         </div>
         <!--容器-->
-        <div>
+        <div class="searchResult_cards">
           <div v-for="index in 4" :key="index" class="TrendingEvents_item card">
             <!--图片-->
             <div class="TrendingEvents_item_img">
@@ -87,6 +88,13 @@
             <!--地点-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_info">
               <i class="el-icon-map-location"></i> <b>SYDNEY OPERA HOUSE</b>
+            </div>
+            <!--发布者-->
+            <div class="event_publisher">
+              <div class="left event_publisher_avatar">
+                <img src="@/assets/images/event1.png">
+              </div>
+              <div class="left event_publisher_name">User Name</div>
             </div>
           </div>
         </div>
@@ -135,10 +143,12 @@ export default {
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.5);
   cursor: pointer;
+  background-color: white;
 }
 
 .findEvents{
   width: 100%;
+  padding-bottom: 100px;
 }
 
 .body{
@@ -147,6 +157,9 @@ export default {
   justify-content: center;
   align-items: center;
   flex-direction: column;
+  //background-image: url("~@/assets/images/EventPage/eventBg.png");
+  //background-size: 100%;
+  //background-repeat: no-repeat;
 }
 
 .searchArea{
@@ -156,6 +169,7 @@ export default {
   border: 1px solid #ebebeb;
   border-radius: 3px;
   transition: .2s;
+  background-color: white;
 
 }
 
@@ -172,10 +186,33 @@ export default {
   flex-direction: column;
 }
 
+.moreOption{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding-bottom: 15px;
+}
+
+.moreOption_button{
+  color: #2865ee;
+  cursor: pointer;
+}
+
 .searchResult{
   margin-top: 40px;
   height: 500px;
-  width: 80%;
+  width: 85%;
+}
+
+.searchResult_text{
+  color: #525252;
+  font-size: 0.9em;
+  margin-left: 3%;
+}
+.searchResult_cards{
+  margin-top: 10px;
 }
 
 .TrendingEvents_container{
@@ -188,7 +225,7 @@ export default {
 .TrendingEvents_item{
   float: left;
   width: 21%;
-  height: 400px;
+  height: 490px;
   margin-left: 3%;
   margin-top: 10px;
   overflow: hidden;
@@ -196,7 +233,7 @@ export default {
 
 .TrendingEvents_item_img{
   width: 100%;
-  height:50%;
+  height:40%;
   overflow: hidden;
   border-radius: 5px;
   img{
@@ -217,5 +254,31 @@ export default {
   margin-top: 20px;
   font-size: 1em;
   cursor: pointer;
+  max-height: 25px;
+}
+
+.event_publisher{
+  width: 90%;
+  margin: 0 auto;
+  margin-top: 20px;
+  padding-top: 15px;
+  height: 50px;
+  text-align: center;
+  border-top: 1px dashed #666;
+}
+
+.event_publisher_avatar{
+  width: 55px;
+  height:55px;
+  border-radius:50%;
+  background-color: yellow;
+  overflow: hidden;
+}
+.event_publisher_name{
+  margin-left: 18px;
+  line-height: 50px;
+  text-align: center;
+  font-weight: bolder;
+  color: #3d3d3d;
 }
 </style>
