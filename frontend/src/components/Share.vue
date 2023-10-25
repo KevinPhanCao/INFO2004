@@ -17,11 +17,11 @@
 
             <!--日期-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_date">
-              31 DECEMBER 2023
+              <i class="el-icon-date"></i> &nbsp;31 DECEMBER 2023
             </div>
             <!--地点-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_info">
-              <b>SYDNEY OPERA HOUSE</b>
+              <i class="el-icon-map-location"></i> &nbsp;<b>SYDNEY OPERA HOUSE</b>
             </div>
           </div>
           <div class="content_QRcode left" ref="qrCodeUrl">

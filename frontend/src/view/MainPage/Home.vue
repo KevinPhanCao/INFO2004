@@ -48,11 +48,12 @@
             </div>
             <!--日期-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_date">
-              31 DECEMBER 2023
+              <i class="el-icon-date"></i>
+               &nbsp;31 DECEMBER 2023
             </div>
             <!--地点-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_info">
-              <b>SYDNEY OPERA HOUSE</b>
+              <i class="el-icon-map-location"></i> <b>SYDNEY OPERA HOUSE</b>
             </div>
           </div>
 
@@ -67,7 +68,7 @@
     <!--最新活动-->
     <div class="body_block">
         <h2 class="body_block_title">{{$t('home.latestEvents')}}
-        <img class="latest_events_title_img" src="@/assets/images/icons/refresh.png">
+          <i class="el-icon-refresh"></i>
         </h2>
 
       <!--贴图页-->
@@ -88,11 +89,11 @@
                 </div>
                 <!--日期-->
                 <div class="TrendingEvents_item_txt TrendingEvents_item_txt_date">
-                  31 DECEMBER 2023
+                  <i class="el-icon-date"></i> &nbsp;31 DECEMBER 2023
                 </div>
                 <!--地点-->
                 <div class="TrendingEvents_item_txt TrendingEvents_item_txt_info">
-                  <b>SYDNEY OPERA HOUSE</b>
+                  <i class="el-icon-map-location"></i> &nbsp;<b>SYDNEY OPERA HOUSE</b>
                 </div>
               </div>
             </el-collapse-item>
@@ -361,6 +362,10 @@ export default {
 }
 .body_block_title{
   margin-left: 8%;
+  i{
+    margin-left: 10px;
+    cursor: pointer;
+  }
 }
 .TrendingEvents_container{
   display: flex;
