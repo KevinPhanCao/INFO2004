@@ -82,7 +82,12 @@ export default {
             this.$router.push('/profile')
         },
         goFindEvents(){
-          this.$router.push('/findEvents')
+          this.$router.push({
+            path: '/findEvents',
+            query: {
+              keywords: this.form.eventKeyWord
+            }
+          })
       }
     }
 }
