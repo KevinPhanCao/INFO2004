@@ -8,39 +8,58 @@ Vue.use(Vuex)
 // 存储所有数据的状态
 const state = {
     isLogin: false,
-    token: '', //登陆状态
-    email: '',
-    id: '',
+    //token: '', //登陆状态
+
     lang:'en', //默认语言
+    profile:{
+        id: '',
+        email: '',
+        firstName:'',
+        lastName:'',
+        fullName:'',
+        avatarUrl:'',
+    },
+
 }
 
 const getters = {
-    getToken(state) {   // 获取本地存储的登录信息
+    /*getToken(state) {   // 获取本地存储的登录信息
         return state.token
+    },*/
+
+    getLang(state){
+        return state.lang
     },
     getLoginState(state) {
         return state.isLogin
     },
-    getEmail(state) {
-        return state.email
-    },
     getId(state) {
-        return state.id
+        return state.profile.id
     },
-    getLang(state){
-        return state.lang
-    }
+    getEmail(state) {
+        return state.profile.email
+    },
+    getFirstName(state) {
+        return state.profile.firstName
+    },
+    getLastName(state) {
+        return state.profile.lastName
+    },
+    getFullName(state) {
+        return state.profile.fullName
+    },
+    getAvatarUrl(state) {
+        return state.profile. avatarUrl
+    },
+
 }
 
 //唯一修改本地值的方法（同步阻塞）
 const mutations = {
-    $_setToken(state, value) { // 设置存储token
+    /*$_setToken(state, value) { // 设置存储token
         state.token = value;
         //window.localStorage.setItem("token", value)
         state.isLogin = true
-    },
-    $_setLang(state, lang) { // 设置存储token
-        state.lang = lang;
     },
 
     $_removeToken(state) {  // 删除token
@@ -49,12 +68,39 @@ const mutations = {
         state.email = ''
         state.id = ''
     },
-    $_setEmail(state, data) {
-        state.email = data
+    */
+
+    $_setLang(state, lang) { // 设置语言
+        state.lang = lang;
     },
+
+
+    /*Login要用到的*/
+    $_setLoginState(state, data) {
+        state.isLogin = data
+    },
+
     $_setId(state, data) {
-        state.id = data
+        state.profile.id = data
     },
+
+    $_setEmail(state, data) {
+        state.profile.email = data
+    },
+
+    $_setFirstName(state, data) {
+        state.profile.firstName = data
+        //自动更新全名
+        state.profile.fullName = state.profile.fullName+' '+state.profile.lastName
+    },
+    $_setLastName(state, data) {
+        state.profile.lastName = data
+        state.profile.fullName = state.profile.fullName+' '+state.profile.lastName
+    },
+    $_setAvatarUrl(state, data) {
+        state.profile.avatarUrl= data
+    },
+
 
 }
 

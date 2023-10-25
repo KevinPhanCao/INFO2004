@@ -48,5 +48,6 @@ server:
 
 cors:
   configuration:
-    allowed-origins: '*'
-    allowed-methods: GET, POST
+    allowed-origins: 'http://localhost:9000/'
+    allowed-methods: GET, POST, PUT
+    allow-credentials: true
