@@ -63,24 +63,7 @@ export default {
             this.$router.push('/login')
         },
         SignOut() {
-            this.$confirm('Do you want to sign out?', 'Alert', {
-                confirmButtonText: 'Yes',
-                cancelButtonText: 'Cancel',
-                dangerouslyUseHTMLString: true,
-            }).then(() => {
-                this.$message({
-                    type: 'success',
-                    message: 'Signed out'
-                });
-                this.$store.commit('$_removeToken');
-            }).catch(() => {
-                this.$message({
-                    type: 'info',
-                    message: 'Cancelled'
-                });
-            });
-            //执行注销操作
-
+          this.$store.commit('$_signOut');
         },
         goProfile() {
             this.$router.push('/profile')

@@ -206,14 +206,11 @@ export default {
                   //name
                   this.$store.commit('$_setFirstName', res.data.firstName)
                   this.$store.commit('$_setLastName', res.data.lastName)
+
                   //avatar
                   //this.$store.commit('$_setAvatarUrl', res.data.avatar)
+                  this.$router.push('/home')
 
-                  /*console.log(code.email)
-                  console.log(code._id)*/
-                  //返回上一页
-                  /*go back to the last page*/
-                  //this.$router.go(-1);
                 } else {
                   /*error*/
                   console.log(res.message)

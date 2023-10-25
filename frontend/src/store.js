@@ -101,7 +101,15 @@ const mutations = {
         state.profile.avatarUrl= data
     },
 
-
+    $_signOut(state){
+        state.isLogin = false
+        state.profile.id = ''
+        state.profile.email = ''
+        state.profile.firstName = ''
+        state.profile.lastName = ''
+        state.profile.fullName = ''
+        state.profile.avatarUrl =''
+    }
 }
 
 //异步调用
