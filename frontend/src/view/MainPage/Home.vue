@@ -16,10 +16,10 @@
       <div class="sub_title">{{$t('home.subtitle')}}</div>
     </div>
     <!--搜索框区域-->
-    <div class="search_bar">
+    <div class="search_bar" @keydown.enter="goFindEvents">
       <el-form ref="form" :model="searchForm" label-width="0px">
         <el-form-item>
-          <el-input v-model="searchForm.event" :placeholder="$t('home.searchArea')"></el-input>
+          <el-input v-model="searchForm.event" :placeholder="$t('home.searchArea')" ></el-input>
         </el-form-item>
         <!--搜索按钮-->
         <!--el-button icon="el-icon-search" circle class="search_button" @click="searchByTitle('form')">
@@ -271,6 +271,15 @@ export default {
     },
     goFeedback(){
       this.$router.push('/feedback')
+    },
+    goFindEvents(){
+      console.log('1')
+      this.$router.push({
+        path: '/findEvents',
+        query: {
+          keywords: this.searchForm.event
+        }
+      })
     }
   }
 }

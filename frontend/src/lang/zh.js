@@ -4,7 +4,8 @@ export default {
         profile:'个人资料',
         signIn:'登录',
         signOut:'注销',
-        searchEvents:'搜索活动...'
+        searchEvents:'搜索活动...',
+        findEvent:'发现活动'
     },
     login:{
         signIn:'登录',

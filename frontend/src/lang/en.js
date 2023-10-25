@@ -4,7 +4,8 @@ export default {
         profile:'Profile',
         signIn:'Sign In',
         signOut:'Sign Out',
-        searchEvents:'Search Events...'
+        searchEvents:'Search Events...',
+        findEvent:'Find Events'
     },
     login:{
         signIn:'Sign In',

@@ -19,10 +19,12 @@
             <!--登录-->
             <el-menu-item index="2" class="right signIn" @click="goSignIn()"
                 v-show="!this.$store.getters.getLoginState">{{$t('navigation.signIn')}}</el-menu-item>
+            <!--搜索活动-->
+            <el-menu-item index="7" class="right" @click="goFindEvents()" v-show="show_search">{{$t('navigation.findEvent')}}</el-menu-item>
             <!--主页-->
             <el-menu-item index="1" class="right" @click="goHome()" v-show="show_full_func">{{$t('navigation.home')}}</el-menu-item>
             <!--搜索框-->
-            <div class="right search_bar" v-show="show_full_func">
+            <div class="right search_bar" v-show="show_full_func && show_search">
               <el-form ref="form" :model="form" label-width="0px">
                 <el-form-item>
                   <el-input v-model="form.eventKeyWord" :placeholder="$t('navigation.searchEvents')"></el-input>
@@ -42,6 +44,11 @@ export default {
     props: {
         /*是否显示额外功能栏*/
         show_full_func: Boolean,
+        /*展示搜索框（搜索活动页面用）*/
+        show_search: {
+          type: Boolean,
+          default: true
+        }
     },
     data() {
         return {
@@ -68,6 +75,9 @@ export default {
         goProfile() {
             this.$router.push('/profile')
         },
+        goFindEvents(){
+          this.$router.push('/findEvents')
+      }
     }
 }
 </script>

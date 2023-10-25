@@ -2,7 +2,7 @@
   <div class="findEvents">
     <div class="header">
       <!--导航栏-->
-      <NavigationBar :show_full_func="show_full_func"></NavigationBar>
+      <NavigationBar :show_full_func="show_full_func" :show_search="show_search"></NavigationBar>
     </div>
     <div class="body">
       <!--查询页面-->
@@ -45,8 +45,8 @@
               </div>
             </el-collapse-transition>
             <el-form-item>
-              <el-button  type="primary" >提交</el-button>
-              <el-button  @click="resetForm('eventForm')">重置表单</el-button>
+              <el-button  type="primary" >Advanced Search</el-button>
+              <el-button  @click="resetForm('eventForm')">Reset</el-button>
             </el-form-item>
           </el-form>
         <div @click="show3 = !show3" class="moreOption">
@@ -107,6 +107,10 @@
 import NavigationBar from '@/components/NavigationBar.vue'
 
 export default {
+  mounted() {
+    this.eventForm.keywords=this.$route.query.keywords
+    //向后端请求参数的代码
+  },
   components: {
     NavigationBar
   },
@@ -114,6 +118,7 @@ export default {
     return {
       /*展示导航栏的内容*/
       show_full_func: true, //是否显示导航栏
+      show_search:false,//是否显示额外搜索框
       show3: false,
       eventForm:{
         keywords:'',
