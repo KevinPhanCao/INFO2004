@@ -224,7 +224,7 @@
         </ul>
         <ul>
           <li class="footer_list_title">{{$t('home.contactUs')}}</li>
-          <li><a href="#">{{$t('home.feedbackPage')}}</a></li>
+          <li><a href="#" @click="goAnnouncement('Feedback')"> {{$t('home.feedbackPage')}}</a></li>
           <li><a href="#">{{$t('home.businessCooperation')}}</a></li>
         </ul>
       </div>
@@ -269,6 +269,7 @@ export default {
   methods: {
     goAnnouncement(page_name){
       this.$router.push({name:'announcement',params:{active_page: page_name}})
+      this.$router.push({name:'feedback',params:{active_page: page_name}})
     }
   }
 }
