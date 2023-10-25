@@ -1,56 +1,120 @@
 <template>
-<div class="home">
-  <!--header-->
-  <div class="header">
-    <NavigationBar :show_full_func="show_full_func"></NavigationBar>
-    <div class="header_img"></div>
-    <div class="title">
-      <!--主标题-->
-      <div class="main_title">
-       <img src="@/assets/images/certivide.png" alt="web logo">
-      </div >
-      <!--副标题-->
-      <div class="sub_title">Navigate the Campus, Explore Endless Event Delights, All in Your Hands!</div>
+  <div class="feedback">
+    <div class="header">
+      <NavigationBar :show_full_func="show_full_func"></NavigationBar>
     </div>
+    <div class="main">
+      <!--form-->
+      <div class="form">
+        <!--Organization Verification-->
+        <el-tabs type="border-card">
+          <el-tab-pane label="Organization Verification">
+            <div class="input-wrapper">
+              <p class="link">Organization name</p>
+              <input type="text" name="name" autocomplete="off" class="input-field" style="width: 350px ; height: 30px">
+            </div>
+            <div class="input-wrapper" >
+              <p class="link">Email</p>
+              <input type="email" name="email"  autocomplete="off" class="input-field" style="width: 350px ; height: 30px">
+            </div>
+            <div class="input-wrapper" >
+              <p class="link">Office Address</p>
+              <input name="address"  autocomplete="off" class="input-field" style="width: 350px ; height: 30px">
+            </div>
+            <div class="input-wrapper" >
+              <p class="link">Office Number</p>
+              <input type="text" name="number" autocomplete="off" class="input-field" style="width: 350px ; height: 30px">
+            </div>
+            <div class ="bottom-form">
+              <div class="file">
+                <el-upload class="el-icon-upload"></el-upload>
+              </div>
 
-    <div class="main>
-        <div class="form>
-        <el-radio-group v-model="labelPosition" size="small">
-    <el-radio-button label="left">Left</el-radio-button>
-    <el-radio-button label="right">Right</el-radio-button>
-    <el-radio-button label="top">Top</el-radio-button>
-    </el-radio-group>
-        </div>
+              <div class = "ui-button">
+                <el-button type="submit" round>Submit</el-button>
+              </div>
+            </div>
+          </el-tab-pane>
+
+          <!--Feedback section-->
+          <el-tab-pane label="Feedback">
+            <div class="input-wrapper">
+              <p class="link"> What kind of problem you have?</p>
+              <input type="text" name="name" autocomplete="off" class="input-field" style="width: 350px ; height: 30px">
+            </div>
+
+            <div class="input-wrapper" >
+              <p class="link">Describe your feedback</p>
+              <input type="text" name="email"  autocomplete="off" class="input-field" style="width: 350px ; height: 100px">
+            </div>
+            <div class ="bottom-form">
+              <div class = "ui-button">
+                <el-button type="submit" round>Submit</el-button>
+              </div>
+            </div>
+          </el-tab-pane>
+          <el-tab-pane label="Publish Activity">
+            <div class="input-wrapper">
+              <p class="link">Organization name</p>
+              <input type="text" name="name" autocomplete="off" class="input-field" style="width: 350px ; height: 30px">
+            </div>
+            <div class="input-wrapper" >
+              <p class="link">Office Address</p>
+              <input name="address"  autocomplete="off" class="input-field" style="width: 350px ; height: 30px">
+            </div>
+            <div class="input-wrapper" >
+              <p class="link">Office Number</p>
+              <input type="text" name="number" autocomplete="off" class="input-field" style="width: 350px ; height: 30px">
+            </div>
+
+            <!--upload/submit-->
+            <div class ="bottom-form">
+              <div class="file">
+                <el-upload class="el-icon-upload"></el-upload>
+              </div>
+
+              <div class = "ui-button">
+                <el-button type="submit" round>Submit</el-button>
+              </div>
+            </div>
+          </el-tab-pane>
+        </el-tabs>
+      </div>
+
     </div>
-
-</div>
-</div>
-
+  </div>
 </template>
 <script>
-import NavigationBar from '@/componenets/NavigationBar.vue'
+
+import NavigationBar from '@/components/NavigationBar.vue'
 
 export default {
   props: {
-  show_full_func: Boolean,
+    show_full_func: Boolean,
   },
 
   data() {
     return {
-    show_extra_func: null,
-
+      labelPosition: 'right',
+      formLabelAlign: {
+        name: '',
+        region: '',
+        type: '',
+        show_extra_func: null,
+      }
     }
   },
-  components: {
+  components:{
     NavigationBar
   },
-  methods: {
-  }
 }
 </script>
 
+
 <style lang="scss" scoped>
-.home{
+
+
+.feedback{
   background-color: white;
   height: 100%;
   background-image: url('~@/assets/images/HomePage/banner.jpg');
@@ -60,46 +124,51 @@ export default {
 }
 /*-----------header-----------*/
 .header{
-  height: 100%;
+  height: 9%;
   width: 100%;
 }
 
-.title{
+.main {
   display: flex;
   justify-content: center;
   align-items: center;
-  flex-direction: column;
+  z-index: 1;
 
-  .main_title{
-    margin-top: 8%;
-    width: 30%;
+  .form {
+    width: 100%;
+    margin-top: 5%;
+    z-index: 2;
+    background-color: #d9d9d9;
     overflow: hidden;
-
-    img{
-      width: auto;
-      height: auto;
-      max-width: 100%;
-      max-height: 100%;
-    }
   }
-  .sub_title{
-    color: white;
-    font-size: 1.2em;
-    margin-top: 1em;
-    //font-weight: bold;
-    // -webkit-text-stroke:0.5px #000000;
+
+  .input-wrapper {
+    margin: 0 auto;
+    width: 50%;
+    padding: 5px;
   }
-}
 
-.main{
-    width: auto;
-    height: 70%;
-    display: fixed;
-    background-color: white;
-}
+  .input-wrapper .link {
+    font-weight: bold;
+  }
 
-.form{
+  .bottom-form {
+    padding: 50px;
+    display: flex;
+    width: 50%;
+    margin-left: 7%;
 
+  }
+  .file {
+    font-size: large;
+    margin: 0 auto;
+    flex: 1;
+  }
+
+  .ui-button {
+    margin-right: 2px;
+  }
 }
 
 </style>
+

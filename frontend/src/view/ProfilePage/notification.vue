@@ -1,104 +1,107 @@
 <template>
-<div class = "screen">
-  <NavigationBar :show_full_func="show_full_func"></NavigationBar>
-
-  <!--index bar-->
-  <div class = "index-bar">
-      <div class ="container">
+  <div class = "screen">
+    <div class="header">
+      <!--导航栏-->
+      <NavigationBar :show_full_func="show_full_func"></NavigationBar>
+    </div>
+    <!--index bar-->
+    <div class ="container">
+      <div class = "index-bar">
         <div class="items">
           <router-link to="/home" class="link">
             <i class="el-icon-house"/>
           </router-link>
 
           <router-link to="/notification" class="link">
-          <i class="el-icon-bell"/>
+            <i class="el-icon-bell"/>
           </router-link>
         </div>
+
       </div>
+
+      <!--side bar -->
+      <div class = "side-bar">
+        <el-menu class="menu">
+          <el-menu-item index="1">
+
+            <router-link to="/profile">
+              <i class="el-icon-edit"></i>
+              <span> Edit Profile </span>
+            </router-link>
+
+          </el-menu-item>
+
+          <el-menu-item index="2" >
+            <router-link to="/notification">
+              <i class="el-icon-bell"></i>
+              <span> Noticification </span>
+            </router-link>
+          </el-menu-item>
+
+          <el-menu-item index="3" >
+            <router-link to="/">
+              <i class="el-icon-setting"></i>
+              <span> Appearance </span>
+            </router-link>
+          </el-menu-item>
+
+          <el-menu-item index="4" >
+            <router-link to="/onlineChat">
+              <i class="el-icon-question"></i>
+              <span>  Help </span>
+            </router-link>
+          </el-menu-item>
+        </el-menu>
+      </div>
+      <!--Main -->
+      <div class="main">
+        <div class="main-container">
+          <div class="content">Notification</div>
+          <div class="messages">Messages</div>
+
+        </div>
+      </div>
+    </div>
   </div>
-
-  <!--side bar -->
-  <div class = "side-bar">
-      <el-menu class="menu">
-        <el-menu-item index="1" v-show="show_full_func">
-
-          <router-link to="/profile">
-            <i class="el-icon-edit"></i>
-            <span> Edit Profile </span>
-          </router-link>
-
-        </el-menu-item>
-        
-        <el-menu-item index="2" v-show="show_full_func">
-          <router-link to="/notification">
-          <i class="el-icon-bell"></i>
-          <span> Noticification </span>
-          </router-link>
-        </el-menu-item>
-
-        <el-menu-item index="3" v-show="show_full_func" >
-          <router-link to="/">
-          <i class="el-icon-setting"></i>
-          <span> Appearance </span>
-          </router-link>
-        </el-menu-item>
-
-        <el-menu-item index="4" v-show="show_full_func">
-          <router-link to="/chat">
-          <i class="el-icon-question"></i>
-          <span>  Help </span>
-          </router-link>
-        </el-menu-item>
-      </el-menu>
-  </div>
-
-<!--Main -->
-<div class="main">
-<div class="main-container">
-  <div class="content">Notification</div>
-  <div class="messages">Messages</div>
-
-</div>
-</div>
-</div>
 </template>
 <script>
-import NavigationBar from '@/componenets/NavigationBar.vue'
+import NavigationBar from '@/components/NavigationBar.vue'
 
 export default {
-  props: {
-  show_full_func: Boolean,
-  },
-
   data() {
     return {
-    show_extra_func: null,
-
+      show_extra_func: null,
     }
   },
+  components: {
+    NavigationBar
+  },
+}
 </script>
 
 
-<style lang="scss" scoped>  
+<style lang="scss" scoped>
 
 .screen{
-  display: flex;
+  height: 100%;
   width: 100%;
-  height: 100%;
 }
-
-.index-bar{
-  display: flex;
-  width: 10%;
-  height: 100%;
-  background-color: #ffc297;
-  border: 2px solid #fe7107;
-  overflow: hidden;
+.header{
+  height: 9%;
+  width: 100%;
 }
-
 .container{
-    width: 100%;
-    height: 100%;
+  display: flex;
+  height: 100%;
+  width: 100%;
+
+}
+.index-bar{
+  width: 9%;
+  background-color: #ffc297;
+  border: 1px solid #fe7107;
+  max-height: 100%;
+
 }
 
 .container .items{
@@ -106,9 +109,7 @@ export default {
   display: grid;
   gap: 10px;
   padding-top: 100px;
-  allign-items: center;
   justify-content: center;
-
 }
 .container .items .link{
   color: #fe8025;
@@ -117,9 +118,8 @@ export default {
 //sidebar
 
 .side-bar{
-  display: flex;
-  width: 15%;
-  background-color: white;
+  height: 100%;
+  width: 13%;
   border: 1px solid #7f7f7f;
   overflow: hidden;
 }
@@ -134,11 +134,10 @@ export default {
 //Main
 
 .main{
-  display: flex;
   width: 100%;
   height: 100%;
-  padding: 0;
 }
+
 
 .main-container{
   width: 95%;
@@ -160,11 +159,15 @@ export default {
 
 .messages{
 
-  width: 30px;
-  height: 40px;
+  justify-content: center;
+  align-items: center;
+  width: 90%;
+  height: 70%;
   margin-top: 40px;
   margin-left: 50px;
-  font-size: 20px;  
+  font-size: 20px;
+  border: 1px solid #7f7f7f;
+
 
 }
 
