@@ -5,7 +5,9 @@ export default {
         signIn:'Sign In',
         signOut:'Sign Out',
         searchEvents:'Search Events...',
-        findEvent:'Find Events'
+        findEvent:'Find Events',
+        myEvents:'My Events',
+        publishEvents:'Publish Events'
     },
     login:{
         signIn:'Sign In',

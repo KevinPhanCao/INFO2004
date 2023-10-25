@@ -10,12 +10,17 @@
               <el-menu-item index="6-1" @click="changeLang('en')">English</el-menu-item>
               <el-menu-item index="6-2" @click="changeLang('zh')">简体中文</el-menu-item>
             </el-submenu>
-            <!--登出-->
-            <el-menu-item index="5" class="right signOut" @click="SignOut()" v-show="this.$store.getters.getLoginState">{{$t('navigation.signOut')}}
-            </el-menu-item>
+
             <!--个人中心-->
-            <el-menu-item index="3" class="right Profile" @click="goProfile()"
-                v-show="this.$store.getters.getLoginState">{{$t('navigation.profile')}}</el-menu-item>
+            <el-submenu index="3" class="right" v-show="this.$store.getters.getLoginState">
+              <template slot="title"> <el-avatar size="small" :src="avatarleUrl"></el-avatar></template>
+              <el-menu-item index="Profile" @click="goProfile()">{{$t('navigation.profile')}}</el-menu-item>
+              <el-menu-item index="myEvents">{{$t('navigation.myEvents')}}</el-menu-item>
+              <el-menu-item index="publishEvents">{{$t('navigation.publishEvents')}}</el-menu-item>
+              <!--登出-->
+              <el-menu-item index="SignOut" class="right signOut" @click="SignOut()" v-show="this.$store.getters.getLoginState">{{$t('navigation.signOut')}}</el-menu-item>
+            </el-submenu>
+
             <!--登录-->
             <el-menu-item index="2" class="right signIn" @click="goSignIn()"
                 v-show="!this.$store.getters.getLoginState">{{$t('navigation.signIn')}}</el-menu-item>
@@ -55,6 +60,7 @@ export default {
           form: {
             eventKeyWord: '',
           },
+          avatarUrl:"https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png"
         };
     },
     methods: {
