@@ -7,23 +7,90 @@
     <div class="body">
       <!--查询页面-->
       <div class="searchArea">
-        <!--搜索框-->
-        <!--更详细的搜索-->
-        <el-dropdown>
-          <span class="el-dropdown-link">
-            下拉菜单<i class="el-icon-arrow-down el-icon--right"></i>
-          </span>
-            <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item>黄金糕</el-dropdown-item>
-              <el-dropdown-item>狮子头</el-dropdown-item>
-              <el-dropdown-item>螺蛳粉</el-dropdown-item>
-              <el-dropdown-item disabled>双皮奶</el-dropdown-item>
-              <el-dropdown-item divided>蚵仔煎</el-dropdown-item>
-            </el-dropdown-menu>
-          </el-dropdown>
+          <el-form ref="eventForm" :model="eventForm" label-width="80px" class="searchForm">
+            <!--搜索框-->
+            <el-form-item label="Keywords" prop="keywords">
+              <el-input v-model="eventForm.keywords"  ></el-input>
+            </el-form-item>
+            <el-form-item label="活动时间">
+              <el-col :span="11">
+                <el-form-item prop="startDate">
+                  <el-date-picker type="date" placeholder="选择日期" v-model="eventForm.startDate" style="width: 100%;"></el-date-picker>
+                </el-form-item>
+              </el-col>
+              <el-col class="line" :span="1">-</el-col>
+              <el-col :span="11">
+                <el-form-item prop="endDate">
+                  <el-date-picker type="date" placeholder="选择日期" v-model="eventForm.endDate" style="width: 100%;"></el-date-picker>
+                </el-form-item>
+              </el-col>
+            </el-form-item>
+            <el-form-item label="活动类别" prop="category">
+              <el-checkbox-group v-model="eventForm.category">
+                <el-checkbox label="美食/餐厅线上活动" name="category"></el-checkbox>
+                <el-checkbox label="地推活动" name="category"></el-checkbox>
+                <el-checkbox label="线下主题活动" name="category"></el-checkbox>
+                <el-checkbox label="单纯品牌曝光" name="category"></el-checkbox>
+              </el-checkbox-group>
+            </el-form-item>
+            <el-form-item label="活动地点" prop="location">
+              <el-checkbox-group v-model="eventForm.location">
+                <el-checkbox label="美食/餐厅线上活动" name="location"></el-checkbox>
+                <el-checkbox label="地推活动" name="location"></el-checkbox>
+              </el-checkbox-group>
+            </el-form-item>
+            <el-form-item>
+              <el-button  @click="resetForm('eventForm')">重置表单</el-button>
+            </el-form-item>
+          </el-form>
+
+          <!--更详细的搜索-->
+          <!--div>
+            <el-button @click="show3 = !show3">Click Me</el-button>
+
+            <div style="margin-top: 20px; height: 200px;">
+              <el-collapse-transition>
+                <div v-show="show3">
+                  <div class="transition-box">el-collapse-transition</div>
+                  <div class="transition-box">el-collapse-transition</div>
+                </div>
+              </el-collapse-transition>
+            </div>
+          </div-->
+
       </div>
       <!--结果页面-->
-      <div class="searchResult"></div>
+      <div class="searchResult">
+        <!--有多少条结果-->
+        <div>
+          Find 10 results
+        </div>
+        <!--容器-->
+        <div>
+          <div v-for="index in 4" :key="index" class="TrendingEvents_item card">
+            <!--图片-->
+            <div class="TrendingEvents_item_img">
+              <img src="@/assets/images/event1.png">
+            </div>
+            <!--标题-->
+            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
+
+            <!--说明-->
+            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" >
+              Leave the crowds behind as you enter the Sydney Opera House, then settle back for an evening of opera’s most beautiful music, at the Opera Gala Concert. Make this your most glamorous New Year ever.
+            </div>
+            <!--日期-->
+            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_date">
+              <i class="el-icon-date"></i>
+              &nbsp;31 DECEMBER 2023
+            </div>
+            <!--地点-->
+            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_info">
+              <i class="el-icon-map-location"></i> <b>SYDNEY OPERA HOUSE</b>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -39,11 +106,116 @@ export default {
     return {
       /*展示导航栏的内容*/
       show_full_func: true, //是否显示导航栏
+      show3: false,
+      eventForm:{
+        keywords:'',
+        category:[],
+        startDate:'',
+        endDate:'',
+        location:[]
+      }
     }
+  },
+  methods: {
+    /*重置表单事件*/
+    /*Reset form*/
+    resetForm(formName) {
+      this.$refs[formName].resetFields();
+    },
   }
 }
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
+.left{
+  float: left;
+}
+.card{
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+}
 
+.findEvents{
+  width: 100%;
+}
+
+.body{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.searchArea{
+  width: 80%;
+  padding: 0;
+  margin-top: 30px;
+  border: 1px solid #ebebeb;
+  border-radius: 3px;
+  transition: .2s;
+
+}
+
+.searchForm{
+  width: 80%;
+  padding-left: 50px;
+  padding-top: 50px;
+}
+
+.line{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.searchResult{
+  margin-top: 40px;
+  height: 500px;
+  width: 80%;
+}
+
+.TrendingEvents_container{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+}
+
+.TrendingEvents_item{
+  float: left;
+  width: 21%;
+  height: 400px;
+  margin-left: 3%;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.TrendingEvents_item_img{
+  width: 100%;
+  height:50%;
+  overflow: hidden;
+  border-radius: 5px;
+  img{
+    height: 100%;
+  }
+}
+.TrendingEvents_item_txt{
+  width: 90%;
+  margin: 0 auto;
+  margin-top: 5px;
+  font-size: 0.8em;
+  color: #575757;
+  cursor: pointer;
+}
+.TrendingEvents_item_txt_title{
+  color: #ec467a;
+  font-weight: bold;
+  margin-top: 20px;
+  font-size: 1em;
+  cursor: pointer;
+}
 </style>

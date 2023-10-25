@@ -56,8 +56,6 @@
               <i class="el-icon-map-location"></i> <b>SYDNEY OPERA HOUSE</b>
             </div>
           </div>
-
-
         </el-carousel-item>
       </el-carousel>
     </div>
