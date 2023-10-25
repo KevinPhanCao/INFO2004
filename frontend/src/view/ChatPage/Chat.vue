@@ -13,8 +13,11 @@
             :current-user-id="currentUserId"
             :rooms="JSON.stringify(rooms)"
             :rooms-loaded="true"
+            show-audio="false"
+            show-reaction-emojis="false"
             :messages="JSON.stringify(messages)"
             :messages-loaded="messagesLoaded"
+            message-actions="[]"
             @send-message="sendMessage($event.detail[0])"
             @fetch-messages="fetchMessages($event.detail[0])"
 
@@ -42,7 +45,7 @@ export default {
     return {
       /*展示导航栏的内容*/
       show_full_func: true, //是否显示导航栏
-
+      divide:false,
       /*聊天室*/
       currentUserId: '1234', //当前用户的ID
       rooms: [
