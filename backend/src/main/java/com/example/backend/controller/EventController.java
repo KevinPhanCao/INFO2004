@@ -138,19 +138,29 @@ public class EventController {
     }
 
     @GetMapping("/trendingEvents")
-    public Page<EventResponseVO> getTrendingEvents(
-            @RequestParam(name = "page",defaultValue = "0") int page,
-            @RequestParam(name = "size",defaultValue = "4") int size){
-        Pageable pageable = PageRequest.of(page, size);
+    public List<List<EventResponseVO>> getTrendingEvents(){
+        List<List<EventResponseVO>> res = new ArrayList<>();
+        Pageable pageable = PageRequest.of(0, 16);
         Page<Event> events = eventService.findAllByOrderByParticipationsSizeDesc(pageable);
-        return events.map(event -> {
-            EventResponseVO responseVO = new EventResponseVO();
-            BeanUtils.copyProperties(event, responseVO);
-            responseVO.setNumParticipation(event.getParticipations().size());
-            if (event.getCategory() != null) {
-                responseVO.setCategoryName(event.getCategory().getName());
+        int count = 0;
+        while(count<16) {
+            for (Event event : events) {
+                EventResponseVO responseVO = new EventResponseVO();
+                BeanUtils.copyProperties(event, responseVO);
+                responseVO.setNumParticipation(event.getParticipations().size());
+                if (event.getCategory() != null) {
+                    responseVO.setCategoryName(event.getCategory().getName());
+                }
+                int group = count/4;
+                res.get(group).add(responseVO);
+                count++;
             }
-            return responseVO;
-        });
+        }
+        return res;
+    }
+
+    @PostMapping("/search")
+    public List<EventResponseVO> search(){
+        return null;
     }
 }

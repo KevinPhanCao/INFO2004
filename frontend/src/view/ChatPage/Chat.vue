@@ -17,6 +17,7 @@
             :messages-loaded="messagesLoaded"
             @send-message="sendMessage($event.detail[0])"
             @fetch-messages="fetchMessages($event.detail[0])"
+
         />
       </div>
     </div>
@@ -73,6 +74,7 @@ export default {
       })
     },
 
+    /*接收到消息后添加消息*/
     addMessages(reset) {
       const messages = []
       for (let i = 0; i < 30; i++) {
@@ -89,6 +91,7 @@ export default {
       return messages
     },
 
+    /*我方发送消息*/
     sendMessage(message) {
       this.messages = [
         ...this.messages,
