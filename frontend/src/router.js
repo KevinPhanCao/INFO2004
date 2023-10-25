@@ -39,6 +39,9 @@ export default new Router({
         },{
             path: '/findEvents',
             component: () => import('@/view/EventPage/FindEvents.vue')
+        },{
+            path: '/event',
+            component: () => import('@/view/EventPage/EventDetail.vue')
         },
         {
             path: '/share',
@@ -62,5 +65,7 @@ export default new Router({
             name:'announcement',
             component: () => import('@/view/ANOPage/ANO.vue')
         },
+
+
     ]
 })

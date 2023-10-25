@@ -13,7 +13,7 @@
 
             <!--个人中心-->
             <el-submenu index="3" class="right" v-show="this.$store.getters.getLoginState">
-              <template slot="title"> <el-avatar size="small" :src="avatarleUrl"></el-avatar></template>
+              <template slot="title"> <el-avatar size="small" :src="avatarUrl"></el-avatar></template>
               <el-menu-item index="Profile" @click="goProfile()">{{$t('navigation.profile')}}</el-menu-item>
               <el-menu-item index="myEvents">{{$t('navigation.myEvents')}}</el-menu-item>
               <el-menu-item index="publishEvents">{{$t('navigation.publishEvents')}}</el-menu-item>
