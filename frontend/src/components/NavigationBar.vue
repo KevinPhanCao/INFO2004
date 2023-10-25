@@ -24,8 +24,6 @@
             <!--登录-->
             <el-menu-item index="2" class="right signIn" @click="goSignIn()"
                 v-show="!this.$store.getters.getLoginState">{{$t('navigation.signIn')}}</el-menu-item>
-            <!--搜索活动-->
-            <el-menu-item index="7" class="right" @click="goFindEvents()" v-show="show_search">{{$t('navigation.findEvent')}}</el-menu-item>
             <!--主页-->
             <el-menu-item index="1" class="right" @click="goHome()" v-show="show_full_func">{{$t('navigation.home')}}</el-menu-item>
             <!--搜索框-->
@@ -34,7 +32,7 @@
                 <el-form-item>
                   <el-input v-model="form.eventKeyWord" :placeholder="$t('navigation.searchEvents')"></el-input>
                 </el-form-item>
-                <el-button icon="el-icon-search" circle class="search_button" @click="searchByTitle('form')">
+                <el-button icon="el-icon-search" circle class="search_button" @click="goFindEvents">
                 </el-button>
               </el-form>
             </div>
