@@ -4,6 +4,7 @@
             <!--网站标题-->
             <el-menu-item class="title"><img  src="@/assets/images/certivide.png"  @click="goHome()"> </el-menu-item>
             <!--右边的功能栏-->
+
             <!--多语言-->
             <el-submenu index="6" class="right">
               <template slot="title" class="multi-language-container"><img class="multi-language" src="@/assets/images/icons/multi-language.png"></template>
@@ -11,19 +12,22 @@
               <el-menu-item index="6-2" @click="changeLang('zh')">简体中文</el-menu-item>
             </el-submenu>
 
+
             <!--个人中心-->
-            <el-submenu index="3" class="right" v-show="this.$store.getters.getLoginState">
-              <template slot="title"> <el-avatar size="small" :src="avatarUrl"></el-avatar></template>
-              <el-menu-item index="Profile" @click="goProfile()">{{$t('navigation.profile')}}</el-menu-item>
-              <el-menu-item index="myEvents" @click="goInformation()">{{$t('navigation.myEvents')}}</el-menu-item>
-              <el-menu-item index="publishEvents" @click="goPublishEvent">{{$t('navigation.publishEvents')}}</el-menu-item>
-              <!--登出-->
-              <el-menu-item index="SignOut" class="right signOut" @click="SignOut()" v-show="this.$store.getters.getLoginState">{{$t('navigation.signOut')}}</el-menu-item>
+            <el-submenu index="3" class="right" v-show="isLogin">
+              <template slot="title" > <el-avatar size="small" :src="avatarUrl"></el-avatar></template>
+              <div v-show="isLogin">
+                <el-menu-item index="Profile" @click="goProfile()">{{$t('navigation.profile')}}</el-menu-item>
+                <el-menu-item index="myEvents" @click="goInformation()">{{$t('navigation.myEvents')}}</el-menu-item>
+                <el-menu-item index="publishEvents" @click="goPublishEvent">{{$t('navigation.publishEvents')}}</el-menu-item>
+                <!--登出-->
+                <el-menu-item index="SignOut" class="right signOut" @click="SignOut()">{{$t('navigation.signOut')}}</el-menu-item>
+              </div>
             </el-submenu>
 
             <!--登录-->
             <el-menu-item index="2" class="right signIn" @click="goSignIn()"
-                v-show="!this.$store.getters.getLoginState">{{$t('navigation.signIn')}}</el-menu-item>
+                v-show="!isLogin">{{$t('navigation.signIn')}}</el-menu-item>
             <!--主页-->
             <el-menu-item index="1" class="right" @click="goHome()" v-show="show_full_func">{{$t('navigation.home')}}</el-menu-item>
             <!--搜索框-->
@@ -42,8 +46,13 @@
 
 <script>
 import i18n from "@/lang";
+import Cookies from 'js-cookie';
 
 export default {
+    mounted(){
+        // 根据Cookie的值判断用户是否已登录
+        this.isLogin = Cookies.get('userToken');
+    },
     props: {
         /*是否显示额外功能栏*/
         show_full_func: Boolean,
@@ -55,10 +64,11 @@ export default {
     },
     data() {
         return {
+          isLogin:'',
           form: {
             eventKeyWord: '',
           },
-          avatarUrl:"https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png"
+          avatarUrl:"https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png",
         };
     },
     methods: {
@@ -74,7 +84,9 @@ export default {
             this.$router.push('/login')
         },
         SignOut() {
-          this.$store.commit('$_signOut');
+          //this.$store.commit('$_signOut');
+          Cookies.remove('userToken');
+          this.isLogin=false
         },
         goProfile() {
             this.$router.push('/profile')

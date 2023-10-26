@@ -6,6 +6,8 @@ import store from './store.js';
 
 import axios from 'axios'
 import VueAxios from 'vue-axios'
+import Cookies from 'js-cookie';
+
 import Vuex from 'vuex'
 
 import bcrypt from 'bcryptjs';

@@ -1,6 +1,7 @@
 /*封装axios请求的一些东西 */
 import axios from "axios";
 import store from '@/store.js';
+import Cookies from "js-cookie";
 
 const instance = axios.create({
     baseURL: 'http://localhost:8080/',
@@ -10,9 +11,13 @@ const instance = axios.create({
 // 添加请求拦截器(前端->后端)
 instance.interceptors.request.use(function (config) {
     /* 在发送请求之前做些什么(判断用户是否是登陆状态）*/
-    const token = store.state.token;
-    console.log(token)
+    //config.headers['Authorization'] = 'Bearer ' + Cookies.get('userLoggedIn');
+    //const token = store.state.token;
+    //console.log(Cookies.get('userLoggedIn'))
     /* token && (config.headers.Authorization = token);*/
+    /*if(Cookies.get('userToken')){
+        Cookies.set("userToken", 'What are you doing', { expires: 7 });
+    }*/
     return config
 }, function (error) {
     // 对请求错误做些什么

@@ -68,6 +68,8 @@
 
 <script>
 import i18n from '@/lang'
+import Cookies from 'js-cookie';
+
 import jwtDecode from 'jwt-decode'
 
 import {isEmail} from '@/utils/validator'
@@ -199,7 +201,8 @@ export default {
                   console.log(res.data)
                   //id
 
-                  this.$store.commit('$_setLoginState', true);
+                  //this.$store.commit('$_setLoginState', true);
+                  Cookies.set("userToken", 123456, { expires: 0.5 });
                   this.$store.commit('$_setId', res.data.id);
                   //email
                   this.$store.commit('$_setEmail', res.data.username)
