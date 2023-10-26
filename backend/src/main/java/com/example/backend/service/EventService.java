@@ -7,6 +7,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import com.example.backend.entity.Event;
+import org.springframework.web.multipart.MultipartFile;
 
 public interface EventService {
 
@@ -23,5 +24,6 @@ public interface EventService {
     List<List<Event>> findLatestEvents();
 
     Page<Event> findAllByOrderByParticipationsSizeDesc(Pageable pageable);
-    //String setRichTxt(String richTxt);
+    String setRichTxt(String richTxt);
+    String uploadPicture(Long eventId, MultipartFile file) throws Exception;
 }

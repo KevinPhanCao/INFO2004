@@ -18,13 +18,13 @@
               <el-form-item label="活动时间">
                 <el-col :span="11">
                   <el-form-item prop="startDate">
-                    <el-date-picker type="date" placeholder="选择日期" v-model="eventForm.startDate" style="width: 100%;"></el-date-picker>
+                    <el-date-picker type="date" placeholder="选择日期" value-format="timestamp" v-model="eventForm.startDate" style="width: 100%;"></el-date-picker>
                   </el-form-item>
                 </el-col>
                 <el-col class="line" :span="1">-</el-col>
                 <el-col :span="11">
                   <el-form-item prop="endDate">
-                    <el-date-picker type="date" placeholder="选择日期" v-model="eventForm.endDate" style="width: 100%;"></el-date-picker>
+                    <el-date-picker type="date" placeholder="选择日期" value-format="timestamp" v-model="eventForm.endDate" style="width: 100%;"></el-date-picker>
                   </el-form-item>
                 </el-col>
               </el-form-item>
@@ -45,7 +45,7 @@
               </div>
             </el-collapse-transition>
             <el-form-item>
-              <el-button  type="primary" >Advanced Search</el-button>
+              <el-button  type="primary" @click="findEvents">Advanced Search</el-button>
               <el-button  @click="resetForm('eventForm')">Reset</el-button>
             </el-form-item>
           </el-form>
@@ -135,6 +135,9 @@ export default {
     resetForm(formName) {
       this.$refs[formName].resetFields();
     },
+    findEvents(){
+      console.log(this.$data.eventForm)
+    }
   }
 }
 </script>

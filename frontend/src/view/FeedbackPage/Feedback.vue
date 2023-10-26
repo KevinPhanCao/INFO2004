@@ -9,21 +9,23 @@
         <!--Organization Verification-->
         <el-tabs type="border-card">
           <el-tab-pane label="Organization Verification">
-            <div class="input-wrapper">
-              <p class="link">Organization name</p>
-              <input type="text" name="name" autocomplete="off" class="input-field" style="width: 350px ; height: 30px">
+
+            <div class="input-wrapper">{{$t('Organization Name')}}
+              <p class="link" :label="$t('feedback.organizationName')" prop="organizationName">
+                <el-input :placeholder="$t('profile.organizationName')" type="text" v-model="feedbackForm.organizationName"
+                          autocomplete="off"></el-input></p>
             </div>
             <div class="input-wrapper" >
               <p class="link">Email</p>
-              <input type="email" name="email"  autocomplete="off" class="input-field" style="width: 350px ; height: 30px">
+              <input type="email" name="email"  autocomplete="off" class="input-field" style="width: 800px ; height: 30px">
             </div>
             <div class="input-wrapper" >
               <p class="link">Office Address</p>
-              <input name="address"  autocomplete="off" class="input-field" style="width: 350px ; height: 30px">
+              <input name="address"  autocomplete="off" class="input-field" style="width: 800px ; height: 30px">
             </div>
             <div class="input-wrapper" >
               <p class="link">Office Number</p>
-              <input type="text" name="number" autocomplete="off" class="input-field" style="width: 350px ; height: 30px">
+              <input type="text" name="number" autocomplete="off" class="input-field" style="width: 800px ; height: 30px">
             </div>
             <div class ="bottom-form">
               <div class="file">
@@ -40,12 +42,12 @@
           <el-tab-pane label="Feedback">
             <div class="input-wrapper">
               <p class="link"> What kind of problem you have?</p>
-              <input type="text" name="name" autocomplete="off" class="input-field" style="width: 350px ; height: 30px">
+              <input type="text" name="name" autocomplete="off" class="input-field" style="width: 800px ; height: 30px">
             </div>
 
             <div class="input-wrapper" >
               <p class="link">Describe your feedback</p>
-              <input type="text" name="email"  autocomplete="off" class="input-field" style="width: 350px ; height: 100px">
+              <input type="text" name="email"  autocomplete="off" class="input-field" style="width: 800px ; height: 100px">
             </div>
             <div class ="bottom-form">
               <div class = "ui-button">
@@ -56,15 +58,15 @@
           <el-tab-pane label="Publish Activity">
             <div class="input-wrapper">
               <p class="link">Organization name</p>
-              <input type="text" name="name" autocomplete="off" class="input-field" style="width: 350px ; height: 30px">
+              <input type="text" name="name" autocomplete="off" class="input-field" style="width: 800px ; height: 30px">
             </div>
             <div class="input-wrapper" >
               <p class="link">Office Address</p>
-              <input name="address"  autocomplete="off" class="input-field" style="width: 350px ; height: 30px">
+              <input name="address"  autocomplete="off" class="input-field" style="width: 800px ; height: 30px">
             </div>
             <div class="input-wrapper" >
               <p class="link">Office Number</p>
-              <input type="text" name="number" autocomplete="off" class="input-field" style="width: 350px ; height: 30px">
+              <input type="text" name="number" autocomplete="off" class="input-field" style="width: 800px ; height: 30px">
             </div>
 
             <!--upload/submit-->
@@ -80,28 +82,36 @@
           </el-tab-pane>
         </el-tabs>
       </div>
-
     </div>
   </div>
 </template>
 <script>
 
 import NavigationBar from '@/components/NavigationBar.vue'
+import i18n from '@/lang'
 
 export default {
   props: {
-    show_full_func: Boolean,
+    show_full_func: true,
   },
 
   data() {
     return {
+      feedbackForm:{
+        organizationName: 'Organization Name'
+
+      },
       labelPosition: 'right',
       formLabelAlign: {
         name: '',
         region: '',
         type: '',
         show_extra_func: null,
-      }
+      },
+      changeLang(lang) {
+        this.$store.commit('$_setLang', lang)
+        i18n.locale = lang;
+      },
     }
   },
   components:{

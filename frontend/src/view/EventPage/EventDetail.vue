@@ -40,10 +40,15 @@
 
                 <!--一些按钮-->
                 <div class="event_buttons">
-                  <el-button type="primary" class="participate" @click="joinEvent" v-show="!event.participated">参加</el-button>
-                  <el-button type="info" class="participate" @click="cancelJoinEvent" v-show="event.participated">已参加</el-button>
-                  <el-button type="warning" icon="el-icon-star-off" circle></el-button>
-                  <el-button type="success" icon="el-icon-share" circle @click="ToShowShare"></el-button>
+                  <div style="color:gray; font-size: 0.8em;margin-bottom: 10px;margin-left: 5px">
+                    参与人数：({{ event.nowNum }}/{{ event.maxNum }})
+                  </div>
+                  <div>
+                    <el-button type="primary" class="participate" @click="joinEvent" v-show="!event.participated" style="margin-left: 0">参加</el-button>
+                    <el-button type="info" class="participate" @click="cancelJoinEvent" v-show="event.participated" style="margin-left: 0">已参加</el-button>
+                    <!--el-button type="warning" icon="el-icon-star-off" circle></el-button-->
+                    <el-button type="success" icon="el-icon-share" circle @click="ToShowShare"></el-button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -51,9 +56,17 @@
                 富文本区域
             </div>
           </el-tab-pane>
-          <el-tab-pane label="数据统计" name="statistics">
-            <div>
+          <el-tab-pane label="数据统计" name="statistics" >
+            <div class="statistics_container">
+              <!--年龄分布-->
+              <div class="age left">
+                <Statistics class="statistic_age" :statistics_data="this.statistics.age"></Statistics>
+              </div>
 
+              <!--性别比例-->
+              <div class="sexual  left">
+                <Statistics class="statistic_sexual" :statistics_data="this.statistics.sexual"></Statistics>
+              </div>
             </div>
           </el-tab-pane>
           <el-tab-pane label="讨论" name="comments">
@@ -63,7 +76,6 @@
           </el-tab-pane>
         </el-tabs>
       </div>
-
     </div>
   </div>
 </template>
@@ -71,6 +83,7 @@
 <script>
 import NavigationBar from '@/components/NavigationBar.vue';
 import Share from '@/components/Share.vue'
+import Statistics from "@/components/Statistics";
 
 export default {
   mounted() {
@@ -78,8 +91,9 @@ export default {
     //向后端请求参数的代码
   },
   components: {
+    Statistics,
     NavigationBar,
-    Share
+    Share,
   },
   data(){
     return {
@@ -88,8 +102,72 @@ export default {
       hideShare:true, //是否展示分享页
       activeName:'event_info',
       event:{
-        participated:false
+        participated:false,
+        nowNum:100,
+        maxNum:500,
       },
+      statistics:{
+        age: {
+          name: '年龄分布',
+          type: 'pie',
+          color: [
+          '#37A2DA',
+          '#32C5E9',
+          '#67E0E3',
+          '#9FE6B8',
+          '#FFDB5C',
+          '#ff9f7f',
+          '#fb7293',
+          '#E062AE',
+          '#E690D1',
+          '#e7bcf3',
+          '#9d96f5',
+          '#8378EA',
+          '#96BFFF'
+        ],
+          radius: '55%',
+          center: ['40%', '40%'],
+          data: [
+          {value: 335, name: 'Direct'},
+          {value: 310, name: 'Email'},
+          {value: 234, name: 'Ad Networks'},
+          {value: 135, name: 'Video Ads'},
+          {value: 1548, name: 'Search Engines'},
+        ],
+          emphasis: {
+          itemStyle: {
+            shadowBlur: 10,
+                shadowOffsetX: 0,
+                shadowColor: 'rgba(0, 0, 0, 0.5)',
+          },
+        },
+          },
+        sexual:{
+            name:"性别分布",
+            type:"bar",
+            xAxis:['a','b'],
+            data:[{
+              value: 1,
+              // 设置单个柱子的样式
+              itemStyle: {
+                color: '#ff4760',
+                shadowColor: '#ff4760',
+                borderType: 'dashed',
+                opacity: 0.5
+              }
+            },{
+              value: 2,
+              // 设置单个柱子的样式
+              itemStyle: {
+                color: '#1b2da7',
+                shadowColor: '#1b2da7',
+                borderType: 'dashed',
+                opacity: 0.5
+              }
+            }],
+
+          }
+        },
       avatarUrl:"https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png"
     }
   },
@@ -109,12 +187,20 @@ export default {
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        this.event.participated=true
-        this.$message({
-          type: 'success',
-          message: '参与成功!'
-        });
-      }).catch(() => {
+        if(this.$data.event.nowNum<this.$data.event.maxNum){
+          this.event.participated=true
+          this.$data.event.nowNum+=1
+          //和后端交互
+          this.$message({
+            type: 'success',
+            message: '参与成功!'
+          });
+        }else{
+          this.$message({
+            type: 'info',
+            message: '超过最大人数'
+          })
+        }}).catch(() => {
         this.$message({
           type: 'info',
           message: '已取消参加'
@@ -128,6 +214,7 @@ export default {
         type: 'warning'
       }).then(() => {
         this.event.participated=false
+        this.$data.event.nowNum-=1
         this.$message({
           type: 'success',
           message: '取消成功!'
@@ -226,4 +313,30 @@ export default {
   min-width: 120px;
   margin-right: 20px;
 }
+
+.statistics_container{
+  width: 100%;
+  margin-top: 20px;
+  max-height: 60vh;
+  overflow: hidden;
+}
+
+.age{
+  width: 60%;
+}
+.sexual{
+  width: 30%;
+}
+.statistic_age{
+  margin-top: 30px;
+  width: 100%;
+  height: 600px;
+}
+
+.statistic_sexual{
+  margin-top: 30px;
+  width: 100%;
+  height: 480px;
+}
+
 </style>

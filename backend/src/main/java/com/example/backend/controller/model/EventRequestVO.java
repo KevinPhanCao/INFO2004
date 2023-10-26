@@ -2,6 +2,7 @@
 
     import java.sql.Timestamp;
     import java.time.LocalDateTime;
+    import java.util.List;
 
     import javax.validation.constraints.NotEmpty;
 
@@ -34,5 +35,6 @@
         private String picture;
         private Double latitude;
         private Double longitude;
+        private List<String> imageUrls;
     }
 
