@@ -55,7 +55,7 @@ server:
 
 google:
   maps:
-    apikey=YOUR_API_KEY:
+    apikey: "AIzaSyCKPwknt_6B7pPTM7rtu5VCO1Cm-S57o8Y"
 
 
 cors:

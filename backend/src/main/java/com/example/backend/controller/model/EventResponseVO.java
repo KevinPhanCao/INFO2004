@@ -18,9 +18,11 @@ public class EventResponseVO {
     private LocalDateTime endTime;
     private String keyword;
     private int allowedSize;
+
+
+    //单独处理
     private Double latitude;
     private Double longitude;
-    //单独处理
     private String picture;
     private String categoryName;
     private int numParticipation;

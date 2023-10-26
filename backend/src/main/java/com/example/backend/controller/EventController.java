@@ -95,12 +95,14 @@ public class EventController {
     public void createEvent(@Parameter(hidden = true) User user, @Valid @RequestBody EventRequestVO requestVO) {
         Event event = new Event();
         BeanUtils.copyProperties(requestVO, event);
-        event.setUser(user.getUser());
         if(requestVO.getCategoryId()!=null){
             EventCategory category = categoryRepository.findById(requestVO.getCategoryId()).get();
-            category.setParentCategory(category);
             event.setCategory(category);
         }
+        event.setStartTime(requestVO.getStartTime().toLocalDateTime());
+        event.setEndTime(requestVO.getEndTime().toLocalDateTime());
+        //处理publisher
+
         eventService.save(event);
     }
 
@@ -188,7 +190,7 @@ public class EventController {
         return res;
     }
 
-    @PostMapping("/events")
+    @PostMapping("/events/map")
     public void showMap(@Parameter(hidden = true) User user, @Valid @RequestBody EventRequestVO requestVO) {
         Event event = new Event();
         BeanUtils.copyProperties(requestVO, event);

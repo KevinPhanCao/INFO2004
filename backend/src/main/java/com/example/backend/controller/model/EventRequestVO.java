@@ -1,5 +1,6 @@
     package com.example.backend.controller.model;
 
+    import java.sql.Timestamp;
     import java.time.LocalDateTime;
 
     import javax.validation.constraints.NotEmpty;
@@ -19,11 +20,19 @@
         private String description;
         @NotEmpty(message = "location should not be empty")
         private String location;
-        @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-        private LocalDateTime startTime;
-        @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-        private LocalDateTime endTime;
+
         private Long categoryId;
         private String keyword;
+        private int allowedSize;
+
+        //单独处理
+        @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+        private Timestamp startTime;
+        @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+        private Timestamp endTime;
+        private String detail;
+        private String picture;
+        private Double latitude;
+        private Double longitude;
     }
 
