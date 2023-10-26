@@ -9,7 +9,6 @@ export default {
         myEvents:'My Events',
         publishEvents:'Publish Events'
     },
-
     profile:{
         firstName: 'First Name',
         lastName: 'Last Name',
@@ -91,5 +90,8 @@ export default {
         feedbackPage:'Feedback Page',
         businessCooperation:'Business Cooperation',
         announcement:'Announcement'
+    },
+    event:{
+        eventName:'Event Name'
     }
 }

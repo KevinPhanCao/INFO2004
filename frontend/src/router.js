@@ -43,6 +43,10 @@ export default new Router({
             path: '/event',
             component: () => import('@/view/EventPage/EventDetail.vue')
         },{
+            path: '/publishEvent',
+            component: () => import('@/view/EventPage/PublishEvent.vue')
+        },
+        {
             path: '/comment',
             component: () => import('@/components/Comments.vue')
         },{
