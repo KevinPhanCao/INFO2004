@@ -40,10 +40,15 @@
 
                 <!--一些按钮-->
                 <div class="event_buttons">
-                  <el-button type="primary" class="participate" @click="joinEvent" v-show="!event.participated">参加</el-button>
-                  <el-button type="info" class="participate" @click="cancelJoinEvent" v-show="event.participated">已参加</el-button>
-                  <el-button type="warning" icon="el-icon-star-off" circle></el-button>
-                  <el-button type="success" icon="el-icon-share" circle @click="ToShowShare"></el-button>
+                  <div style="color:gray; font-size: 0.8em;margin-bottom: 10px;margin-left: 5px">
+                    参与人数：({{ event.nowNum }}/{{ event.maxNum }})
+                  </div>
+                  <div>
+                    <el-button type="primary" class="participate" @click="joinEvent" v-show="!event.participated" style="margin-left: 0">参加</el-button>
+                    <el-button type="info" class="participate" @click="cancelJoinEvent" v-show="event.participated" style="margin-left: 0">已参加</el-button>
+                    <!--el-button type="warning" icon="el-icon-star-off" circle></el-button-->
+                    <el-button type="success" icon="el-icon-share" circle @click="ToShowShare"></el-button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -51,9 +56,17 @@
                 富文本区域
             </div>
           </el-tab-pane>
-          <el-tab-pane label="数据统计" name="statistics">
-            <div>
+          <el-tab-pane label="数据统计" name="statistics" >
+            <div class="statistics_container">
+              <!--年龄分布-->
+              <div class="age left">
+                <Statistics class="statistic"></Statistics>
+              </div>
 
+              <!--性别比例-->
+              <div class="sexual  left">
+                <Statistics class="statistic"></Statistics>
+              </div>
             </div>
           </el-tab-pane>
           <el-tab-pane label="讨论" name="comments">
@@ -63,7 +76,6 @@
           </el-tab-pane>
         </el-tabs>
       </div>
-
     </div>
   </div>
 </template>
@@ -71,6 +83,7 @@
 <script>
 import NavigationBar from '@/components/NavigationBar.vue';
 import Share from '@/components/Share.vue'
+import Statistics from "@/components/Statistics";
 
 export default {
   mounted() {
@@ -78,8 +91,9 @@ export default {
     //向后端请求参数的代码
   },
   components: {
+    Statistics,
     NavigationBar,
-    Share
+    Share,
   },
   data(){
     return {
@@ -88,7 +102,9 @@ export default {
       hideShare:true, //是否展示分享页
       activeName:'event_info',
       event:{
-        participated:false
+        participated:false,
+        nowNum:100,
+        maxNum:500,
       },
       avatarUrl:"https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png"
     }
@@ -109,12 +125,20 @@ export default {
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        this.event.participated=true
-        this.$message({
-          type: 'success',
-          message: '参与成功!'
-        });
-      }).catch(() => {
+        if(this.$data.event.nowNum<this.$data.event.maxNum){
+          this.event.participated=true
+          this.$data.event.nowNum+=1
+          //和后端交互
+          this.$message({
+            type: 'success',
+            message: '参与成功!'
+          });
+        }else{
+          this.$message({
+            type: 'info',
+            message: '超过最大人数'
+          })
+        }}).catch(() => {
         this.$message({
           type: 'info',
           message: '已取消参加'
@@ -128,6 +152,7 @@ export default {
         type: 'warning'
       }).then(() => {
         this.event.participated=false
+        this.$data.event.nowNum-=1
         this.$message({
           type: 'success',
           message: '取消成功!'
@@ -225,5 +250,23 @@ export default {
 .participate{
   min-width: 120px;
   margin-right: 20px;
+}
+
+.statistics_container{
+  width: 100%;
+  margin-top: 20px;
+
+}
+
+.age{
+  width: 60%;
+}
+.sexual{
+  width: 30%;
+}
+.statistic{
+  margin-top: 30px;
+  width: 100%;
+  height: 600px;
 }
 </style>

@@ -26,7 +26,7 @@
 
             <router-link to="/profile">
               <i class="el-icon-edit"></i>
-              <span> Edit Profile </span>
+              <span> Profile </span>
             </router-link>
 
           </el-menu-item>
@@ -34,21 +34,21 @@
           <el-menu-item index="2" >
             <router-link to="/notification">
               <i class="el-icon-bell"></i>
-              <span> Noticification </span>
+              <span> Notification </span>
             </router-link>
           </el-menu-item>
 
           <el-menu-item index="3" >
-            <router-link to="/">
+            <router-link to="/activity">
               <i class="el-icon-setting"></i>
-              <span> Appearance </span>
+              <span> Activity </span>
             </router-link>
           </el-menu-item>
 
           <el-menu-item index="4" >
             <router-link to="/onlineChat">
-              <i class="el-icon-question"></i>
-              <span>  Help </span>
+              <i class="el-icon-message"></i>
+              <span>  chat-room </span>
             </router-link>
           </el-menu-item>
         </el-menu>
@@ -70,7 +70,7 @@ import NavigationBar from '@/components/NavigationBar.vue'
 export default {
   data() {
     return {
-      show_extra_func: null,
+      show_extra_func: true,
     }
   },
   components: {
