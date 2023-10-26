@@ -6,6 +6,30 @@ export default {
         signOut:'注销',
         searchEvents:'搜索活动...'
     },
+
+    feedback:{
+        organizationName: 'Organization',
+    },
+
+    profile:{
+        firstName: '名字',
+        lastName: '姓氏',
+        email: '邮箱地址',
+        contactNumber: '聯繫電話',
+        address: '位址',
+        password: '密码',
+        addressInfo: '位址',
+        passwordInfo: '请输入您的密码',
+        firstNameInfo: '名字',
+        lastNameInfo: '姓氏',
+        save: '救',
+        cancel: '取消',
+        Notification: '通知',
+        Edit: '編輯',
+        Activity: '活動',
+        Chat: '聊天',
+    },
+
     login:{
         signIn:'登录',
         email:'邮箱地址',

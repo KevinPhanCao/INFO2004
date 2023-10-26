@@ -27,8 +27,8 @@
     "vuex-persistedstate": "^4.1.0"
   },
   "devDependencies": {
-    "@vue/cli-plugin-babel": "~4.4.0",
-    "@vue/cli-service": "~4.4.0",
+    "@vue/cli-plugin-babel": "^4.4.0",
+    "@vue/cli-service": "^4.4.0",
     "eslint": "^8.40.0",
     "eslint-config-standard": "^17.0.0",
     "vue-template-compiler": "^2.6.11"

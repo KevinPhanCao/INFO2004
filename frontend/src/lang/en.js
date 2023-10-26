@@ -6,6 +6,25 @@ export default {
         signOut:'Sign Out',
         searchEvents:'Search Events...'
     },
+
+    profile:{
+        firstName: 'First Name',
+        lastName: 'Last Name',
+        email: 'Email Address',
+        contactNumber: 'Contact Number',
+        address: 'Address',
+        password: 'Password',
+        addressInfo: 'Address',
+        passwordInfo: 'Password',
+        firstNameInfo: 'First Name',
+        lastNameInfo: 'Last Name',
+        save: 'Save',
+        cancel: 'Cancel',
+        notification: 'Notification',
+        edit: 'Edit',
+        activity: 'Activity',
+        chat: 'Chat',
+    },
     login:{
         signIn:'Sign In',
         email:'Email address',
@@ -45,7 +64,6 @@ export default {
         passwordLackLetter:'Password must contain at least one letter.',
         passwordNotMatch:'Does not match password field.',
         requireFirstName:'First name is required.',
-
         easterEgg:'What are you doing?'
     },
     home:{
