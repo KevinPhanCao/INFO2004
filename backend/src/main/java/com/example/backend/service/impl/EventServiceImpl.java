@@ -56,9 +56,9 @@ public class EventServiceImpl implements EventService {
     public Page<Event> findAllByOrderByParticipationsSizeDesc(Pageable pageable) {
         return eventRepository.findAllByOrderByParticipationsSizeDesc(pageable);
     }
-    @Override
-    public String setRichTxt(String txtIn){
-
-
-    }
+//    @Override
+//    public String setRichTxt(String txtIn){
+//
+//
+//    }
 }
