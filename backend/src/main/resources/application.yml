@@ -45,20 +45,12 @@ server:
       cookie:
         name: SESSION
         max-age: -1
-<<<<<<< HEAD
-
-cors:
-  configuration:
-<<<<<<< HEAD
-    allowed-origins: '*'
-    allowed-methods: GET, POST
-=======
 google:
   maps:
     apikey=YOUR_API_KEY:
->>>>>>> 632dc91734a9b0fa3ddcd79e8b969063f16eea91
-=======
+cors:
+  configuration:
     allowed-origins: 'http://localhost:9000/'
     allowed-methods: GET, POST, PUT
     allow-credentials: true
->>>>>>> c32cb934af0048499d4f5b973684398658696ebc
+

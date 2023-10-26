@@ -33,6 +33,12 @@ public class Event {
     private LocalDateTime endTime;
     @Column(name = "keywords")
     private String keyword;
+    @Column(name = "allowed_size")
+    private int allowedSize;
+    @Column(name = "detail")
+    private String detail;
+    @Column(name = "picture")
+    private String picture;
     @JoinColumn(name = "category_id")
     @ManyToOne
     private EventCategory category;
