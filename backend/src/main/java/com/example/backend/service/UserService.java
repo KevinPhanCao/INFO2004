@@ -13,8 +13,6 @@ public interface UserService extends UserDetailsService {
 
     Optional<User> findById(Long id);
 
-<<<<<<< HEAD
-=======
+
     User uploadAvatar(Long userId, MultipartFile file) throws Exception;
->>>>>>> 632dc91734a9b0fa3ddcd79e8b969063f16eea91
 }

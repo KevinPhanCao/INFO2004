@@ -52,10 +52,6 @@ public class UserServiceImpl implements UserService {
     public Optional<User> findById(Long id) {
         return userRepository.findById(id);
     }
-<<<<<<< HEAD
-
-
-=======
     @Override
     public User uploadAvatar(Long userId, MultipartFile file) throws Exception {
         if (file.isEmpty()) {
@@ -106,5 +102,5 @@ public class UserServiceImpl implements UserService {
         }
         return originalFileName.substring(dotIndex);
     }
->>>>>>> 632dc91734a9b0fa3ddcd79e8b969063f16eea91
+
 }

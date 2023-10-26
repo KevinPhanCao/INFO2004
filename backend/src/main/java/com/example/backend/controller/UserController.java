@@ -10,10 +10,7 @@ import com.example.backend.repository.UserRepository;
 import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-<<<<<<< HEAD
-=======
 import org.springframework.http.ResponseEntity;
->>>>>>> 632dc91734a9b0fa3ddcd79e8b969063f16eea91
 import org.springframework.web.bind.annotation.*;
 
 import com.example.backend.controller.model.OrganizationSignupRequestVO;
