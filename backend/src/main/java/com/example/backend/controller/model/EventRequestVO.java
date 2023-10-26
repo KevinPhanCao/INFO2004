@@ -25,7 +25,5 @@
         private LocalDateTime endTime;
         private Long categoryId;
         private String keyword;
-        private Double latitude;
-        private Double longitude;
     }
 

@@ -3,6 +3,7 @@ package com.example.backend.controller;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -10,8 +11,11 @@ import javax.validation.Valid;
 
 
 import com.example.backend.entity.EventCategory;
+import com.example.backend.exception.BackendException;
+import com.example.backend.exception.ErrorEnum;
 import com.example.backend.repository.CategoryRepository;
 
+import com.example.backend.repository.EventRepository;
 import com.google.maps.model.PlaceDetails;
 
 import org.springframework.beans.BeanUtils;
@@ -51,10 +55,11 @@ public class EventController {
     @Autowired
     private CommentService commentService;
     @Autowired
-
     private CategoryRepository categoryRepository;
-
+    @Autowired
     private GoogleMapService googleMapService;
+    @Autowired
+    private EventRepository eventRepository;
 
 
     @GetMapping("/events")
@@ -68,6 +73,22 @@ public class EventController {
             }
             return responseVO;
         });
+    }
+
+    @GetMapping()
+    public EventResponseVO findEvent(Long eventId){
+        Optional<Event> byId = eventRepository.findById(eventId);
+        if(byId.isPresent()){
+            EventResponseVO responseVO = new EventResponseVO();
+            BeanUtils.copyProperties(byId.get(),responseVO);
+            //这里需要处理event的图片
+            responseVO.setCategoryName(byId.get().getCategory().getName());
+            responseVO.setNumParticipation(byId.get().getParticipations().size());
+            return responseVO;
+        }
+        else {
+            throw new BackendException(ErrorEnum.ERROR, "no such event");
+        }
     }
 
     @PostMapping("/events")
