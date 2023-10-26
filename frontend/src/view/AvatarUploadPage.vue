@@ -1,4 +1,4 @@
-<template>
+  <template>
   <div class="resetPassword">
     <!-- You can place the contents for the reset password UI here -->
 
