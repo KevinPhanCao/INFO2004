@@ -17,22 +17,21 @@
           </div>
           <!--个人的信息-->
           <div class="left info_detail">
-
-            <div v-show="individual">
+            <div>
               <!--名称-->
               <h3>
                 <!--个人-->
                 <span>{{user_info.firstName}} </span>
                 <span>{{user_info.lastName}}</span>
                 <!--企业-->
-                <div v-show="!individual"><span><b>{{user_info.org_name}}</b></span></div>
+                <div v-show="!user_info.individual"><span><b>{{user_info.org_name}}</b></span></div>
                  <!--性别-->
                 <i class="el-icon-male sexual" v-show="user_info.sexual==1" style="color: #2865ee"></i>
                 <i class="el-icon-female sexual" v-show="user_info.sexual==0" style="color: #ec467a"></i>
               </h3>
             </div>
 
-            <div class="org_info" v-show="!individual">
+            <div class="org_info" v-show="!user_info.individual">
               <div>
                 <i class="el-icon-phone-outline"></i>
                 <span>&nbsp;{{user_info.org_phone}}</span></div>
@@ -45,7 +44,7 @@
             <div class="follow_info">
               <span>被关注量:</span>
               <span style="margin-left: 2px">123</span>
-              <el-button type="primary" size="mini" style="margin-left: 10px">关注</el-button>
+              <el-button v-show="same_user=='not_same'" type="primary" size="mini" style="margin-left: 10px">关注</el-button>
             </div>
             <div>
 
@@ -58,8 +57,70 @@
         <div class="events_related" style="margin-top: 30px">
           <el-tabs type="border-card">
             <el-tab-pane label="发布的活动" >
-
+              <div style="margin-top: 30px"></div>
               <div class="event_container" v-for="event in event_info">
+                <div class="event_info_header">
+                  <div class="event_info_header_left left">
+                    <img src="@/assets/images/event1.png">
+                  </div>
+                  <!--文本内容-->
+                  <div class="event_info_header_right left">
+                    <!--活动信息-->
+                    <div>
+                      <h2 style="color: #e74477">{{ event._name }}</h2>
+                      <!--描述-->
+                      <div style="margin-bottom: 20px;color: #474747;min-height: 120px">
+                        {{ event.description }}
+                      </div>
+
+                      <!--日期-->
+                      <div >
+                        <i class="el-icon-date"></i>
+                        &nbsp;{{ event._time }}
+                      </div>
+                      <!--地点-->
+                      <div >
+                        <i class="el-icon-map-location"></i> {{ event._location }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </el-tab-pane>
+            <el-tab-pane :name="this.same_user" label="我参加的活动" >
+              <div style="margin-top: 30px"></div>
+              <div class="event_container" v-for="event in attended_event_info">
+                <div class="event_info_header">
+                  <div class="event_info_header_left left">
+                    <img src="@/assets/images/event1.png">
+                  </div>
+                  <!--文本内容-->
+                  <div class="event_info_header_right left">
+                    <!--活动信息-->
+                    <div>
+                      <h2 style="color: #e74477">{{ event._name }}</h2>
+                      <!--描述-->
+                      <div style="margin-bottom: 20px;color: #474747;min-height: 120px">
+                        {{ event.description }}
+                      </div>
+
+                      <!--日期-->
+                      <div >
+                        <i class="el-icon-date"></i>
+                        &nbsp;{{ event._time }}
+                      </div>
+                      <!--地点-->
+                      <div >
+                        <i class="el-icon-map-location"></i> {{ event._location }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </el-tab-pane>
+            <el-tab-pane :name="this.same_user+'1'"  label="可能喜欢的活动" >
+              <div style="margin-top: 30px"></div>
+              <div class="event_container" v-for="event in preferred_event_info">
                 <div class="event_info_header">
                   <div class="event_info_header_left left">
                     <img src="@/assets/images/event1.png">
@@ -100,6 +161,7 @@ import NavigationBar from '@/components/NavigationBar.vue'
 
 export default {
   mounted() {
+
   },
   components: {
     NavigationBar
@@ -108,6 +170,7 @@ export default {
     return {
       /*展示导航栏的内容*/
       show_full_func: true,
+      same_user:'same', //是否为同一用户
       user_info:{
         firstName:"firstName",
         lastName:"lastName",
@@ -115,15 +178,19 @@ export default {
         sexual:0, //0女1男
         org_name:'ORG Name',
         org_address:'org address',
-        org_phone:'org phone'
-      },event_info:[{
+        org_phone:'org phone',
+        individual:true,
+      },
+      event_info:[
+        {
         _id:'123',
         _name:'The Opera Gala Concert',
         _img:'@/assets/images/event1.png',
         description:'sads asddsa asdasdas adsada',
         _time:'31 DECEMBER 2023',
         _location:'SYDNEY OPERA HOUSE'
-      },{
+      },
+        {
         _id:'123',
         _name:'The Opera Gala Concert',
         _img:'@/assets/images/event1.png',
@@ -131,7 +198,42 @@ export default {
         _time:'31 DECEMBER 2023',
         _location:'SYDNEY OPERA HOUSE'
       }],
-      individual:true,
+      attended_event_info:[
+        {
+          _id:'123',
+          _name:'The Opera Gala Concert',
+          _img:'@/assets/images/event1.png',
+          description:'sads asddsa asdasdas adsada',
+          _time:'31 DECEMBER 2023',
+          _location:'SYDNEY OPERA HOUSE'
+        },
+      ],
+      preferred_event_info:[
+        {
+          _id:'123',
+          _name:'The Opera Gala Concert',
+          _img:'@/assets/images/event1.png',
+          description:'sads asddsa asdasdas adsada',
+          _time:'31 DECEMBER 2023',
+          _location:'SYDNEY OPERA HOUSE'
+        },
+        {
+          _id:'123',
+          _name:'The Opera Gala Concert',
+          _img:'@/assets/images/event1.png',
+          description:'sads asddsa asdasdas adsada',
+          _time:'31 DECEMBER 2023',
+          _location:'SYDNEY OPERA HOUSE'
+        },
+        {
+          _id:'123',
+          _name:'The Opera Gala Concert',
+          _img:'@/assets/images/event1.png',
+          description:'sads asddsa asdasdas adsada',
+          _time:'31 DECEMBER 2023',
+          _location:'SYDNEY OPERA HOUSE'
+        },
+      ],
     }
   },
   methods: {
@@ -205,8 +307,7 @@ export default {
 
 /*活动信息*/
 .event_container{
-  width: 100%;
-  cursor: pointer;
+  width: 80%;
   margin-bottom: 20px;
 }
 
@@ -227,9 +328,9 @@ export default {
 
 .event_info_header_left{
   width: 35%;
-  height: 270px;
+  height: 230px;
   margin-top: 15px;
-  margin-left: 20px;
+  margin-left: 50px;
   border-radius: 8px;
   //background-color: #ffc297;
   overflow: hidden;
@@ -238,13 +339,10 @@ export default {
   }
 }
 .event_info_header_right{
-  width: 59%;
-  height: 270px;
+  width: 30vw;
+  height: 230px;
   margin-top: -7px;
-  margin-left: 3%;
-  border-radius: 8px;
-  //background-color: #ffc297;
-  overflow: hidden;
+  margin-left: 4vw;
 }
 
 .holder{
@@ -258,5 +356,13 @@ export default {
 .event_buttons{
   position: absolute;
   bottom: 30px;
+}
+
+/deep/ #tab-not_same{
+  display: none;
+}
+
+/deep/ #tab-not_same1{
+display: none;
 }
 </style>
