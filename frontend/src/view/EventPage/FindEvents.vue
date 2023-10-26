@@ -91,10 +91,10 @@
             </div>
             <!--发布者-->
             <div class="event_publisher">
-              <div class="left event_publisher_avatar">
+              <div class="left event_publisher_avatar" @click="goInformation('TODO')">
                 <img src="@/assets/images/event1.png">
               </div>
-              <div class="left event_publisher_name">User Name</div>
+              <div class="left event_publisher_name"  @click="goInformation('TODO')" >User Name</div>
             </div>
           </div>
         </div>
@@ -137,7 +137,16 @@ export default {
     },
     findEvents(){
       console.log(this.$data.eventForm)
-    }
+    },
+    /*去访问个人页面*/
+    goInformation(user_id){
+      this.$router.push({
+        path: '/information',
+        query: {
+          userId: user_id
+        }
+      })
+    },
   }
 }
 </script>

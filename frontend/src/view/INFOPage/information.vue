@@ -161,7 +161,11 @@ import NavigationBar from '@/components/NavigationBar.vue'
 
 export default {
   mounted() {
-
+    if(this.$store.getters.getId == this.$route.query.userId ){
+      this.same_user='same'
+    }else {
+      this.same_user='not_same'
+    }
   },
   components: {
     NavigationBar
@@ -170,7 +174,7 @@ export default {
     return {
       /*展示导航栏的内容*/
       show_full_func: true,
-      same_user:'same', //是否为同一用户
+      same_user:'', //是否为同一用户
       user_info:{
         firstName:"firstName",
         lastName:"lastName",

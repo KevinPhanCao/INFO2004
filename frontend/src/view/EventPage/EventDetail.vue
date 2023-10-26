@@ -18,22 +18,24 @@
               <div class="event_info_header_right left">
                 <!--活动信息-->
                 <div>
-                  <h2 style="color: #e74477">The Opera Gala Concert</h2>
+                  <h2 style="color: #e74477">{{ event._name }}</h2>
                   <!--日期-->
                   <div >
                     <i class="el-icon-date"></i>
-                    &nbsp;31 DECEMBER 2023
+                    &nbsp;{{ event._time }}
                   </div>
                   <!--地点-->
                   <div >
-                    <i class="el-icon-map-location"></i> SYDNEY OPERA HOUSE
+                    <i class="el-icon-map-location"></i> {{ event._location }}
                   </div>
                   <!--主办方-->
                   <div class="holder">
                     <div class="left">
-                      <el-avatar size="medium" :src="avatarUrl"></el-avatar>
+                      <el-avatar size="medium" :src="event.publisher_avatar" @click="goInformation(event.publisher_id)"></el-avatar>
                     </div>
-                    <div class="left" style="margin-left: 10px">User name</div>
+                    <div class="left" style="margin-left: 10px" @click="goInformation(event.publisher_id)">{{event.publisher_name}}</div>
+
+                    <!--清空浮动-->
                     <div style="clear: both"> </div>
                   </div>
                 </div>
@@ -105,9 +107,16 @@ export default {
       hideShare:true, //是否展示分享页
       activeName:'event_info',
       event:{
-        participated:false,
-        nowNum:100,
-        maxNum:500,
+        _id:'123',
+        _name:'The Opera Gala Concert',
+        _time:'31 DECEMBER 2023',
+        _location:'SYDNEY OPERA HOUSE',
+        publisher_avatar:'https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png',
+        publisher_name:'User name',
+        publisher_id:'223',
+        participated:false, //是否参加了
+        nowNum:100, //现在的人数
+        maxNum:500, //最多有多少人
       },
       statistics:{
         age: {
@@ -199,6 +208,15 @@ export default {
     },
     ToShowShare() {
       this.hideShare = false
+    },
+    /*去访问个人页面*/
+    goInformation(user_id){
+      this.$router.push({
+        path: '/information',
+        query: {
+          userId: user_id
+        }
+      })
     },
     /*确认参加活动*/
     joinEvent() {
