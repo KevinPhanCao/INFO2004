@@ -50,7 +50,10 @@ export default new Router({
             path: '/chat',
             component: () => import('@/view/ProfilePage/chat.vue')
         },
-
+        {
+            path: '/map',
+            component: () => import('@/view/Map.vue')
+        },
 
     ]
 })
