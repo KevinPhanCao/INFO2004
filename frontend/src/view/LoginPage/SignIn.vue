@@ -173,9 +173,9 @@ export default {
 
     /*登录验证
      *这里不止是对rules进行校验，后端校验的内容也会出现在这里 */
-    /*Submit form event (interaction with backend)*/
-    login(formName) {
-      this.$refs.loginFormRef.validate((valid) => {
+      /*Submit form event (interaction with backend)*/
+      login(formName) {
+        this.$refs.loginFormRef.validate((valid) => {
             //let password = encrypt(this.loginForm.password)
             this.errorMsg.passErrorMsg = ''
             this.errorMsg.mailErrorMsg = ''

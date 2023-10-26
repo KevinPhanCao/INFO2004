@@ -64,6 +64,7 @@
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-lang3</artifactId>
         </dependency>
+<<<<<<< HEAD
         <!-- Spring Boot Starter Mail for mailing support -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -84,6 +85,11 @@
             <version>1.6.2</version> <!-- Use the version appropriate for your setup -->
         </dependency>
 
+        <dependency>
+            <groupId>com.google.maps</groupId>
+            <artifactId>google-maps-services</artifactId>
+            <version>0.18.0</version>
+        </dependency>
     </dependencies>
 
     <build>

@@ -41,7 +41,10 @@ export default new Router({
             name:'announcement',
             component: () => import('@/view/ANOPage/ANO.vue')
         },
-
+        {
+            path: '/map',
+            component: () => import('@/view/Map.vue')
+        },
 
     ]
 })

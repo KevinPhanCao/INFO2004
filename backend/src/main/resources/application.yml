@@ -44,8 +44,14 @@ server:
       cookie:
         name: SESSION
         max-age: -1
+<<<<<<< HEAD
 
 cors:
   configuration:
     allowed-origins: '*'
     allowed-methods: GET, POST
+=======
+google:
+  maps:
+    apikey=YOUR_API_KEY:
+>>>>>>> 632dc91734a9b0fa3ddcd79e8b969063f16eea91
