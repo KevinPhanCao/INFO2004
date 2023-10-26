@@ -37,11 +37,16 @@ export default new Router({
             path: '/onlineChat',
             component: () => import('@/view/ChatPage/Chat.vue')
         },{
-            path: '/announcement',
-            name:'announcement',
-            component: () => import('@/view/ANOPage/ANO.vue')
+            path: '/findEvents',
+            component: () => import('@/view/EventPage/FindEvents.vue')
+        },{
+            path: '/event',
+            component: () => import('@/view/EventPage/EventDetail.vue')
         },
+<<<<<<< HEAD
 
+=======
+>>>>>>> 165097780085639416e6f3c0e285992a8f76c0aa
         {
             path: '/share',
             component: () => import('@/components/Share.vue')
@@ -60,5 +65,18 @@ export default new Router({
             name:'feedback',
             component: () => import('@/view/FeedbackPage/Feedback.vue')
         },
+<<<<<<< HEAD
+=======
+        {
+            path: '/announcement',
+            name:'announcement',
+            component: () => import('@/view/ANOPage/ANO.vue')
+        },
+        {
+            path: '/map',
+            component: () => import('@/view/Map.vue')
+        },
+
+>>>>>>> 165097780085639416e6f3c0e285992a8f76c0aa
     ]
 })

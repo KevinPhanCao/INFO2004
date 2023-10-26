@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import com.example.backend.entity.Category;
 import com.example.backend.repository.CategoryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Example;
@@ -57,4 +56,9 @@ public class EventServiceImpl implements EventService {
     public Page<Event> findAllByOrderByParticipationsSizeDesc(Pageable pageable) {
         return eventRepository.findAllByOrderByParticipationsSizeDesc(pageable);
     }
+//    @Override
+//    public String setRichTxt(String txtIn){
+//
+//
+//    }
 }

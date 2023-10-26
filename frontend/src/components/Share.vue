@@ -64,7 +64,7 @@ export default {
   },
   methods:{
     hideShare(){
-      this.$emit('hideShare',true)
+      this.$emit('ToHideShare',true)
     },
     downloadImg(){
       ToImage(this.$refs.event)
@@ -78,11 +78,14 @@ export default {
   height: 100%;
   width:100%;
   background-color: rgba(95, 95, 95, 0.2);
-  position: absolute;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
 }
 .left{
   float: left;

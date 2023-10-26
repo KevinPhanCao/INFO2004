@@ -16,10 +16,10 @@
       <div class="sub_title">{{$t('home.subtitle')}}</div>
     </div>
     <!--搜索框区域-->
-    <div class="search_bar">
+    <div class="search_bar" @keydown.enter="goFindEvents">
       <el-form ref="form" :model="searchForm" label-width="0px">
         <el-form-item>
-          <el-input v-model="searchForm.event" :placeholder="$t('home.searchArea')"></el-input>
+          <el-input v-model="searchForm.event" :placeholder="$t('home.searchArea')" ></el-input>
         </el-form-item>
         <!--搜索按钮-->
         <!--el-button icon="el-icon-search" circle class="search_button" @click="searchByTitle('form')">
@@ -56,8 +56,6 @@
               <i class="el-icon-map-location"></i> <b>SYDNEY OPERA HOUSE</b>
             </div>
           </div>
-
-
         </el-carousel-item>
       </el-carousel>
     </div>
@@ -224,7 +222,11 @@
         </ul>
         <ul>
           <li class="footer_list_title">{{$t('home.contactUs')}}</li>
+<<<<<<< HEAD
           <li><a href="#" @click="goFeedback('Feedback Page')">{{$t('home.feedbackPage')}}</a></li>
+=======
+          <li><a href="#" @click="goFeedback"> {{$t('home.feedbackPage')}}</a></li>
+>>>>>>> 165097780085639416e6f3c0e285992a8f76c0aa
           <li><a href="#">{{$t('home.businessCooperation')}}</a></li>
         </ul>
       </div>
@@ -269,10 +271,27 @@ export default {
   methods: {
     goAnnouncement(page_name){
       this.$router.push({name:'announcement',params:{active_page: page_name}})
+<<<<<<< HEAD
     },
     goFeedback(page_name){
       this.$router.push({name:'feedback',params:{active_page: page_name}})
     },
+=======
+
+    },
+    goFeedback(){
+      this.$router.push('/feedback')
+    },
+    goFindEvents(){
+      console.log('1')
+      this.$router.push({
+        path: '/findEvents',
+        query: {
+          keywords: this.searchForm.event
+        }
+      })
+    }
+>>>>>>> 165097780085639416e6f3c0e285992a8f76c0aa
   }
 }
 </script>

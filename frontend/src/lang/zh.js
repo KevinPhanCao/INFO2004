@@ -4,7 +4,10 @@ export default {
         profile:'个人资料',
         signIn:'登录',
         signOut:'注销',
-        searchEvents:'搜索活动...'
+        searchEvents:'搜索活动...',
+        findEvent:'发现活动',
+        myEvents:'我的活动',
+        publishEvents:'发布活动'
     },
 
     feedback:{

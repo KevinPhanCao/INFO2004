@@ -173,9 +173,9 @@ export default {
 
     /*登录验证
      *这里不止是对rules进行校验，后端校验的内容也会出现在这里 */
-    /*Submit form event (interaction with backend)*/
-    login(formName) {
-      this.$refs.loginFormRef.validate((valid) => {
+      /*Submit form event (interaction with backend)*/
+      login(formName) {
+        this.$refs.loginFormRef.validate((valid) => {
             //let password = encrypt(this.loginForm.password)
             this.errorMsg.passErrorMsg = ''
             this.errorMsg.mailErrorMsg = ''
@@ -193,31 +193,36 @@ export default {
               }).then(res => {
                 /*response*/
                 /*success*/
-                if (res.code == 200) {
+                if (res.code == 0) {
                   /*存储token */
                   /*save token as global variable*/
-                  this.$store.commit('$_setToken', res.data);
-                  const code = jwtDecode(res.data)
-                  this.$store.commit('$_setEmail', code.email)
-                  this.$store.commit('$_setId', code._id)
+                  console.log(res.data)
+                  //id
 
-                  /*console.log(code.email)
-                  console.log(code._id)*/
-                  //返回上一页
-                  /*go back to the last page*/
-                  this.$router.go(-1);
+                  this.$store.commit('$_setLoginState', true);
+                  this.$store.commit('$_setId', res.data.id);
+                  //email
+                  this.$store.commit('$_setEmail', res.data.username)
+                  //name
+                  this.$store.commit('$_setFirstName', res.data.firstName)
+                  this.$store.commit('$_setLastName', res.data.lastName)
+
+                  //avatar
+                  //this.$store.commit('$_setAvatarUrl', res.data.avatar)
+                  this.$router.push('/home')
+
                 } else {
                   /*error*/
-                  console.log(res.msg)
-                  if (res.msg.indexOf("email") != '-1') { //如果后端返回的错误信息里有email，以下类推
+                  console.log(res.message)
+                  if (res.message.indexOf("email") != '-1') { //如果后端返回的错误信息里有email，以下类推
                     this.errorMsg.mailErrorMsg = i18n.t('login.unverifiedEmail')
                   }
-                  if (res.msg.indexOf("user") != '-1') {
+                  if (res.message.indexOf("user") != '-1') {
                     this.errorMsg.mailErrorMsg = i18n.t('login.noSuchUser')
                   }
-                  if (res.msg.indexOf("password") != '-1') {
+                  if (res.message.indexOf("password") != '-1') {
                     this.errorMsg.passErrorMsg = i18n.t('login.incorrectPassword')
-                  }if(res.msg.indexOf("captcha")!='-1'){
+                  }if(res.message.indexOf("captcha")!='-1'){
                     this.errorMsg.captchaErrorMsg=i18n.t('login.incorrectCaptcha')
                   }
                 }
