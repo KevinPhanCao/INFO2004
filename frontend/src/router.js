@@ -42,6 +42,12 @@ export default new Router({
         },{
             path: '/event',
             component: () => import('@/view/EventPage/EventDetail.vue')
+        },{
+            path: '/comment',
+            component: () => import('@/view/EventPage/Comments.vue')
+        },{
+            path: '/statistics',
+            component: () => import('@/components/Statistics.vue')
         },
         {
             path: '/share',
