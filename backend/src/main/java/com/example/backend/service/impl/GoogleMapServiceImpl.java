@@ -7,6 +7,7 @@ import com.google.maps.PlaceDetailsRequest;
 import com.google.maps.PlacesApi;
 import com.google.maps.errors.ApiException;
 import com.google.maps.model.PlaceDetails;
+import com.google.maps.model.PlacesSearchResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -32,4 +33,19 @@ public class GoogleMapServiceImpl implements GoogleMapService {
             throw new RuntimeException("Error fetching place details.", e);
         }
     }
+//    @Override
+//    public String getPlaceIdByAddress(String address) {
+//        PlacesSearchRequest request = new PlacesSearchRequest(context);
+//        request.query(address);
+//        try {
+//            PlacesSearchResponse response = request.await();
+//            if (response.results != null && response.results.length > 0) {
+//                return response.results[0].placeId;
+//            }
+//            return null;
+//        } catch (ApiException | InterruptedException | IOException e) {
+//            throw new RuntimeException("Failed to fetch placeId for address", e);
+//        }
+//    }
+
 }
