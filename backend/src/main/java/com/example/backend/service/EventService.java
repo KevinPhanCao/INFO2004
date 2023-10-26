@@ -23,4 +23,5 @@ public interface EventService {
     List<List<Event>> findLatestEvents();
 
     Page<Event> findAllByOrderByParticipationsSizeDesc(Pageable pageable);
+    String setRichTxt(String richTxt);
 }
