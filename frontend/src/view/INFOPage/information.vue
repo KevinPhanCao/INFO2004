@@ -5,30 +5,90 @@
       <NavigationBar :show_full_func="show_full_func"></NavigationBar>
     </div>
     <div class="body">
-      <div>
+      <div class="body_container">
         <!--信息界面-->
-        <div>
+        <div class="user_info">
           <!--头像信息-->
           <div class="left">
-            <div>
-              <el-avatar size="large" :src="user_info.avatarUrl"></el-avatar>
+            <div class="avatar">
+              <el-avatar :size="150" :src="user_info.avatarUrl" shape="square"></el-avatar>
             </div>
-            <div>
-              <span>被关注量:</span>
-              <span>123</span>
-              <el-button type="primary">关注</el-button>
-            </div>
+
           </div>
           <!--个人的信息-->
-          <div class="left">
-            <div v-show="individual"><span> First Name</span><span> Last Name</span></div>
-            <div><span> First Name</span><span> Last Name</span></div>
+          <div class="left info_detail">
+
+            <div v-show="individual">
+              <!--名称-->
+              <h3>
+                <!--个人-->
+                <span>{{user_info.firstName}} </span>
+                <span>{{user_info.lastName}}</span>
+                <!--企业-->
+                <div v-show="!individual"><span><b>{{user_info.org_name}}</b></span></div>
+                 <!--性别-->
+                <i class="el-icon-male sexual" v-show="user_info.sexual==1" style="color: #2865ee"></i>
+                <i class="el-icon-female sexual" v-show="user_info.sexual==0" style="color: #ec467a"></i>
+              </h3>
+            </div>
+
+            <div class="org_info" v-show="!individual">
+              <div>
+                <i class="el-icon-phone-outline"></i>
+                <span>&nbsp;{{user_info.org_phone}}</span></div>
+              <div>
+                <i class="el-icon-location-information"></i>
+                <span>&nbsp;{{user_info.org_address}}</span>
+              </div>
+            </div>
+
+            <div class="follow_info">
+              <span>被关注量:</span>
+              <span style="margin-left: 2px">123</span>
+              <el-button type="primary" size="mini" style="margin-left: 10px">关注</el-button>
+            </div>
+            <div>
+
+            </div>
           </div>
 
         </div>
         <!--发布的活动-->
-        <div >
 
+        <div class="events_related" style="margin-top: 30px">
+          <el-tabs type="border-card">
+            <el-tab-pane label="发布的活动" >
+
+              <div class="event_container" v-for="event in event_info">
+                <div class="event_info_header">
+                  <div class="event_info_header_left left">
+                    <img src="@/assets/images/event1.png">
+                  </div>
+                  <!--文本内容-->
+                  <div class="event_info_header_right left">
+                    <!--活动信息-->
+                    <div>
+                      <h2 style="color: #e74477">{{ event._name }}</h2>
+                      <!--描述-->
+                      <div style="margin-bottom: 20px;color: #474747;min-height: 120px">
+                        {{ event.description }}
+                      </div>
+
+                      <!--日期-->
+                      <div >
+                        <i class="el-icon-date"></i>
+                        &nbsp;{{ event._time }}
+                      </div>
+                      <!--地点-->
+                      <div >
+                        <i class="el-icon-map-location"></i> {{ event._location }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </el-tab-pane>
+          </el-tabs>
         </div>
       </div>
     </div>
@@ -52,11 +112,25 @@ export default {
         firstName:"firstName",
         lastName:"lastName",
         avatarUrl:"https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png",
-        sexual:'', //0女1男
-        org_name:'',
-        org_address:'',
-        org_phone:''
-      },
+        sexual:0, //0女1男
+        org_name:'ORG Name',
+        org_address:'org address',
+        org_phone:'org phone'
+      },event_info:[{
+        _id:'123',
+        _name:'The Opera Gala Concert',
+        _img:'@/assets/images/event1.png',
+        description:'sads asddsa asdasdas adsada',
+        _time:'31 DECEMBER 2023',
+        _location:'SYDNEY OPERA HOUSE'
+      },{
+        _id:'123',
+        _name:'The Opera Gala Concert',
+        _img:'@/assets/images/event1.png',
+        description:'sads asddsa asdasdas adsada',
+        _time:'31 DECEMBER 2023',
+        _location:'SYDNEY OPERA HOUSE'
+      }],
       individual:true,
     }
   },
@@ -67,6 +141,19 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+
+.left{
+  float: left;
+}
+
+.card{
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  background-color: white;
+}
+
 .body{
   width: 100%;
   display: flex;
@@ -76,11 +163,100 @@ export default {
   margin-top: 50px;
 }
 
-.left{
-  float: left;
+.body_container{
+  width: 80%;
+  //background-color: #e74c3c;
+
 }
 
-.form_container{
-  width: 70%;
+.user_info{
+  width: 100%;
+  //background-color: #2865ee;
+  margin-top: 50px;
+  height: 150px;
+  border-width: 0 1px;
+  background: #F5F7FA;
+}
+
+.avatar{
+  margin-top: -40px;
+  margin-left: 30px;
+}
+
+.sexual{
+  margin-left: 10px;
+  font-size: 0.8em;
+}
+.events_related{
+  width: 100%;
+  min-height: 30vh;
+}
+.info_detail{
+  margin-left: 50px;
+}
+.follow_info{
+  color: #525252;
+}
+.org_info{
+  margin-top: -15px;
+  margin-bottom: 15px;
+  font-size: 0.8em;
+}
+
+/*活动信息*/
+.event_container{
+  width: 100%;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.event_info_header{
+  width: 95%;
+  margin-left: 2px;
+  margin-top: 2px;
+  height: 300px;
+  position: relative;
+}
+.event_info_detail{
+  width: 95%;
+  margin-left: 2px;
+  min-height: 300px;
+  background-color: #dbd9d9;
+  margin-top: 20px;
+}
+
+.event_info_header_left{
+  width: 35%;
+  height: 270px;
+  margin-top: 15px;
+  margin-left: 20px;
+  border-radius: 8px;
+  //background-color: #ffc297;
+  overflow: hidden;
+  img{
+    height: 100%;
+  }
+}
+.event_info_header_right{
+  width: 59%;
+  height: 270px;
+  margin-top: -7px;
+  margin-left: 3%;
+  border-radius: 8px;
+  //background-color: #ffc297;
+  overflow: hidden;
+}
+
+.holder{
+  margin-top: 30px;
+
+  div{
+    line-height: 36px;
+  }
+}
+
+.event_buttons{
+  position: absolute;
+  bottom: 30px;
 }
 </style>
