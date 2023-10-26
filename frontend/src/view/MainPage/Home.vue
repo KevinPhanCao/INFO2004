@@ -232,6 +232,7 @@
 
 <script>
 import NavigationBar from '@/components/NavigationBar.vue'
+import comment from 'hbl-comment'
 
 import {trendingEvents} from  '@/api/event'
 import jwtDecode from "jwt-decode";

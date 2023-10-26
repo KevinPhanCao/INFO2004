@@ -70,8 +70,8 @@
             </div>
           </el-tab-pane>
           <el-tab-pane label="讨论" name="comments">
-            <div>
-
+            <div style="margin-left: 20px;margin-top: 50px">
+              <Comments :messages="this.messages" ></Comments>
             </div>
           </el-tab-pane>
         </el-tabs>
@@ -84,6 +84,7 @@
 import NavigationBar from '@/components/NavigationBar.vue';
 import Share from '@/components/Share.vue'
 import Statistics from "@/components/Statistics";
+import Comments from "@/components/Comments";
 
 export default {
   mounted() {
@@ -94,6 +95,7 @@ export default {
     Statistics,
     NavigationBar,
     Share,
+    Comments
   },
   data(){
     return {
@@ -168,6 +170,23 @@ export default {
 
           }
         },
+      messages:[{
+        commentId:'1',
+        //parentCommentID:'',
+        UserName:'11',
+        avatarUrl:'https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png',
+        time:'1',
+        Context:'1',
+      },
+        {
+          commentId:'2',
+          //parentCommentID:'',
+          UserName:'11',
+          avatarUrl:'https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png',
+          time:'1',
+          Context:'1',
+        },
+      ],
       avatarUrl:"https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png"
     }
   },
