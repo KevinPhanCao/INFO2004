@@ -17,6 +17,13 @@ public class EventResponseVO {
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime endTime;
     private String keyword;
+    private int allowedSize;
+
+
+    //单独处理
+    private Double latitude;
+    private Double longitude;
+    private String picture;
     private String categoryName;
     private int numParticipation;
 }
