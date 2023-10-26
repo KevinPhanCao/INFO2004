@@ -222,7 +222,11 @@
         </ul>
         <ul>
           <li class="footer_list_title">{{$t('home.contactUs')}}</li>
+<<<<<<< HEAD
+          <li><a href="#" @click="goFeedback('Feedback Page')">{{$t('home.feedbackPage')}}</a></li>
+=======
           <li><a href="#" @click="goFeedback"> {{$t('home.feedbackPage')}}</a></li>
+>>>>>>> 165097780085639416e6f3c0e285992a8f76c0aa
           <li><a href="#">{{$t('home.businessCooperation')}}</a></li>
         </ul>
       </div>
@@ -267,6 +271,12 @@ export default {
   methods: {
     goAnnouncement(page_name){
       this.$router.push({name:'announcement',params:{active_page: page_name}})
+<<<<<<< HEAD
+    },
+    goFeedback(page_name){
+      this.$router.push({name:'feedback',params:{active_page: page_name}})
+    },
+=======
 
     },
     goFeedback(){
@@ -281,6 +291,7 @@ export default {
         }
       })
     }
+>>>>>>> 165097780085639416e6f3c0e285992a8f76c0aa
   }
 }
 </script>

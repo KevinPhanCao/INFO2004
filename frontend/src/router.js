@@ -49,29 +49,40 @@ export default new Router({
             path: '/statistics',
             component: () => import('@/components/Statistics.vue')
         },
+<<<<<<< HEAD
+
+=======
+>>>>>>> 165097780085639416e6f3c0e285992a8f76c0aa
         {
             path: '/share',
             component: () => import('@/components/Share.vue')
         },
         {
             path: '/profile',
-            component: () => import('@/view/ProfilePage/profile.vue')
+            component: () => import('@/view/ProfilePage/ProfilePage.vue')
         },
         {
             path: '/notification',
-            component: () => import('@/view/ProfilePage/notification.vue')
+            component: () => import('@/view/NotificationPage/Notification.vue')
         },
 
         {
             path: '/feedback',
-            component: () => import('@/view/ProfilePage/feedback.vue')
+            name:'feedback',
+            component: () => import('@/view/FeedbackPage/Feedback.vue')
         },
+<<<<<<< HEAD
+=======
         {
             path: '/announcement',
             name:'announcement',
             component: () => import('@/view/ANOPage/ANO.vue')
         },
+        {
+            path: '/map',
+            component: () => import('@/view/Map.vue')
+        },
 
-
+>>>>>>> 165097780085639416e6f3c0e285992a8f76c0aa
     ]
 })

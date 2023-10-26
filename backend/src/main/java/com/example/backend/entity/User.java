@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import javax.persistence.*;
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.TreeSet;
@@ -29,6 +30,10 @@ public class User {
     private String lastName;
     @Column(name = "avatar")
     private String avatar;
+    @Column(name = "birth")
+    private LocalDateTime birth;
+    @Column(name = "sex")//1 man : 0 woman
+    private int sex;
     @OneToOne
     @JoinColumn(name = "org_id")
     private Organization organization;
