@@ -1,17 +1,12 @@
 package com.example.backend.controller;
 
 import com.example.backend.controller.model.CategoryRequestV0;
-import com.example.backend.controller.model.EventRequestVO;
-import com.example.backend.entity.Category;
 import com.example.backend.entity.EventCategory;
 import com.example.backend.repository.CategoryRepository;
-import com.example.backend.security.user.User;
-import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import javax.validation.Valid;
 import java.util.ArrayList;
 import java.util.List;
 

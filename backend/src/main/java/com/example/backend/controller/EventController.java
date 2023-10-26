@@ -8,12 +8,12 @@ import java.util.stream.Collectors;
 
 import javax.validation.Valid;
 
-<<<<<<< HEAD
+
 import com.example.backend.entity.EventCategory;
 import com.example.backend.repository.CategoryRepository;
-=======
+
 import com.google.maps.model.PlaceDetails;
->>>>>>> 632dc91734a9b0fa3ddcd79e8b969063f16eea91
+
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -51,11 +51,11 @@ public class EventController {
     @Autowired
     private CommentService commentService;
     @Autowired
-<<<<<<< HEAD
+
     private CategoryRepository categoryRepository;
-=======
+
     private GoogleMapService googleMapService;
->>>>>>> 632dc91734a9b0fa3ddcd79e8b969063f16eea91
+
 
     @GetMapping("/events")
     public Page<EventResponseVO> findAllEvents(@RequestParam String keyword, Pageable pageable) {
@@ -125,7 +125,7 @@ public class EventController {
             commentService.save(comment);
         });
     }
-<<<<<<< HEAD
+
 
     @GetMapping("/latestEvents")
     public List<List<EventResponseVO>> latestEvents(){
@@ -148,27 +148,25 @@ public class EventController {
     }
 
     @GetMapping("/trendingEvents")
-    public List<List<EventResponseVO>> getTrendingEvents(){
+    public List<List<EventResponseVO>> getTrendingEvents() {
         List<List<EventResponseVO>> res = new ArrayList<>();
         Pageable pageable = PageRequest.of(0, 16);
         Page<Event> events = eventService.findAllByOrderByParticipationsSizeDesc(pageable);
         int count = 0;
-        while(count<16) {
-            for (Event event : events) {
-                EventResponseVO responseVO = new EventResponseVO();
-                BeanUtils.copyProperties(event, responseVO);
-                responseVO.setNumParticipation(event.getParticipations().size());
-                if (event.getCategory() != null) {
-                    responseVO.setCategoryName(event.getCategory().getName());
-                }
-                int group = count/4;
-                res.get(group).add(responseVO);
-                count++;
+        for (Event event : events) {
+            EventResponseVO responseVO = new EventResponseVO();
+            BeanUtils.copyProperties(event, responseVO);
+            responseVO.setNumParticipation(event.getParticipations().size());
+            if (event.getCategory() != null) {
+                responseVO.setCategoryName(event.getCategory().getName());
             }
-<<<<<<< HEAD
-            return responseVO;
-        });
-=======
+            int group = count / 4;
+            res.get(group).add(responseVO);
+            count++;
+        }
+        return res;
+    }
+
     @PostMapping("/events")
     public void showMap(@Parameter(hidden = true) User user, @Valid @RequestBody EventRequestVO requestVO) {
         Event event = new Event();
@@ -184,15 +182,13 @@ public class EventController {
         }
 
         eventService.save(event);
->>>>>>> 632dc91734a9b0fa3ddcd79e8b969063f16eea91
-=======
+
         }
-        return res;
-    }
+
 
     @PostMapping("/search")
     public List<EventResponseVO> search(){
         return null;
->>>>>>> c32cb934af0048499d4f5b973684398658696ebc
+
     }
 }
