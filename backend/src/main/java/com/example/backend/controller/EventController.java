@@ -81,7 +81,7 @@ public class EventController {
         if (requestVO.getImageUrls() != null) {
             for (String imageUrl : requestVO.getImageUrls()) {
                 if (descriptionWithImages.contains("[img]")) {
-                    descriptionWithImages = descriptionWithImages.replaceFirst("\\[img\\]", imageUrl);
+                    descriptionWithImages = descriptionWithImages.replaceFirst("\\[img\\]", "<img src=\"" + imageUrl + "\" alt=\"Uploaded image\" />");
                 } else {
                     break; // No more [img] tags left in the description
                 }
