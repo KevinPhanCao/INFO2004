@@ -9,7 +9,7 @@
       <!--活动的粗略信息-->
       <div class="event_container">
         <el-tabs type="card" v-model="activeName">
-          <el-tab-pane label="活动信息" name="event_info">
+          <el-tab-pane :label="$t('event.info')" name="event_info">
             <div class="event_info_header card">
               <div class="event_info_header_left left">
                 <img src="@/assets/images/event1.png">
@@ -41,11 +41,11 @@
                 <!--一些按钮-->
                 <div class="event_buttons">
                   <div style="color:gray; font-size: 0.8em;margin-bottom: 10px;margin-left: 5px">
-                    参与人数：({{ event.nowNum }}/{{ event.maxNum }})
+                    {{$t('event.participateNum')}}：({{ event.nowNum }}/{{ event.maxNum }})
                   </div>
                   <div>
-                    <el-button type="primary" class="participate" @click="joinEvent" v-show="!event.participated" style="margin-left: 0">参加</el-button>
-                    <el-button type="info" class="participate" @click="cancelJoinEvent" v-show="event.participated" style="margin-left: 0">已参加</el-button>
+                    <el-button type="primary" class="participate" @click="joinEvent" v-show="!event.participated" style="margin-left: 0">{{$t('event.participate')}}</el-button>
+                    <el-button type="info" class="participate" @click="cancelJoinEvent" v-show="event.participated" style="margin-left: 0">{{$t('event.participated')}}</el-button>
                     <!--el-button type="warning" icon="el-icon-star-off" circle></el-button-->
                     <el-button type="success" icon="el-icon-share" circle @click="ToShowShare"></el-button>
                   </div>
@@ -56,7 +56,7 @@
                 富文本区域
             </div>
           </el-tab-pane>
-          <el-tab-pane label="数据统计" name="statistics" >
+          <el-tab-pane :label="$t('event.statistics')" name="statistics" >
             <div class="statistics_container">
               <!--年龄分布-->
               <div class="age left">
@@ -69,7 +69,7 @@
               </div>
             </div>
           </el-tab-pane>
-          <el-tab-pane label="讨论" name="comments">
+          <el-tab-pane :label="$t('event.comments')" name="comments">
             <div style="margin-left: 20px;margin-top: 50px">
               <Comments :messages="this.messages" ></Comments>
             </div>
@@ -85,6 +85,7 @@ import NavigationBar from '@/components/NavigationBar.vue';
 import Share from '@/components/Share.vue'
 import Statistics from "@/components/Statistics";
 import Comments from "@/components/Comments";
+import i18n from "@/lang";
 
 export default {
   mounted() {
@@ -110,7 +111,7 @@ export default {
       },
       statistics:{
         age: {
-          name: '年龄分布',
+          name: i18n.t('event.ageDistribution'),
           type: 'pie',
           color: [
           '#37A2DA',
@@ -145,7 +146,7 @@ export default {
         },
           },
         sexual:{
-            name:"性别分布",
+            name:i18n.t('event.sexualDistribution'),
             type:"bar",
             xAxis:['a','b'],
             data:[{
@@ -201,9 +202,9 @@ export default {
     },
     /*确认参加活动*/
     joinEvent() {
-      this.$confirm('确定参加此活动?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+      this.$confirm(i18n.t('event.confirmParticipationInThisEvent'), i18n.t('event.hint'), {
+        confirmButtonText: i18n.t('event.confirm'),
+        cancelButtonText: i18n.t('event.cancel'),
         type: 'warning'
       }).then(() => {
         if(this.$data.event.nowNum<this.$data.event.maxNum){
@@ -212,36 +213,36 @@ export default {
           //和后端交互
           this.$message({
             type: 'success',
-            message: '参与成功!'
+            message: i18n.t('event.success')
           });
         }else{
           this.$message({
             type: 'info',
-            message: '超过最大人数'
+            message: i18n.t('event.overCapacity')
           })
         }}).catch(() => {
         this.$message({
           type: 'info',
-          message: '已取消参加'
+          message: i18n.t('event.cancelAttendent')
         });
       });
     },
     cancelJoinEvent(){
-      this.$confirm('确定取消参加此活动?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+      this.$confirm(i18n.t('event.cancelParticipationInThisEvent'), i18n.t('event.hint'), {
+        confirmButtonText: i18n.t('event.confirm'),
+        cancelButtonText: i18n.t('event.cancel'),
         type: 'warning'
       }).then(() => {
         this.event.participated=false
         this.$data.event.nowNum-=1
         this.$message({
           type: 'success',
-          message: '取消成功!'
+          message: i18n.t('event.cancelSuccessfully')
         });
       }).catch(() => {
         this.$message({
           type: 'info',
-          message: '取消操作'
+          message: i18n.t('event.cancelOperation')
         });
       });
     }

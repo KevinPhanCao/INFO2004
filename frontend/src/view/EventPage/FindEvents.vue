@@ -7,7 +7,7 @@
     <div class="body">
       <!--查询页面-->
       <div class="searchArea">
-          <el-form ref="eventForm" :model="eventForm" label-width="80px" class="searchForm">
+          <el-form ref="eventForm" :model="eventForm" label-width="100px" class="searchForm">
             <!--搜索框-->
             <el-form-item label="Keywords" prop="keywords">
               <el-input v-model="eventForm.keywords"  ></el-input>
@@ -15,20 +15,20 @@
 
             <el-collapse-transition>
               <div v-show="show3">
-              <el-form-item label="活动时间">
+              <el-form-item :label="$t('event.time')">
                 <el-col :span="11">
                   <el-form-item prop="startDate">
-                    <el-date-picker type="date" placeholder="选择日期" value-format="timestamp" v-model="eventForm.startDate" style="width: 100%;"></el-date-picker>
+                    <el-date-picker type="date" :placeholder="$t('event.startTime')"> value-format="timestamp" v-model="eventForm.startDate" style="width: 100%;"></el-date-picker>
                   </el-form-item>
                 </el-col>
                 <el-col class="line" :span="1">-</el-col>
                 <el-col :span="11">
                   <el-form-item prop="endDate">
-                    <el-date-picker type="date" placeholder="选择日期" value-format="timestamp" v-model="eventForm.endDate" style="width: 100%;"></el-date-picker>
+                    <el-date-picker type="date" :placeholder="$t('event.endTime')" value-format="timestamp" v-model="eventForm.endDate" style="width: 100%;"></el-date-picker>
                   </el-form-item>
                 </el-col>
               </el-form-item>
-              <el-form-item label="活动类别" prop="category">
+              <el-form-item :label="$t('event.type')" prop="category">
                 <el-checkbox-group v-model="eventForm.category">
                   <el-checkbox label="美食/餐厅线上活动" name="category"></el-checkbox>
                   <el-checkbox label="地推活动" name="category"></el-checkbox>
@@ -36,7 +36,7 @@
                   <el-checkbox label="单纯品牌曝光" name="category"></el-checkbox>
                 </el-checkbox-group>
               </el-form-item>
-              <el-form-item label="活动地点" prop="location">
+              <el-form-item :label="$t('event.location')" prop="location">
                 <el-checkbox-group v-model="eventForm.location">
                   <el-checkbox label="美食/餐厅线上活动" name="location"></el-checkbox>
                   <el-checkbox label="地推活动" name="location"></el-checkbox>
@@ -64,7 +64,7 @@
       <div class="searchResult">
         <!--有多少条结果-->
         <div class="searchResult_text">
-          Find 10 results
+          {{$t('event.find')}} 10 {{$t('event.results')}}
         </div>
         <!--容器-->
         <div class="searchResult_cards">

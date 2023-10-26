@@ -16,7 +16,7 @@
               <template slot="title"> <el-avatar size="small" :src="avatarUrl"></el-avatar></template>
               <el-menu-item index="Profile" @click="goProfile()">{{$t('navigation.profile')}}</el-menu-item>
               <el-menu-item index="myEvents">{{$t('navigation.myEvents')}}</el-menu-item>
-              <el-menu-item index="publishEvents">{{$t('navigation.publishEvents')}}</el-menu-item>
+              <el-menu-item index="publishEvents" @click="goPublishEvent">{{$t('navigation.publishEvents')}}</el-menu-item>
               <!--登出-->
               <el-menu-item index="SignOut" class="right signOut" @click="SignOut()" v-show="this.$store.getters.getLoginState">{{$t('navigation.signOut')}}</el-menu-item>
             </el-submenu>
@@ -86,6 +86,9 @@ export default {
               keywords: this.form.eventKeyWord
             }
           })
+      },
+      goPublishEvent(){
+        this.$router.push('/publishEvent')
       }
     }
 }

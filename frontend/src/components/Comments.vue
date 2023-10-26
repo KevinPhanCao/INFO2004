@@ -44,7 +44,7 @@
 <script>
 export default {
   props:{
-    messages:Object
+    messages:Array
   },
   data() {
     return {

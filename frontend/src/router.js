@@ -36,12 +36,15 @@ export default new Router({
         },{
             path: '/onlineChat',
             component: () => import('@/view/ChatPage/Chat.vue')
-        },{
-            path: '/findEvents',
-            component: () => import('@/view/EventPage/FindEvents.vue')
-        },{
+        },
+        /*活动相关的界面*/
+        {
             path: '/event',
             component: () => import('@/view/EventPage/EventDetail.vue')
+        },
+        {
+            path: '/findEvents',
+            component: () => import('@/view/EventPage/FindEvents.vue')
         },{
             path: '/publishEvent',
             component: () => import('@/view/EventPage/PublishEvent.vue')
@@ -57,6 +60,11 @@ export default new Router({
             path: '/share',
             component: () => import('@/components/Share.vue')
         },
+        /*展示信息页面*/
+        {
+            path: '/information',
+            component: () => import('@/view/INFOPage/information.vue')
+        },
         {
             path: '/profile',
             component: () => import('@/view/ProfilePage/ProfilePage.vue')
@@ -65,7 +73,6 @@ export default new Router({
             path: '/notification',
             component: () => import('@/view/NotificationPage/Notification.vue')
         },
-
         {
             path: '/feedback',
             name:'feedback',

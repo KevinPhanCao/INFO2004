@@ -6,33 +6,33 @@
     </div>
     <div class="body">
       <div class="form_container">
-        <el-form ref="form" :model="form" label-width="160px">
+        <el-form ref="form" :model="form" label-width="240px">
           <el-form-item :label="$t('event.eventName')" prop="name" :error="errorMsg.nameErrorMsg">
             <el-input v-model="form.name"></el-input>
           </el-form-item>
-          <el-form-item label="活动时间" prop="time" :error="errorMsg.timeErrorMsg">
+          <el-form-item :label="$t('event.time')" prop="time" :error="errorMsg.timeErrorMsg">
             <el-date-picker
                 v-model="form.time"
                 type="datetimerange"
-                range-separator="至"
-                start-placeholder="开始日期"
-                end-placeholder="结束日期"
+                :range-separator="$t('event.to')"
+                :start-placeholder="$t('event.startTime')"
+                :end-placeholder="$t('event.endTime')"
                 align="right">
             </el-date-picker>
           </el-form-item>
-          <el-form-item label="活动人数" prop="maxSize" :error="errorMsg.maxSizeErrorMsg">
-            <el-input-number v-model="form.maxSize" @change="handleChange" :min="1" label="描述文字"></el-input-number>
+          <el-form-item :label="$t('event.participateNum')" prop="maxSize" :error="errorMsg.maxSizeErrorMsg">
+            <el-input-number v-model="form.maxSize" @change="handleChange" :min="1" :label="$t('event.descriptive')"></el-input-number>
           </el-form-item>
-          <el-form-item label="活动描述" prop="description" :error="errorMsg.descriptionErrorMsg">
+          <el-form-item :label="$t('event.descripition')" prop="description" :error="errorMsg.descriptionErrorMsg">
             <el-input
                 type="textarea"
                 v-model="form.description"
-                placeholder="请输入内容"
+                :placeholder="$t('event.inputContent')"
                 maxlength="256"
                 show-word-limit>
             </el-input>
           </el-form-item>
-          <el-form-item label="活动类别" prop="category" :error="errorMsg.categoryErrorMsg">
+          <el-form-item :label="$t('event.type')" prop="category" :error="errorMsg.categoryErrorMsg">
             <el-checkbox-group v-model="form.category">
               <el-checkbox label="美食/餐厅线上活动" name="type"></el-checkbox>
               <el-checkbox label="地推活动" name="type"></el-checkbox>
@@ -40,19 +40,19 @@
               <el-checkbox label="单纯品牌曝光" name="type"></el-checkbox>
             </el-checkbox-group>
           </el-form-item>
-          <el-form-item label="封面图" prop="cover">
+          <el-form-item :label="$t('event.coverImage')" prop="cover">
             <el-upload
                 class="upload-demo"
                 drag
                 action="https://jsonplaceholder.typicode.com/posts/"
                 multiple>
               <i class="el-icon-upload"></i>
-              <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
-              <div class="el-upload__tip" slot="tip">只能上传jpg/png文件，且不超过500kb</div>
+              <div class="el-upload__text">{{$t('event.dragFiles')}}<em>{{$t('event.upload')}}</em></div>
+              <div class="el-upload__tip" slot="tip">{{$t('event.onlyJpg')}}</div>
             </el-upload>
           </el-form-item>
 
-          <el-form-item label="活动类别" prop="tags">
+          <el-form-item :label="$t('event.keyWords')" prop="tags">
             <el-tag
                 :key="tag"
                 v-for="tag in form.tags"
@@ -71,11 +71,11 @@
                 @blur="handleInputConfirm"
             >
             </el-input>
-            <el-button v-else class="button-new-tag" size="small" @click="showInput">+ New Tag</el-button>
+            <el-button v-else class="button-new-tag" size="small" @click="showInput">+ {{$t('event.newTag')}}</el-button>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" @click="onSubmit('form')">立即创建</el-button>
-            <el-button>取消</el-button>
+            <el-button type="primary" @click="onSubmit('form')">{{$t('event.publish')}}</el-button>
+            <el-button>{{$t('event.reset')}}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -84,7 +84,8 @@
 </template>
 
 <script>
-import NavigationBar from '@/components/NavigationBar.vue'
+import NavigationBar from '@/components/NavigationBar.vue';
+import i18n from '@/lang';
 
 export default {
   mounted() {
@@ -111,22 +112,22 @@ export default {
       loginForm_rules: {
         name: [
           {
-            required: true, message: '需要设置最活动名的提示信息', trigger: 'blur'
+            required: true, message:i18n.t('event.nameRequire'), trigger: 'blur'
           },
         ],
         time: [
           {
-            required: true, message: '需要设置活动时间的提示信息', trigger: 'blur'
+            required: true, message:i18n.t('event.timeRequire'), trigger: 'blur'
           }
         ],
         description: [
           {
-            required: true, message:'需要设置活动描述的提示信息', trigger: 'blur'
+            required: true, message:i18n.t('event.descriptionRequire'), trigger: 'blur'
           }
         ],
         maxSize:[
           {
-            required: true, message: '需要设置最大人数的提示信息', trigger: 'blur'
+            required: true, message:i18n.t('event.numRequire'), trigger: 'blur'
           }
         ],
       },
