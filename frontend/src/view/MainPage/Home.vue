@@ -16,10 +16,10 @@
       <div class="sub_title">{{$t('home.subtitle')}}</div>
     </div>
     <!--搜索框区域-->
-    <div class="search_bar">
+    <div class="search_bar" @keydown.enter="goFindEvents">
       <el-form ref="form" :model="searchForm" label-width="0px">
         <el-form-item>
-          <el-input v-model="searchForm.event" :placeholder="$t('home.searchArea')"></el-input>
+          <el-input v-model="searchForm.event" :placeholder="$t('home.searchArea')" ></el-input>
         </el-form-item>
         <!--搜索按钮-->
         <!--el-button icon="el-icon-search" circle class="search_button" @click="searchByTitle('form')">
@@ -33,8 +33,7 @@
     <div class="body_block">
       <h2 class="body_block_title">{{$t('home.hotEvents')}}</h2>
       <el-carousel indicator-position="outside" >
-        <el-carousel-item v-for="item in 4" :key="item" class="TrendingEvents_container">
-          <!--艺术类-->
+        <el-carousel-item v-for="item in 4"  class="TrendingEvents_container">
           <div v-for="index in 4" class="TrendingEvents_item card">
             <!--图片-->
             <div class="TrendingEvents_item_img">
@@ -49,15 +48,14 @@
             </div>
             <!--日期-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_date">
-              31 DECEMBER 2023
+              <i class="el-icon-date"></i>
+               &nbsp;31 DECEMBER 2023
             </div>
             <!--地点-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_info">
-              <b>SYDNEY OPERA HOUSE</b>
+              <i class="el-icon-map-location"></i> <b>SYDNEY OPERA HOUSE</b>
             </div>
           </div>
-          <!--音乐类-->
-          <!--学术类-->
         </el-carousel-item>
       </el-carousel>
     </div>
@@ -68,7 +66,7 @@
     <!--最新活动-->
     <div class="body_block">
         <h2 class="body_block_title">{{$t('home.latestEvents')}}
-        <img class="latest_events_title_img" src="@/assets/images/icons/refresh.png">
+          <i class="el-icon-refresh"></i>
         </h2>
 
       <!--贴图页-->
@@ -89,11 +87,11 @@
                 </div>
                 <!--日期-->
                 <div class="TrendingEvents_item_txt TrendingEvents_item_txt_date">
-                  31 DECEMBER 2023
+                  <i class="el-icon-date"></i> &nbsp;31 DECEMBER 2023
                 </div>
                 <!--地点-->
                 <div class="TrendingEvents_item_txt TrendingEvents_item_txt_info">
-                  <b>SYDNEY OPERA HOUSE</b>
+                  <i class="el-icon-map-location"></i> &nbsp;<b>SYDNEY OPERA HOUSE</b>
                 </div>
               </div>
             </el-collapse-item>
@@ -224,7 +222,7 @@
         </ul>
         <ul>
           <li class="footer_list_title">{{$t('home.contactUs')}}</li>
-          <li><a href="#">{{$t('home.feedbackPage')}}</a></li>
+          <li><a href="#" @click="goFeedback"> {{$t('home.feedbackPage')}}</a></li>
           <li><a href="#">{{$t('home.businessCooperation')}}</a></li>
         </ul>
       </div>
@@ -234,7 +232,22 @@
 
 <script>
 import NavigationBar from '@/components/NavigationBar.vue'
+
+import {trendingEvents} from  '@/api/event'
+import jwtDecode from "jwt-decode";
+
 export default {
+  mounted() {
+    /*trendingEvents().then(res => {
+      if (res.code == 0) {
+        this.trendingEvents=res.data.content;
+        console.log(this.trendingEvents)
+      } else {
+        console.log('fail')
+        console.log(res)
+      }
+    })*/
+  },
   data() {
     return {
       searchForm: {
@@ -243,7 +256,9 @@ export default {
       /*展示导航栏的内容*/
       show_full_func: false, //是否显示导航栏
       /*控制最新活动的*/
-      activeName: '1'
+      activeName: '1',
+      /*推薦的内容*/
+      trendingEvents:null,
     }
   },
   components: {
@@ -252,6 +267,19 @@ export default {
   methods: {
     goAnnouncement(page_name){
       this.$router.push({name:'announcement',params:{active_page: page_name}})
+
+    },
+    goFeedback(){
+      this.$router.push('/feedback')
+    },
+    goFindEvents(){
+      console.log('1')
+      this.$router.push({
+        path: '/findEvents',
+        query: {
+          keywords: this.searchForm.event
+        }
+      })
     }
   }
 }
@@ -345,6 +373,10 @@ export default {
 }
 .body_block_title{
   margin-left: 8%;
+  i{
+    margin-left: 10px;
+    cursor: pointer;
+  }
 }
 .TrendingEvents_container{
   display: flex;

@@ -4,6 +4,7 @@ import store from '@/store.js';
 
 const instance = axios.create({
     baseURL: 'http://localhost:8080/',
+    withCredentials: true
 });
 
 // 添加请求拦截器(前端->后端)

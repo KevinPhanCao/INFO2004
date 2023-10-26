@@ -28,9 +28,9 @@ public class LoginController {
     @GetMapping("/captcha")
     public void getVerifyCode(@Parameter(hidden = true) HttpServletResponse response,
             @Parameter(hidden = true) HttpSession session) {
-        int width = 80;
-        int height = 20;
-        String generateToken = VerifyCodeUtils.generateToken(4);
+        int width = 120;
+        int height = 30;
+        String generateToken = VerifyCodeUtils.generateToken(6);
         session.setAttribute("captcha", generateToken);
         BufferedImage image = VerifyCodeUtils.generateTokenImage(width, height, generateToken);
         try {

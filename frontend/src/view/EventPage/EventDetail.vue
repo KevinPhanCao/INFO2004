@@ -1,0 +1,229 @@
+<template>
+  <div class="eventDetail">
+    <div class="header">
+      <!--导航栏-->
+      <NavigationBar :show_full_func="show_full_func"></NavigationBar>
+    </div>
+    <div class="body">
+      <Share v-show="!hideShare" @ToHideShare="ToHideShare"></Share>
+      <!--活动的粗略信息-->
+      <div class="event_container">
+        <el-tabs type="card" v-model="activeName">
+          <el-tab-pane label="活动信息" name="event_info">
+            <div class="event_info_header card">
+              <div class="event_info_header_left left">
+                <img src="@/assets/images/event1.png">
+              </div>
+              <!--文本内容-->
+              <div class="event_info_header_right left">
+                <!--活动信息-->
+                <div>
+                  <h2 style="color: #e74477">The Opera Gala Concert</h2>
+                  <!--日期-->
+                  <div >
+                    <i class="el-icon-date"></i>
+                    &nbsp;31 DECEMBER 2023
+                  </div>
+                  <!--地点-->
+                  <div >
+                    <i class="el-icon-map-location"></i> SYDNEY OPERA HOUSE
+                  </div>
+                  <!--主办方-->
+                  <div class="holder">
+                    <div class="left">
+                      <el-avatar size="medium" :src="avatarUrl"></el-avatar>
+                    </div>
+                    <div class="left" style="margin-left: 10px">User name</div>
+                    <div style="clear: both"> </div>
+                  </div>
+                </div>
+
+                <!--一些按钮-->
+                <div class="event_buttons">
+                  <el-button type="primary" class="participate" @click="joinEvent" v-show="!event.participated">参加</el-button>
+                  <el-button type="info" class="participate" @click="cancelJoinEvent" v-show="event.participated">已参加</el-button>
+                  <el-button type="warning" icon="el-icon-star-off" circle></el-button>
+                  <el-button type="success" icon="el-icon-share" circle @click="ToShowShare"></el-button>
+                </div>
+              </div>
+            </div>
+            <div class="event_info_detail card">
+                富文本区域
+            </div>
+          </el-tab-pane>
+          <el-tab-pane label="数据统计" name="statistics">
+            <div>
+
+            </div>
+          </el-tab-pane>
+          <el-tab-pane label="讨论" name="comments">
+            <div>
+
+            </div>
+          </el-tab-pane>
+        </el-tabs>
+      </div>
+
+    </div>
+  </div>
+</template>
+
+<script>
+import NavigationBar from '@/components/NavigationBar.vue';
+import Share from '@/components/Share.vue'
+
+export default {
+  mounted() {
+    //this.eventForm.keywords=this.$route.query.keywords
+    //向后端请求参数的代码
+  },
+  components: {
+    NavigationBar,
+    Share
+  },
+  data(){
+    return {
+      /*展示导航栏的内容*/
+      show_full_func: true, //是否显示导航栏
+      hideShare:true, //是否展示分享页
+      activeName:'event_info',
+      event:{
+        participated:false
+      },
+      avatarUrl:"https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png"
+    }
+  },
+  methods: {
+    /*重置表单事件*/
+    /*Reset form*/
+    ToHideShare() {
+      this.hideShare = true
+    },
+    ToShowShare() {
+      this.hideShare = false
+    },
+    /*确认参加活动*/
+    joinEvent() {
+      this.$confirm('确定参加此活动?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        this.event.participated=true
+        this.$message({
+          type: 'success',
+          message: '参与成功!'
+        });
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消参加'
+        });
+      });
+    },
+    cancelJoinEvent(){
+      this.$confirm('确定取消参加此活动?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        this.event.participated=false
+        this.$message({
+          type: 'success',
+          message: '取消成功!'
+        });
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '取消操作'
+        });
+      });
+    }
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+.left{
+  float: left;
+}
+.card{
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  background-color: white;
+}
+
+.eventDetail{
+  width: 100%;
+  padding-bottom: 100px;
+}
+
+.body{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin-top: 30px;
+}
+
+.event_container{
+  width: 80%;
+}
+
+.event_info_header{
+  width: 95%;
+  margin-left: 2px;
+  margin-top: 2px;
+  height: 300px;
+  position: relative;
+}
+.event_info_detail{
+  width: 95%;
+  margin-left: 2px;
+  min-height: 300px;
+  background-color: #dbd9d9;
+  margin-top: 20px;
+}
+
+.event_info_header_left{
+  width: 35%;
+  height: 270px;
+  margin-top: 15px;
+  margin-left: 20px;
+  border-radius: 8px;
+  //background-color: #ffc297;
+  overflow: hidden;
+  img{
+    height: 100%;
+  }
+}
+.event_info_header_right{
+  width: 59%;
+  height: 270px;
+  margin-top: -7px;
+  margin-left: 3%;
+  border-radius: 8px;
+  //background-color: #ffc297;
+  overflow: hidden;
+}
+
+.holder{
+  margin-top: 30px;
+
+  div{
+    line-height: 36px;
+  }
+}
+
+.event_buttons{
+  position: absolute;
+  bottom: 30px;
+}
+.participate{
+  min-width: 120px;
+  margin-right: 20px;
+}
+</style>

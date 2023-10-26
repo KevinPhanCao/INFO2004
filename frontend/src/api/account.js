@@ -4,7 +4,7 @@ import request from '@/utils/request'
 //login
 export function submitLogin(data) {
     return request({
-        url: '/account/signIn',
+        url: '/login',
         method: 'post',
         data
     }, function (error) {

@@ -13,10 +13,14 @@
             :current-user-id="currentUserId"
             :rooms="JSON.stringify(rooms)"
             :rooms-loaded="true"
+            show-audio="false"
+            show-reaction-emojis="false"
             :messages="JSON.stringify(messages)"
             :messages-loaded="messagesLoaded"
+            message-actions="[]"
             @send-message="sendMessage($event.detail[0])"
             @fetch-messages="fetchMessages($event.detail[0])"
+
         />
       </div>
     </div>
@@ -31,11 +35,17 @@ import { register } from 'vue-advanced-chat'
 register()
 
 export default {
+  mounted() {
+  //页面加载时读取聊天室的内容
+    },
+  components: {
+    NavigationBar
+  },
   data() {
     return {
       /*展示导航栏的内容*/
       show_full_func: true, //是否显示导航栏
-
+      divide:false,
       /*聊天室*/
       currentUserId: '1234', //当前用户的ID
       rooms: [
@@ -53,9 +63,6 @@ export default {
       messagesLoaded: false
     }
   },
-  components: {
-    NavigationBar
-  },
   methods: {
     //负责发送信息的API
     fetchMessages({ options = {} }) {
@@ -70,6 +77,7 @@ export default {
       })
     },
 
+    /*接收到消息后添加消息*/
     addMessages(reset) {
       const messages = []
       for (let i = 0; i < 30; i++) {
@@ -86,6 +94,7 @@ export default {
       return messages
     },
 
+    /*我方发送消息*/
     sendMessage(message) {
       this.messages = [
         ...this.messages,

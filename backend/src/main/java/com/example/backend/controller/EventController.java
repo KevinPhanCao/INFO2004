@@ -148,18 +148,24 @@ public class EventController {
     }
 
     @GetMapping("/trendingEvents")
-    public Page<EventResponseVO> getTrendingEvents(
-            @RequestParam(name = "page",defaultValue = "0") int page,
-            @RequestParam(name = "size",defaultValue = "4") int size){
-        Pageable pageable = PageRequest.of(page, size);
+    public List<List<EventResponseVO>> getTrendingEvents(){
+        List<List<EventResponseVO>> res = new ArrayList<>();
+        Pageable pageable = PageRequest.of(0, 16);
         Page<Event> events = eventService.findAllByOrderByParticipationsSizeDesc(pageable);
-        return events.map(event -> {
-            EventResponseVO responseVO = new EventResponseVO();
-            BeanUtils.copyProperties(event, responseVO);
-            responseVO.setNumParticipation(event.getParticipations().size());
-            if (event.getCategory() != null) {
-                responseVO.setCategoryName(event.getCategory().getName());
+        int count = 0;
+        while(count<16) {
+            for (Event event : events) {
+                EventResponseVO responseVO = new EventResponseVO();
+                BeanUtils.copyProperties(event, responseVO);
+                responseVO.setNumParticipation(event.getParticipations().size());
+                if (event.getCategory() != null) {
+                    responseVO.setCategoryName(event.getCategory().getName());
+                }
+                int group = count/4;
+                res.get(group).add(responseVO);
+                count++;
             }
+<<<<<<< HEAD
             return responseVO;
         });
 =======
@@ -179,5 +185,14 @@ public class EventController {
 
         eventService.save(event);
 >>>>>>> 632dc91734a9b0fa3ddcd79e8b969063f16eea91
+=======
+        }
+        return res;
+    }
+
+    @PostMapping("/search")
+    public List<EventResponseVO> search(){
+        return null;
+>>>>>>> c32cb934af0048499d4f5b973684398658696ebc
     }
 }

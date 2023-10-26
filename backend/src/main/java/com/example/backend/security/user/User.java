@@ -15,6 +15,7 @@ public class User implements UserDetails {
         this.user = user;
     }
 
+    @JsonIgnore
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return Collections.emptySet();
@@ -30,16 +31,19 @@ public class User implements UserDetails {
         return user.getEmail();
     }
 
+    @JsonIgnore
     @Override
     public boolean isAccountNonExpired() {
         return true;
     }
 
+    @JsonIgnore
     @Override
     public boolean isAccountNonLocked() {
         return true;
     }
 
+    @JsonIgnore
     @Override
     public boolean isCredentialsNonExpired() {
         return true;
@@ -65,5 +69,9 @@ public class User implements UserDetails {
     @JsonIgnore
     public com.example.backend.entity.User getUser() {
         return user;
+    }
+
+    public String getAvatar() {
+        return user.getAvatar();
     }
 }
