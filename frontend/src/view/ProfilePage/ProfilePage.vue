@@ -5,24 +5,24 @@
     </el-header>
     <el-container>
       <el-aside width="200px">
-          <el-menu default-active="0" class="el-menu-demo" mode="vertical">
-            <el-menu-item class="title" index="1" :label="$t('profile.edit')" prop="Edit">
-              <a class="el-icon-edit" href="#" @click="changePage('editProfile')">{{$t('Edit')}}</a>
-            </el-menu-item>
+        <el-menu default-active="0" class="el-menu-demo" mode="vertical">
+          <el-menu-item class="title" index="1" :label="$t('profile.edit')" prop="Edit">
+            <a class="el-icon-edit" href="#" @click="changePage('editProfile')">{{$t('Edit')}}</a>
+          </el-menu-item>
 
-            <el-menu-item index="2" :label="$t('profile.notification')" prop="Notification" >
-              <i class="el-icon-bell" @click="goNotification()">{{$t('Notification')}}</i>
-            </el-menu-item>
+          <el-menu-item index="2" :label="$t('profile.notification')" prop="Notification" >
+            <i class="el-icon-bell" @click="goNotification()">{{$t('Notification')}}</i>
+          </el-menu-item>
 
-            <el-menu-item index="3"  :label="$t('profile.activity')" prop="Activity" >
-              <i class="el-icon-alarm-clock" @click="goHome()">{{$t('Activity')}}</i>
-            </el-menu-item>
+          <el-menu-item index="3"  :label="$t('profile.activity')" prop="Activity" >
+            <i class="el-icon-alarm-clock" @click="goHome()">{{$t('Activity')}}</i>
+          </el-menu-item>
 
-            <el-menu-item index="4"  :label="$t('profile.chat')" prop="Chat">
-              <i class="el-icon-message" @click="goChat()">{{$t('Chat')}}</i>
-            </el-menu-item>
+          <el-menu-item index="4"  :label="$t('profile.chat')" prop="Chat">
+            <i class="el-icon-message" @click="goChat()">{{$t('Chat')}}</i>
+          </el-menu-item>
 
-          </el-menu>
+        </el-menu>
       </el-aside>
 
       <el-main>
@@ -48,6 +48,7 @@ import editProfile from "@/view/ProfilePage/editProfile";
 export default {
   data() {
     return {
+      show_extra_func: true,
       current_page: 'userProfile',
     };
   },

@@ -58,7 +58,6 @@
         <div class="main-container">
           <div class="content">Notification</div>
           <div class="messages">Messages</div>
-
         </div>
       </div>
     </div>

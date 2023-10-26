@@ -87,5 +87,9 @@ export default new Router({
             path: '/map',
             component: () => import('@/view/Map.vue')
         },
+        {
+            path: '/activity',
+            component: () => import('@/view/ActivityPage/Activity.vue')
+        },
     ]
 })

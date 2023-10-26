@@ -11,7 +11,7 @@
           </router-link>
         </div>
         <div class="edit">
-        Profile
+          Profile
         </div>
         <!--form info-->
         <div class="profile-field">
@@ -63,16 +63,6 @@
               </el-form>
             </el-col>
           </el-row>
-          <el-row class="form">
-            <el-col :span="12">
-              <el-form ref="form">
-                <el-form-item :label="$t('profile.password')" prop="password">
-                  <el-input :placeholder="$t('profile.passwordInfo')" type="text" v-model="profileForm.password"
-                            autocomplete="off"></el-input>
-                </el-form-item>
-              </el-form>
-            </el-col>
-          </el-row>
         </div>
       </div>
     </div>
@@ -96,9 +86,8 @@ export default {
             email: '',
             address: '',
             contactNumber: '',
-            password: '',
           },
-      show_extra_func: null,
+      show_extra_func: true,
     }
   },
   components: {
@@ -116,7 +105,6 @@ export default {
 <style lang="scss" scoped>
 
 .main{
-  display:flex;
   width: 100%;
   height: 100%;
 }
