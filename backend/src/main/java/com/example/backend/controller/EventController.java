@@ -19,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -42,6 +43,7 @@ import com.example.backend.service.EventService;
 import com.example.backend.service.GoogleMapService;
 
 import io.swagger.v3.oas.annotations.Parameter;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/event")
@@ -70,16 +72,27 @@ public class EventController {
     }
 
     @PostMapping("/events")
-    public void createEvent(@Parameter(hidden = true) User user, @Valid @RequestBody EventRequestVO requestVO) {
+    public ResponseEntity<EventResponseVO> createEvent(@Parameter(hidden = true) User user, @Valid @RequestBody EventRequestVO requestVO) {
         Event event = new Event();
         BeanUtils.copyProperties(requestVO, event);
         event.setUser(user.getUser());
         if(requestVO.getCategoryId()!=null){
+            String placeId = googleMapService.getPlaceIdByAddress(requestVO.getLocation());
+            if (placeId != null){
+                PlaceDetails placeDetails = googleMapService.getPlaceDetails(placeId);
+                if (placeDetails != null) {
+                    event.setLatitude(placeDetails.geometry.location.lat);
+                    event.setLongitude(placeDetails.geometry.location.lng);
+                }
+            }
             EventCategory category = categoryRepository.findById(requestVO.getCategoryId()).get();
             category.setParentCategory(category);
             event.setCategory(category);
         }
-        eventService.save(event);
+        Event savedEvent = eventService.save(event);
+        EventResponseVO responseVO = new EventResponseVO();
+        BeanUtils.copyProperties(savedEvent, responseVO);
+        return ResponseEntity.ok(responseVO);
     }
 
     @PutMapping("/events/{id}")
@@ -166,7 +179,7 @@ public class EventController {
         return res;
     }
 
-    @PostMapping("/events")
+    @PostMapping("/eventsMap")
     public void showMap(@Parameter(hidden = true) User user, @Valid @RequestBody EventRequestVO requestVO) {
         Event event = new Event();
         BeanUtils.copyProperties(requestVO, event);
@@ -182,12 +195,31 @@ public class EventController {
 
         eventService.save(event);
 
+    }
+    @PostMapping("/getPlaceId")
+    public ResponseEntity<String> getPlaceIdFromAddress(@RequestBody String address) {
+        String placeId = googleMapService.getPlaceIdByAddress(address);
+        if (placeId != null) {
+            return ResponseEntity.ok(placeId);
+        } else {
+            return ResponseEntity.badRequest().body("No placeId found for the given address.");
         }
-
+    }
 
     @PostMapping("/search")
     public List<EventResponseVO> search(){
         return null;
 
+    }
+
+    @PostMapping("/uploadImage")
+    public ResponseEntity<String> uploadImage(@RequestParam("eventId") Long eventId, @RequestParam("image") MultipartFile file) {
+        try {
+            String pictureUrl = eventService.uploadPicture(eventId, file);
+            return ResponseEntity.ok(pictureUrl);
+
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(e.getMessage());
+        }
     }
 }

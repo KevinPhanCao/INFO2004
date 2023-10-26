@@ -14,6 +14,10 @@ import org.springframework.stereotype.Service;
 import com.example.backend.entity.Event;
 import com.example.backend.repository.EventRepository;
 import com.example.backend.service.EventService;
+import org.springframework.web.multipart.MultipartFile;
+
+import static com.example.backend.util.RichText.sanitizeHTML;
+import static com.example.backend.util.SavePictureToLocal.saveFileToStorage;
 
 @Service
 public class EventServiceImpl implements EventService {
@@ -32,6 +36,7 @@ public class EventServiceImpl implements EventService {
     }
 
     public Event save(Event event) {
+
         return eventRepository.save(event);
     }
 
@@ -56,9 +61,23 @@ public class EventServiceImpl implements EventService {
     public Page<Event> findAllByOrderByParticipationsSizeDesc(Pageable pageable) {
         return eventRepository.findAllByOrderByParticipationsSizeDesc(pageable);
     }
-//    @Override
-//    public String setRichTxt(String txtIn){
-//
-//
-//    }
+    @Override
+    public String setRichTxt(String txtIn){
+        return sanitizeHTML(txtIn);
+    }
+    @Override
+    public String uploadPicture(Long eventId, MultipartFile file) throws Exception {
+        if (file.isEmpty()) {
+            throw new IllegalArgumentException("File is empty");
+        }
+        if (file.getSize() > 2 * 1024 * 1024) {  // 2 MB
+            throw new IllegalArgumentException("File size exceeds 2MB");
+        }
+        String contentType = file.getContentType();
+        if (contentType == null || !(contentType.equals("image/jpeg") || contentType.equals("image/png"))) {
+            throw new IllegalArgumentException("Only JPG and PNG images are allowed");
+        }
+        String pictureUrl = saveFileToStorage(file, eventId.toString());
+        return pictureUrl;
+    }
 }

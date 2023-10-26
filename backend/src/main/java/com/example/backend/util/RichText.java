@@ -5,6 +5,11 @@ import org.jsoup.safety.Whitelist;
 
 public class RichText {
     public static String sanitizeHTML(String html) {
-        return Jsoup.clean(html, Whitelist.relaxed());
+        Whitelist whitelist = Whitelist.relaxed();
+
+        // Allow src attributes on img tags
+        whitelist.addAttributes("img", "src", "alt", "title");
+
+        return Jsoup.clean(html, whitelist);
     }
 }
