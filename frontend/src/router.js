@@ -49,10 +49,6 @@ export default new Router({
             path: '/statistics',
             component: () => import('@/components/Statistics.vue')
         },
-<<<<<<< HEAD
-
-=======
->>>>>>> 165097780085639416e6f3c0e285992a8f76c0aa
         {
             path: '/share',
             component: () => import('@/components/Share.vue')
@@ -71,8 +67,6 @@ export default new Router({
             name:'feedback',
             component: () => import('@/view/FeedbackPage/Feedback.vue')
         },
-<<<<<<< HEAD
-=======
         {
             path: '/announcement',
             name:'announcement',
@@ -82,7 +76,5 @@ export default new Router({
             path: '/map',
             component: () => import('@/view/Map.vue')
         },
-
->>>>>>> 165097780085639416e6f3c0e285992a8f76c0aa
     ]
 })

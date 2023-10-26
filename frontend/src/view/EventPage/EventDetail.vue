@@ -60,12 +60,12 @@
             <div class="statistics_container">
               <!--年龄分布-->
               <div class="age left">
-                <Statistics class="statistic"></Statistics>
+                <Statistics class="statistic_age" :statistics_data="this.statistics.age"></Statistics>
               </div>
 
               <!--性别比例-->
               <div class="sexual  left">
-                <Statistics class="statistic"></Statistics>
+                <Statistics class="statistic_sexual" :statistics_data="this.statistics.sexual"></Statistics>
               </div>
             </div>
           </el-tab-pane>
@@ -106,6 +106,68 @@ export default {
         nowNum:100,
         maxNum:500,
       },
+      statistics:{
+        age: {
+          name: '年龄分布',
+          type: 'pie',
+          color: [
+          '#37A2DA',
+          '#32C5E9',
+          '#67E0E3',
+          '#9FE6B8',
+          '#FFDB5C',
+          '#ff9f7f',
+          '#fb7293',
+          '#E062AE',
+          '#E690D1',
+          '#e7bcf3',
+          '#9d96f5',
+          '#8378EA',
+          '#96BFFF'
+        ],
+          radius: '55%',
+          center: ['40%', '40%'],
+          data: [
+          {value: 335, name: 'Direct'},
+          {value: 310, name: 'Email'},
+          {value: 234, name: 'Ad Networks'},
+          {value: 135, name: 'Video Ads'},
+          {value: 1548, name: 'Search Engines'},
+        ],
+          emphasis: {
+          itemStyle: {
+            shadowBlur: 10,
+                shadowOffsetX: 0,
+                shadowColor: 'rgba(0, 0, 0, 0.5)',
+          },
+        },
+          },
+        sexual:{
+            name:"性别分布",
+            type:"bar",
+            xAxis:['a','b'],
+            data:[{
+              value: 1,
+              // 设置单个柱子的样式
+              itemStyle: {
+                color: '#ff4760',
+                shadowColor: '#ff4760',
+                borderType: 'dashed',
+                opacity: 0.5
+              }
+            },{
+              value: 2,
+              // 设置单个柱子的样式
+              itemStyle: {
+                color: '#1b2da7',
+                shadowColor: '#1b2da7',
+                borderType: 'dashed',
+                opacity: 0.5
+              }
+            }],
+
+          }
+        },
       avatarUrl:"https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png"
     }
   },
@@ -255,7 +317,8 @@ export default {
 .statistics_container{
   width: 100%;
   margin-top: 20px;
-
+  max-height: 60vh;
+  overflow: hidden;
 }
 
 .age{
@@ -264,9 +327,16 @@ export default {
 .sexual{
   width: 30%;
 }
-.statistic{
+.statistic_age{
   margin-top: 30px;
   width: 100%;
   height: 600px;
 }
+
+.statistic_sexual{
+  margin-top: 30px;
+  width: 100%;
+  height: 480px;
+}
+
 </style>
