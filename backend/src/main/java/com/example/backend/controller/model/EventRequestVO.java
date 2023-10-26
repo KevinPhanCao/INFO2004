@@ -1,6 +1,7 @@
     package com.example.backend.controller.model;
 
     import java.time.LocalDateTime;
+    import java.util.List;
 
     import javax.validation.constraints.NotEmpty;
 
@@ -27,5 +28,6 @@
         private String keyword;
         private Double latitude;
         private Double longitude;
+        private List<String> imageUrls;
     }
 
