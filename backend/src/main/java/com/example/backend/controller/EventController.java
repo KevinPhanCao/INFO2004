@@ -75,6 +75,16 @@ public class EventController {
     public ResponseEntity<EventResponseVO> createEvent(@Parameter(hidden = true) User user, @Valid @RequestBody EventRequestVO requestVO) {
         Event event = new Event();
         BeanUtils.copyProperties(requestVO, event);
+        String descriptionWithImages = requestVO.getDescription();
+        if (requestVO.getImageUrls() != null) {
+            for (String imageUrl : requestVO.getImageUrls()) {
+                if (descriptionWithImages.contains("[img]")) {
+                    descriptionWithImages = descriptionWithImages.replaceFirst("\\[img\\]", imageUrl);
+                } else {
+                    break; // No more [img] tags left in the description
+                }
+            }
+        }
         event.setUser(user.getUser());
         if(requestVO.getCategoryId()!=null){
             String placeId = googleMapService.getPlaceIdByAddress(requestVO.getLocation());
