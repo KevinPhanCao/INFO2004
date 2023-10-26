@@ -45,6 +45,8 @@ import com.example.backend.service.GoogleMapService;
 import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.web.multipart.MultipartFile;
 
+import static com.example.backend.util.RichText.sanitizeHTML;
+
 @RestController
 @RequestMapping("/event")
 public class EventController {
@@ -85,6 +87,7 @@ public class EventController {
                 }
             }
         }
+        requestVO.setDescription(sanitizeHTML(descriptionWithImages));
         event.setUser(user.getUser());
         if(requestVO.getCategoryId()!=null){
             String placeId = googleMapService.getPlaceIdByAddress(requestVO.getLocation());
