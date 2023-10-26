@@ -5,9 +5,7 @@ import lombok.Data;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
-import java.util.TreeSet;
 
 import javax.persistence.*;
 
@@ -27,16 +25,20 @@ public class Event {
     private String location;
     @Column(name = "latitude")
     private Double latitude;
-
     @Column(name = "longitude")
     private Double longitude;
-
     @Column(name = "start_time")
     private LocalDateTime startTime;
     @Column(name = "end_time")
     private LocalDateTime endTime;
     @Column(name = "keywords")
     private String keyword;
+    @Column(name = "allowed_size")
+    private int allowedSize;
+    @Column(name = "detail")
+    private String detail;
+    @Column(name = "picture")
+    private String picture;
     @JoinColumn(name = "category_id")
     @ManyToOne
     private EventCategory category;
