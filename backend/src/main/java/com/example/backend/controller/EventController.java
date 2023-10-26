@@ -51,9 +51,8 @@ public class EventController {
     @Autowired
     private CommentService commentService;
     @Autowired
-
     private CategoryRepository categoryRepository;
-
+    @Autowired
     private GoogleMapService googleMapService;
 
 
