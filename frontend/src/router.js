@@ -28,6 +28,7 @@ export default new Router({
         },
         {
             path: '/login',
+            name:'login',
             component: () => import('@/view/LoginPage/LoginPage.vue')
         },
         {
@@ -47,18 +48,8 @@ export default new Router({
             component: () => import('@/view/EventPage/FindEvents.vue')
         },{
             path: '/publishEvent',
-            component: () => import('@/view/EventPage/PublishEvent.vue')
-        },
-        {
-            path: '/comment',
-            component: () => import('@/components/Comments.vue')
-        },{
-            path: '/statistics',
-            component: () => import('@/components/Statistics.vue')
-        },
-        {
-            path: '/share',
-            component: () => import('@/components/Share.vue')
+            component: () => import('@/view/EventPage/PublishEvent.vue'),
+            meta: { requiresAuth: true }
         },
         /*展示信息页面*/
         {

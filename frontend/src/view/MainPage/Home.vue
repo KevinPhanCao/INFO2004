@@ -192,7 +192,7 @@
           </div>
         </div>
         <!--发布活动-->
-        <div class="publish_events_button left">
+        <div class="publish_events_button left" @click="goPublishEvent">
           <div>{{$t('home.publishUrEvent')}}</div>
         </div>
       </div>
@@ -305,6 +305,11 @@ export default {
     goFeedback(page_name){
       this.$router.push({name:'feedback',params:{active_page: page_name}})
     },
+
+    //跳到发布活动页面
+    goPublishEvent(){
+      this.$router.push('/publishEvent')
+    }
   },
   filters:{
     formatDate
