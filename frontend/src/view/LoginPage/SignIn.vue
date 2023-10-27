@@ -20,12 +20,12 @@
 
         <!-- 验证码 -->
         <!-- captcha -->
-          <el-form-item :label="$t('login.captcha')" prop="captcha" :error="errorMsg.captchaErrorMsg" class="captcha_input left">
-            <el-input v-model="loginForm.captcha"></el-input>
-          </el-form-item>
-          <div label=" " class="captcha_img left">
-            <img :src="captcha_URL" @click="refresh_captcha()">
-          </div>
+        <el-form-item :label="$t('login.captcha')" prop="captcha" :error="errorMsg.captchaErrorMsg" class="captcha_input left">
+          <el-input v-model="loginForm.captcha"></el-input>
+        </el-form-item>
+        <div label=" " class="captcha_img left">
+          <img :src="captcha_URL" @click="refresh_captcha()">
+        </div>
         <div class="clear"></div>
 
         <!-- 按钮 -->
@@ -175,9 +175,9 @@ export default {
 
     /*登录验证
      *这里不止是对rules进行校验，后端校验的内容也会出现在这里 */
-      /*Submit form event (interaction with backend)*/
-      login(formName) {
-        this.$refs.loginFormRef.validate((valid) => {
+    /*Submit form event (interaction with backend)*/
+    login(formName) {
+      this.$refs.loginFormRef.validate((valid) => {
             //let password = encrypt(this.loginForm.password)
             this.errorMsg.passErrorMsg = ''
             this.errorMsg.mailErrorMsg = ''

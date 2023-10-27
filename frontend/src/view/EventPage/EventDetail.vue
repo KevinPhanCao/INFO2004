@@ -72,9 +72,10 @@
               </div>
             </div>
           </el-tab-pane>
+          <!--评论-->
           <el-tab-pane :label="$t('event.comments')" name="comments">
             <div style="margin-left: 20px;margin-top: 50px">
-              <Comments :messages="this.messages" ></Comments>
+              <Comments :messages="this.messages" :eventID="this.event_id" ></Comments>
             </div>
           </el-tab-pane>
         </el-tabs>
@@ -96,9 +97,9 @@ import {findComments} from "@//api/comments";
 export default {
   mounted() {
     /*得到活动信息*/
-    let eventID=this.$route.query.eventID
+    this.event_id=this.$route.query.eventID
     getEvents({
-      eventId:eventID
+      eventId:this.event_id
     }).then(res => {
       if (res.code == 0) {
         console.log(res.data)
@@ -110,7 +111,7 @@ export default {
 
     /*得到评论信息*/
     findComments({
-      id:eventID
+      id:this.event_id
     }).then(res => {
       if (res.code == 0) {
         console.log(res.data)
@@ -134,6 +135,7 @@ export default {
       show_full_func: true, //是否显示导航栏
       hideShare:true, //是否展示分享页
       activeName:'event_info',
+      event_id:'',
       event:{
         _id:'123',
         _name:'The Opera Gala Concert',

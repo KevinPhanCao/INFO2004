@@ -34,7 +34,7 @@
       <h2 class="body_block_title">{{$t('home.hotEvents')}}</h2>
       <el-carousel indicator-position="outside" >
         <el-carousel-item v-for="(events, index) in trendingEvents" :key="index"  class="TrendingEvents_container">
-          <div v-for="event in events" class="TrendingEvents_item card" @click="goEventDeatil(event.id)">
+          <div v-for="event in events" class="TrendingEvents_item card" @click="goEventDetail(event.id)">
             <!--图片-->
             <div class="TrendingEvents_item_img">
               <img src="@/assets/images/event1.png">
@@ -290,11 +290,11 @@ export default {
     },
 
     //跳到活动详情页面
-    goEventDeatil(eventID){
+    goEventDetail(eventID){
       this.$router.push({
         path: '/event',
         query: {
-          eventID: eventID
+          eventID: eventID.toString()
         }
       }).then(() => {
         window.scrollTo(0, 0);

@@ -64,37 +64,41 @@
       <div class="searchResult">
         <!--有多少条结果-->
         <div class="searchResult_text">
-          {{$t('event.find')}} 10 {{$t('event.results')}}
+          {{$t('event.find')}} {{ events.length }} {{$t('event.results')}}
         </div>
         <!--容器-->
         <div class="searchResult_cards">
-          <div v-for="index in 4" :key="index" class="TrendingEvents_item card">
+          <div v-for="(event,index) in events" :key="index" class="TrendingEvents_item card">
             <!--图片-->
-            <div class="TrendingEvents_item_img">
+            <div class="TrendingEvents_item_img" @click="goEventDetail(event.id)" style="cursor: pointer;">
               <img src="@/assets/images/event1.png">
             </div>
             <!--标题-->
-            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
+            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title" @click="goEventDetail(event.id)" style="cursor: pointer;">
+              {{ event.name }}
+            </div>
 
             <!--说明-->
-            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" >
-              Leave the crowds behind as you enter the Sydney Opera House, then settle back for an evening of opera’s most beautiful music, at the Opera Gala Concert. Make this your most glamorous New Year ever.
+            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" @click="goEventDetail(event.id)" style="cursor: pointer;min-height: 80px;max-height: 100px;overflow: hidden">
+              {{event.description}}
             </div>
             <!--日期-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_date">
               <i class="el-icon-date"></i>
-              &nbsp;31 DECEMBER 2023
+              &nbsp;{{ event.startTime }}
             </div>
             <!--地点-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_info">
-              <i class="el-icon-map-location"></i> <b>SYDNEY OPERA HOUSE</b>
+              <i class="el-icon-map-location"></i> <b>{{event.location}}</b>
             </div>
             <!--发布者-->
-            <div class="event_publisher">
+            <div class="event_publisher" style="cursor: pointer;">
               <div class="left event_publisher_avatar" @click="goInformation('TODO')">
                 <img src="@/assets/images/event1.png">
               </div>
-              <div class="left event_publisher_name"  @click="goInformation('TODO')" >User Name</div>
+              <div class="left event_publisher_name"  @click="goInformation('TODO')">
+                User Name
+              </div>
             </div>
           </div>
         </div>
@@ -105,10 +109,22 @@
 
 <script>
 import NavigationBar from '@/components/NavigationBar.vue'
+import {toFindEvents} from "@/api/event";
 
 export default {
   mounted() {
     this.eventForm.keywords=this.$route.query.keywords
+    toFindEvents({
+      "searchWords":this.eventForm.keywords
+    }).then(res => {
+      if (res.code == 0) {
+        console.log(res.data)
+        this.events=res.data;
+      } else {
+        console.log('fail')
+        console.log(res)
+      }
+    })
     //向后端请求参数的代码
   },
   components: {
@@ -126,7 +142,8 @@ export default {
         startDate:'',
         endDate:'',
         location:[]
-      }
+      },
+      events:[]
     }
   },
   methods: {
@@ -136,7 +153,20 @@ export default {
       this.$refs[formName].resetFields();
     },
     findEvents(){
-      console.log(this.$data.eventForm)
+      toFindEvents({
+        "starTime":this.eventForm.startDate,
+        "endTime":this.eventForm.endDate,
+        "categoryls":this.eventForm.category,
+        "searchWords":this.eventForm.keywords
+      }).then(res => {
+        if (res.code == 0) {
+          console.log(res.data)
+          this.events=res.data;
+        } else {
+          console.log('fail')
+          console.log(res)
+        }
+      })
     },
     /*去访问个人页面*/
     goInformation(user_id){
@@ -146,6 +176,18 @@ export default {
           userId: user_id
         }
       })
+    },
+
+    //跳到活动详情页面
+    goEventDetail(eventID){
+      this.$router.push({
+        path: '/event',
+        query: {
+          eventID: eventID.toString()
+        }
+      }).then(() => {
+        window.scrollTo(0, 0);
+      });
     },
   }
 }
@@ -159,8 +201,8 @@ export default {
   box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.5);
-  cursor: pointer;
   background-color: white;
+  margin-bottom: 40px;
 }
 
 .findEvents{
@@ -263,14 +305,12 @@ export default {
   margin-top: 5px;
   font-size: 0.8em;
   color: #575757;
-  cursor: pointer;
 }
 .TrendingEvents_item_txt_title{
   color: #ec467a;
   font-weight: bold;
   margin-top: 20px;
   font-size: 1em;
-  cursor: pointer;
   max-height: 25px;
 }
 

@@ -49,7 +49,8 @@ import {submitComments} from "@/api/comments";
 
 export default {
   props:{
-    messages:Array
+    messages:Array,
+    eventID:String
   },
   mounted() {
     console.log(this.messages)
@@ -66,11 +67,11 @@ export default {
   },methods:{
     sendMsg(){
       submitComments({
+        eventId:parseInt(this.eventID),
         rating:1,
         content:this.textarea
       }).then(res => {
         if (res.code == 0) {
-          console.log(this.res.data)
           this.messages.push({
             "content": this.textarea,
             "timestamp": (new Date()).toString(),

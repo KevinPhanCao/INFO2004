@@ -26,8 +26,8 @@ router.beforeEach((to, from, next) => {
         } else {
             next();
         }
-  }
-  next()
+    }
+    next()
 })
 
 
@@ -37,14 +37,14 @@ Vue.use(VueAxios, axios);
 Vue.use(Vuex);
 
 new Vue
-  (
+(
     {
-      router,  // es6语法，相当于router:router,
-      store,
-      i18n,
-      render: h => h(App)
+        router,  // es6语法，相当于router:router,
+        store,
+        i18n,
+        render: h => h(App)
     }
-  ).$mount('#app')
+).$mount('#app')
 
 
 /*global value */

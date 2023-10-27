@@ -22,11 +22,23 @@ export function latestEvents() {
     });
 }
 
-//查找活动
+//活动详细信息
 export function getEvents(params) {
     return request({
         url: '/event',
         params
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
+
+//查找活动
+export function toFindEvents(data) {
+    return request({
+        url: '/event/search',
+        data,
+        method: 'post',
     }, function (error) {
         // 对请求错误做些什么
         console.log(error)
