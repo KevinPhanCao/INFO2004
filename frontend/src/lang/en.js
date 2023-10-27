@@ -26,6 +26,12 @@ export default {
         edit: 'Edit',
         activity: 'Activity',
         chat: 'Chat',
+
+        requireFirstName: 'First Name is required',
+        requireLastName: 'Last Name is required',
+        requireEmail: 'Email is required',
+        requireContactNumber: 'please enter your number',
+        requireAddress: 'Address required',
     },
     login:{
         signIn:'Sign In',
