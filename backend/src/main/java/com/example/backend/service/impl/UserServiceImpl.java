@@ -38,7 +38,7 @@ public class UserServiceImpl implements UserService {
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         Optional<User> optional = userRepository.findByEmail(username);
         if (optional.isEmpty()) {
-            throw new UsernameNotFoundException("User not exists");
+            throw new UsernameNotFoundException("No such user");
         }
         return new com.example.backend.security.user.User(optional.get());
     }
