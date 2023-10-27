@@ -60,6 +60,9 @@ public class EventServiceImpl implements EventService {
         return categoriesId.stream().map(eventRepository::findTop3ByCategoryOrderByStartTimeDesc).collect(Collectors.toList());
     }
 
+    /*
+    * 搜索事件
+    * */
     @Override
     public List<Event> search(EventSearchRequest searchRequest) {
         Specification<Event> spec = Specification.where(null);
@@ -79,6 +82,8 @@ public class EventServiceImpl implements EventService {
         return eventRepository.findAll(spec);
 
     }
+
+
 
     @Override
     public Page<Event> findAllByOrderByParticipationsSizeDesc(Pageable pageable) {

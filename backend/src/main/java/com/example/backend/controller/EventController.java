@@ -287,6 +287,9 @@ public class EventController {
         }
     }
 
+    /*
+    * 搜索event,，10月27日晚测试完成
+    * */
     @PostMapping("/search")
     public List<EventResponseVO> search(@RequestBody EventSearchRequest eventSearchRequest){
         List<Event> searchRes = eventService.search(eventSearchRequest);
@@ -300,6 +303,11 @@ public class EventController {
             res.add(eventResponseVO);
         }
         return res;
+    }
+
+    @GetMapping("/recommend")
+    public List<Event> recommendEvents(@Parameter(hidden = true) User user){
+        return null;
     }
 
     @PostMapping("/uploadImage")
