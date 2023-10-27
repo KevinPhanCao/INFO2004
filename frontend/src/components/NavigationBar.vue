@@ -17,6 +17,7 @@
             <el-submenu index="3" class="right" v-show="isLogin">
               <template slot="title" > <el-avatar size="small" :src="avatarUrl"></el-avatar></template>
               <div v-show="isLogin">
+                <el-menu-item index="test" disabled><b>{{this.$store.getters.getFullName}}</b></el-menu-item>
                 <el-menu-item index="Profile" @click="goProfile()">{{$t('navigation.profile')}}</el-menu-item>
                 <el-menu-item index="myEvents" @click="goInformation()">{{$t('navigation.myEvents')}}</el-menu-item>
                 <el-menu-item index="publishEvents" @click="goPublishEvent">{{$t('navigation.publishEvents')}}</el-menu-item>
@@ -86,6 +87,7 @@ export default {
         SignOut() {
           //this.$store.commit('$_signOut');
           Cookies.remove('userToken');
+          this.$store.commit('$_setRedirectRoute','')
           this.isLogin=false
         },
         goProfile() {

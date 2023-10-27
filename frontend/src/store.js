@@ -97,11 +97,11 @@ const mutations = {
     $_setFirstName(state, data) {
         state.profile.firstName = data
         //自动更新全名
-        state.profile.fullName = state.profile.fullName+' '+state.profile.lastName
+        state.profile.fullName = data+' '+state.profile.lastName
     },
     $_setLastName(state, data) {
         state.profile.lastName = data
-        state.profile.fullName = state.profile.fullName+' '+state.profile.lastName
+        state.profile.fullName = state.profile.firstName+' '+data
     },
     $_setAvatarUrl(state, data) {
         state.profile.avatarUrl= data
