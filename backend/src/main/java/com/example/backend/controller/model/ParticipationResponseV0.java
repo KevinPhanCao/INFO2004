@@ -1,7 +1,6 @@
 package com.example.backend.controller.model;
 
-import com.example.backend.entity.Event;
-import com.example.backend.entity.User;
+import com.example.backend.controller.model.event.EventResponseVO;
 import lombok.Data;
 
 @Data

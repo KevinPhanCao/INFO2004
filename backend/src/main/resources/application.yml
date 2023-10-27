@@ -47,16 +47,9 @@ server:
         max-age: -1
 
 
-#cors:
-#  configuration:
-#
-#    allowed-origins: '*'
-#    allowed-methods: GET, POST
-
 google:
   maps:
     apikey: AIzaSyCKPwknt_6B7pPTM7rtu5VCO1Cm-S57o8Y
-
 
 
 cors:

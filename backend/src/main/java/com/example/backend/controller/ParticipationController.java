@@ -1,14 +1,12 @@
 package com.example.backend.controller;
 
-import com.example.backend.constant.ParticipationStatus;
-import com.example.backend.controller.model.EventResponseVO;
+import com.example.backend.controller.model.event.EventResponseVO;
 import com.example.backend.controller.model.ParticipationResponseV0;
 import com.example.backend.entity.Participation;
 import com.example.backend.entity.converter.ParticipationStatusConverter;
 import com.example.backend.exception.BackendException;
 import com.example.backend.exception.ErrorEnum;
 import com.example.backend.service.ParticipationService;
-import com.example.backend.service.UserService;
 import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;

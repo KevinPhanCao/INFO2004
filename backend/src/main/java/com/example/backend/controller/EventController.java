@@ -37,8 +37,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.backend.controller.model.CommentRequestVO;
 import com.example.backend.controller.model.CommentResponseVO;
-import com.example.backend.controller.model.EventRequestVO;
-import com.example.backend.controller.model.EventResponseVO;
+import com.example.backend.controller.model.event.EventRequestVO;
+import com.example.backend.controller.model.event.EventResponseVO;
 import com.example.backend.entity.Comment;
 import com.example.backend.entity.Event;
 import com.example.backend.security.user.User;
@@ -65,7 +65,7 @@ public class EventController {
     @Autowired
     private EventRepository eventRepository;
 
-
+    //暂时无用
     @GetMapping("/events")
     public Page<EventResponseVO> findAllEvents(@RequestParam String keyword, Pageable pageable) {
         Page<Event> events = eventService.findByKeywordContainsOrderByStartTimeDesc(keyword, pageable);
@@ -79,22 +79,26 @@ public class EventController {
         });
     }
 
+    /*
+    * 得到event信息,测试成功10月26日晚10点
+    * */
     @GetMapping()
     public EventResponseVO findEvent(Long eventId){
-        Optional<Event> byId = eventRepository.findById(eventId);
-        if(byId.isPresent()){
-            EventResponseVO responseVO = new EventResponseVO();
-            BeanUtils.copyProperties(byId.get(),responseVO);
-            //这里需要处理event的图片
-            responseVO.setCategoryName(byId.get().getCategory().getName());
-            responseVO.setNumParticipation(byId.get().getParticipations().size());
-            return responseVO;
-        }
-        else {
-            throw new BackendException(ErrorEnum.ERROR, "no such event");
-        }
+        return eventRepository.findById(eventId)
+                .map(event -> {
+                    EventResponseVO responseVO = new EventResponseVO();
+                    BeanUtils.copyProperties(event, responseVO);
+                    //这里需要处理event的图片和经纬度吗？还是直接数据库属性传上去就可以
+                    if(event.getCategory()!=null)
+                        responseVO.setCategoryName(event.getCategory().getName());
+                    responseVO.setNumParticipation(event.getParticipations().size());
+                    return responseVO;
+                })
+                .orElseThrow(() -> new BackendException(ErrorEnum.ERROR, "no such event"));
     }
-
+    /*
+    * 显然有待 负责图片的哥们来修改
+    * */
     @PostMapping("/events")
     public ResponseEntity<EventResponseVO> createEvent(@Parameter(hidden = true) User user, @Valid @RequestBody EventRequestVO requestVO) {
         Event event = new Event();
@@ -110,16 +114,16 @@ public class EventController {
             }
         }
         requestVO.setDescription(sanitizeHTML(descriptionWithImages));
-        event.setUser(user.getUser());
-        if(requestVO.getCategoryId()!=null){
-            String placeId = googleMapService.getPlaceIdByAddress(requestVO.getLocation());
-            if (placeId != null){
-                PlaceDetails placeDetails = googleMapService.getPlaceDetails(placeId);
-                if (placeDetails != null) {
-                    event.setLatitude(placeDetails.geometry.location.lat);
-                    event.setLongitude(placeDetails.geometry.location.lng);
-                }
+        String placeId = googleMapService.getPlaceIdByAddress(requestVO.getLocation());
+        if (placeId != null){
+            PlaceDetails placeDetails = googleMapService.getPlaceDetails(placeId);
+            if (placeDetails != null) {
+                event.setLatitude(placeDetails.geometry.location.lat);
+                event.setLongitude(placeDetails.geometry.location.lng);
             }
+        }
+        if(requestVO.getCategoryId()!=null){
+
             EventCategory category = categoryRepository.findById(requestVO.getCategoryId()).get();
             event.setCategory(category);
         }
@@ -134,19 +138,40 @@ public class EventController {
         return ResponseEntity.ok(responseVO);
     }
 
+
+    /*
+    *修改event方法，10月26日晚测试成功
+    * */
     @PutMapping("/events/{id}")
-    public void saveEvent(@PathVariable Long id, @Valid @RequestBody EventRequestVO requestVO) {
+    public void saveEvent(@Parameter(hidden = true) User user,@PathVariable Long id, @Valid @RequestBody EventRequestVO requestVO) {
         eventService.findById(id).ifPresent(event -> {
             BeanUtils.copyProperties(requestVO, event);
+            event.setStartTime(requestVO.getStartTime().toLocalDateTime());
+            event.setEndTime(requestVO.getEndTime().toLocalDateTime());
+            event.setUser(user.getUser());
+            if(requestVO.getCategoryId()!=null){
+                Optional<EventCategory> byId = categoryRepository.findById(requestVO.getCategoryId());
+                if(byId.isPresent())
+                    event.setCategory(byId.get());
+                else
+                    throw new BackendException(ErrorEnum.ERROR,"no such category Id");
+            }
+            // 处理图片，经纬度等
             eventService.save(event);
         });
     }
 
+    /*
+    * 删除活动，测试10月26日晚，成功
+    * */
     @DeleteMapping("/events/{id}")
     public void deleteEvent(@PathVariable Long id) {
         eventService.deleteById(id);
     }
 
+    /*
+    * 获取事件的评论. 10月27日晚，测试成功
+    * */
     @GetMapping("/events/{id}/comments")
     public List<CommentResponseVO> getComment(@PathVariable Long id) {
         List<CommentResponseVO> responseVOs = new ArrayList<>();
@@ -164,6 +189,10 @@ public class EventController {
         return responseVOs;
     }
 
+
+    /*
+    * 发表评论,10月26日晚测试成功
+    * */
     @PostMapping("/events/{id}/comments")
     public void createComment(@Parameter(hidden = true) User user, @PathVariable Long id,
             @Valid @RequestBody CommentRequestVO requestVO) {
@@ -178,6 +207,9 @@ public class EventController {
     }
 
 
+    /*
+    * 返回每个类别，最新的3个活动
+    * */
     @GetMapping("/latestEvents")
     public List<List<EventResponseVO>> latestEvents(){
         List<List<Event>> latestEvents = eventService.findLatestEvents();
@@ -188,6 +220,7 @@ public class EventController {
                                 .map(event -> {
                                     EventResponseVO responseVO = new EventResponseVO();
                                     BeanUtils.copyProperties(event, responseVO);
+                                    responseVO.setNumParticipation(event.getParticipations().size());
                                     if (event.getCategory() != null) {
                                         responseVO.setCategoryName(event.getCategory().getName());
                                     }
@@ -198,13 +231,21 @@ public class EventController {
                 .collect(Collectors.toList());  // 将外层流重新收集为列表
     }
 
+    /*
+    * 返回参与人数最多的活动，所谓的热门活动.10月27日下午测试成功，返回4*4的event
+    * */
     @GetMapping("/trendingEvents")
     public List<List<EventResponseVO>> getTrendingEvents() {
         List<List<EventResponseVO>> res = new ArrayList<>();
+        res.add(new ArrayList<>());
+        res.add(new ArrayList<>());
+        res.add(new ArrayList<>());
+        res.add(new ArrayList<>());
         Pageable pageable = PageRequest.of(0, 16);
         Page<Event> events = eventService.findAllByOrderByParticipationsSizeDesc(pageable);
+        System.out.println(events.getTotalElements());
         int count = 0;
-        for (Event event : events) {
+        for (Event event : events.getContent()) {
             EventResponseVO responseVO = new EventResponseVO();
             BeanUtils.copyProperties(event, responseVO);
             responseVO.setNumParticipation(event.getParticipations().size());
