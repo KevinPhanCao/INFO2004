@@ -11,4 +11,6 @@ public class CommentRequestVO {
     private Integer rating;
     @NotEmpty(message = "content should not be empty")
     private String content;
+
+    private Long eventId;
 }

@@ -195,9 +195,9 @@ public class EventController {
     * 发表评论,10月26日晚测试成功
     * */
     @PostMapping("/events/comments")
-    public void createComment(@Parameter(hidden = true) User user, Long id,
+    public void createComment(@Parameter(hidden = true) User user,
             @Valid @RequestBody CommentRequestVO requestVO) {
-        eventService.findById(id).ifPresent(event -> {
+        eventService.findById(requestVO.getEventId()).ifPresent(event -> {
             Comment comment = new Comment();
             BeanUtils.copyProperties(requestVO, comment);
             comment.setTimestamp(LocalDateTime.now());
