@@ -43,8 +43,12 @@
 
             <div class="follow_info">
               <span>被关注量:</span>
-              <span style="margin-left: 2px">123</span>
-              <el-button v-show="same_user=='not_same'" type="primary" size="mini" style="margin-left: 10px">关注</el-button>
+              <span style="margin-left: 2px">{{ follow_info.followednum }}</span>
+              <span v-show="same_user=='not_same'">
+                <el-button v-show="!follow_info.followed" @click="ToFollow" type="primary" size="mini" style="margin-left: 10px" >关注</el-button>
+                <el-button v-show="follow_info.followed" @click="CancelFollow" type="info" size="mini" style="margin-left: 10px">取消关注</el-button>
+              </span>
+
             </div>
             <div>
 
@@ -53,7 +57,6 @@
 
         </div>
         <!--发布的活动-->
-
         <div class="events_related" style="margin-top: 30px">
           <el-tabs type="border-card">
             <el-tab-pane label="发布的活动" >
@@ -162,6 +165,8 @@
 
 <script>
 import NavigationBar from '@/components/NavigationBar.vue'
+import {follow} from "@/api/account";
+import {removeFollow} from "@/api/account";
 
 export default {
   mounted() {
@@ -179,6 +184,11 @@ export default {
       /*展示导航栏的内容*/
       show_full_func: true,
       same_user:'', //是否为同一用户
+
+      follow_info:{
+        followed:false, //是否已经关注该人了
+        followednum:123 //被关注量
+      },
       user_info:{
         firstName:"firstName",
         lastName:"lastName",
@@ -245,8 +255,33 @@ export default {
     }
   },
   methods: {
-
-  }
+    ToFollow(){
+      follow({
+        followedId:this.$route.query.userId
+      }).then(res => {
+        if (res.code == 0) {
+          this.follow_info.followed=true
+          this.follow_info.followednum+=1
+        } else {
+          console.log('fail')
+          console.log(res)
+        }
+      })
+    },
+    CancelFollow() {
+      removeFollow({
+        followedId: this.$route.query.userId
+      }).then(res => {
+        if (res.code == 0) {
+          this.follow_info.followed = false
+          this.follow_info.followednum-=1
+        } else {
+          console.log('fail')
+          console.log(res)
+        }
+      })
+    },
+  },
 }
 </script>
 

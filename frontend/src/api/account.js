@@ -59,3 +59,26 @@ export function resetPass(data) {
         console.log(error)
     });
 }
+
+//关注
+export function follow(params) {
+    return request({
+        url: '/user/follow',
+        params
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
+
+//取消关注
+export function removeFollow(params) {
+    return request({
+        url: '/user/follow',
+        method: 'delete',
+        params
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
