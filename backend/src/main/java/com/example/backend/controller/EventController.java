@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 import javax.validation.Valid;
 
 
+import com.example.backend.controller.model.event.EventSearchRequest;
 import com.example.backend.entity.EventCategory;
 import com.example.backend.exception.BackendException;
 import com.example.backend.exception.ErrorEnum;
@@ -142,8 +143,8 @@ public class EventController {
     /*
     *修改event方法，10月26日晚测试成功
     * */
-    @PutMapping("/events/{id}")
-    public void saveEvent(@Parameter(hidden = true) User user,@PathVariable Long id, @Valid @RequestBody EventRequestVO requestVO) {
+    @PutMapping("/events")
+    public void saveEvent(@Parameter(hidden = true) User user,Long id, @Valid @RequestBody EventRequestVO requestVO) {
         eventService.findById(id).ifPresent(event -> {
             BeanUtils.copyProperties(requestVO, event);
             event.setStartTime(requestVO.getStartTime().toLocalDateTime());
@@ -164,16 +165,16 @@ public class EventController {
     /*
     * 删除活动，测试10月26日晚，成功
     * */
-    @DeleteMapping("/events/{id}")
-    public void deleteEvent(@PathVariable Long id) {
+    @DeleteMapping("/events")
+    public void deleteEvent( Long id) {
         eventService.deleteById(id);
     }
 
     /*
     * 获取事件的评论. 10月27日晚，测试成功
     * */
-    @GetMapping("/events/{id}/comments")
-    public List<CommentResponseVO> getComment(@PathVariable Long id) {
+    @GetMapping("/events/comments")
+    public List<CommentResponseVO> getComment(Long id) {
         List<CommentResponseVO> responseVOs = new ArrayList<>();
         eventService.findById(id).ifPresent(event -> {
             Set<Comment> comments = event.getComments();
@@ -193,8 +194,8 @@ public class EventController {
     /*
     * 发表评论,10月26日晚测试成功
     * */
-    @PostMapping("/events/{id}/comments")
-    public void createComment(@Parameter(hidden = true) User user, @PathVariable Long id,
+    @PostMapping("/events/comments")
+    public void createComment(@Parameter(hidden = true) User user, Long id,
             @Valid @RequestBody CommentRequestVO requestVO) {
         eventService.findById(id).ifPresent(event -> {
             Comment comment = new Comment();
@@ -287,9 +288,18 @@ public class EventController {
     }
 
     @PostMapping("/search")
-    public List<EventResponseVO> search(){
-        return null;
-
+    public List<EventResponseVO> search(@RequestBody EventSearchRequest eventSearchRequest){
+        List<Event> searchRes = eventService.search(eventSearchRequest);
+        List<EventResponseVO> res = new ArrayList<>();
+        for(Event event: searchRes){
+            EventResponseVO eventResponseVO = new EventResponseVO();
+            BeanUtils.copyProperties(event,eventResponseVO);
+            if(event.getCategory()!=null)
+                eventResponseVO.setCategoryName(event.getCategory().getName());
+            eventResponseVO.setNumParticipation(event.getParticipations().size());
+            res.add(eventResponseVO);
+        }
+        return res;
     }
 
     @PostMapping("/uploadImage")

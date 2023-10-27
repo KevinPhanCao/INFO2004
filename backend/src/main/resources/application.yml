@@ -55,6 +55,6 @@ google:
 cors:
   configuration:
     allowed-origins: 'http://localhost:9000/'
-    allowed-methods: GET, POST, PUT
+    allowed-methods: GET, POST, PUT,DELETE
     allow-credentials: true
 
