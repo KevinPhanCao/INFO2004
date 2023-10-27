@@ -88,11 +88,16 @@ import Share from '@/components/Share.vue'
 import Statistics from "@/components/Statistics";
 import Comments from "@/components/Comments";
 import i18n from "@/lang";
+import {getEvents} from "../../api/event";
 
 export default {
+  props:{
+    eventId:String
+  },
   mounted() {
-    //this.eventForm.keywords=this.$route.query.keywords
-    //向后端请求参数的代码
+    getEvents(this.eventId){
+
+    }
   },
   components: {
     Statistics,

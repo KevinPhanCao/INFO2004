@@ -239,15 +239,15 @@ import jwtDecode from "jwt-decode";
 
 export default {
   mounted() {
-    /*trendingEvents().then(res => {
+    trendingEvents().then(res => {
       if (res.code == 0) {
-        this.trendingEvents=res.data.content;
+        this.trendingEvents=res.data;
         console.log(this.trendingEvents)
       } else {
         console.log('fail')
         console.log(res)
       }
-    })*/
+    })
   },
   data() {
     return {
