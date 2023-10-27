@@ -184,6 +184,7 @@ public class EventController {
                 responseVO.setEmail(comment.getUser().getEmail());
                 responseVO.setFirstName(comment.getUser().getFirstName());
                 responseVO.setLastName(comment.getUser().getLastName());
+                responseVO.setAvatar(comment.getUser().getAvatar());
                 responseVOs.add(responseVO);
             });
         });
