@@ -5,6 +5,16 @@ export function formatDate(date) {
         month: 'long',
         day: 'numeric',
     }
-    const formattedDate = date.toLocaleDateString('en-AU', options);
-    return formattedDate;
+    return date.toLocaleDateString('en-AU', options);
+}
+export function formatDateShowTime(date){
+    var date=new Date(date)
+    const options = {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+    }
+    return date.toLocaleDateString('en-AU', options);
 }

@@ -90,11 +90,14 @@ import Comments from "@/components/Comments";
 import i18n from "@/lang";
 
 import {getEvents} from "@/api/event";
+import {findComments} from "@//api/comments";
 
 export default {
   mounted() {
+    /*得到活动信息*/
+    let eventID=this.$route.query.eventID
     getEvents({
-      eventId:this.$route.query.eventID
+      eventId:eventID
     }).then(res => {
       if (res.code == 0) {
         console.log(res.data)
@@ -103,6 +106,20 @@ export default {
         console.log(res)
       }
     })
+
+    /*得到评论信息*/
+    findComments({
+      id:eventID
+    }).then(res => {
+      if (res.code == 0) {
+        console.log(res.data)
+        this.messages=res.data
+      } else {
+        console.log('fail')
+        console.log(res)
+      }
+    })
+    /*得到数据统计信息*/
   },
   components: {
     Statistics,
@@ -190,7 +207,8 @@ export default {
 
           }
         },
-      messages:[{
+      messages:[],
+      /*messages:[{
         commentId:'1',
         //parentCommentID:'',
         UserName:'11',
@@ -206,7 +224,7 @@ export default {
           time:'1',
           Context:'1',
         },
-      ],
+      ],*/
       avatarUrl:"https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png"
     }
   },
