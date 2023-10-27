@@ -19,6 +19,7 @@ const state = {
         fullName:'',
         avatarUrl:'',
     },
+    redirectRoute:''
 
 }
 
@@ -29,6 +30,9 @@ const getters = {
 
     getLang(state){
         return state.lang
+    },
+    getRedirectRoute(state) {
+        return state.redirectRoute
     },
     getLoginState(state) {
         return state.isLogin
@@ -73,7 +77,9 @@ const mutations = {
     $_setLang(state, lang) { // 设置语言
         state.lang = lang;
     },
-
+    $_setRedirectRoute(state, redirectRoute) { // 设置语言
+        state.redirectRoute = redirectRoute;
+    },
 
     /*Login要用到的*/
     $_setLoginState(state, data) {

@@ -20,21 +20,23 @@
         </div>-->
       </div>
       <div style="clear: both;margin-bottom: 30px"></div>
-      <!--回复框-->
-      <div  v-show="!hideReply">
-        <div class="left reply_input">
-          <div class="left">
-            <el-avatar size="small" :src="avatarUrl1"></el-avatar>
-          </div>
-          <div class="left" style="width: 200%">
-            <el-input
-                type="textarea" class="left reply_input_text"
-                placeholder="请输入内容"
-                v-model="textarea">
-            </el-input>
-            <el-button type="primary" style="float: right;margin-top: 20px;margin-right: -20px">Reply</el-button>
-            <el-button type="info" style="float: right;margin-top: 20px;margin-right: 10px" @click="hideReply=true">Hide</el-button>
-          </div>
+    </div>
+    <!--回复框-->
+    <div>
+      <div class="left reply_input">
+        <div class="left">
+          <el-avatar size="medium" :src="avatarUrl1"></el-avatar>
+        </div>
+        <div class="left" style="width: 80%">
+          <el-input
+              type="textarea" class="left reply_input_text"
+              :autosize="{ minRows: 2, maxRows: 20}"
+              placeholder="请输入内容"
+              v-model="textarea"
+              >
+          </el-input>
+          <el-button type="primary" style="float: right;margin-top: 20px;margin-right: -20px">Reply</el-button>
+          <el-button type="info" style="float: right;margin-top: 20px;margin-right: 10px" @click="hideReply=true">Hide</el-button>
         </div>
       </div>
     </div>
@@ -99,7 +101,7 @@ export default {
 
 .reply_input{
   margin-top: 20px;
-  margin-left: 40px;
+  width: 100%;
 }
 .reply_input_text{
   margin-left: 20px;

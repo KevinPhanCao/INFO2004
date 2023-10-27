@@ -18,7 +18,7 @@
               <el-form-item :label="$t('event.time')">
                 <el-col :span="11">
                   <el-form-item prop="startDate">
-                    <el-date-picker type="date" :placeholder="$t('event.startTime')"> value-format="timestamp" v-model="eventForm.startDate" style="width: 100%;"></el-date-picker>
+                    <el-date-picker type="date" :placeholder="$t('event.startTime')" value-format="timestamp" v-model="eventForm.startDate" style="width: 100%;"></el-date-picker>
                   </el-form-item>
                 </el-col>
                 <el-col class="line" :span="1">-</el-col>
@@ -36,12 +36,12 @@
                   <el-checkbox label="单纯品牌曝光" name="category"></el-checkbox>
                 </el-checkbox-group>
               </el-form-item>
-              <el-form-item :label="$t('event.location')" prop="location">
+              <!--el-form-item :label="$t('event.location')" prop="location">
                 <el-checkbox-group v-model="eventForm.location">
                   <el-checkbox label="美食/餐厅线上活动" name="location"></el-checkbox>
                   <el-checkbox label="地推活动" name="location"></el-checkbox>
                 </el-checkbox-group>
-              </el-form-item>
+              </el-form-item-->
               </div>
             </el-collapse-transition>
             <el-form-item>

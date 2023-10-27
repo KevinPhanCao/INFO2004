@@ -212,7 +212,16 @@ export default {
 
                   //avatar
                   //this.$store.commit('$_setAvatarUrl', res.data.avatar)
-                  this.$router.push('/home')
+
+                  //跳转
+                  let redirectRoute=this.$store.getters.getRedirectRoute;
+                  if (redirectRoute!='') {
+                    // 存在重定向路由，导航到该路由
+                    this.$router.push(redirectRoute);
+                  } else {
+                    // 否则导航到默认的登录后页面
+                    this.$router.push('/home')
+                  }
 
                 } else {
                   /*error*/

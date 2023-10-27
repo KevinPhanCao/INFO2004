@@ -30,10 +30,10 @@
                   </div>
                   <!--主办方-->
                   <div class="holder">
-                    <div class="left">
+                    <div class="left" style="cursor: pointer">
                       <el-avatar size="medium" :src="event.publisher_avatar" @click="goInformation(event.publisher_id)"></el-avatar>
                     </div>
-                    <div class="left" style="margin-left: 10px" @click="goInformation(event.publisher_id)">{{event.publisher_name}}</div>
+                    <div class="left" style="margin-left: 10px;cursor: pointer" @click="goInformation(event.publisher_id)">{{event.publisher_name}}</div>
 
                     <!--清空浮动-->
                     <div style="clear: both"> </div>
@@ -89,10 +89,20 @@ import Statistics from "@/components/Statistics";
 import Comments from "@/components/Comments";
 import i18n from "@/lang";
 
+import {getEvents} from "@/api/event";
+
 export default {
   mounted() {
-    //this.eventForm.keywords=this.$route.query.keywords
-    //向后端请求参数的代码
+    getEvents({
+      eventId:this.$route.query.eventID
+    }).then(res => {
+      if (res.code == 0) {
+        console.log(res.data)
+      } else {
+        console.log('fail')
+        console.log(res)
+      }
+    })
   },
   components: {
     Statistics,
@@ -276,7 +286,6 @@ export default {
   box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
   border-radius: 4px;
   border: 1px solid rgba(255, 255, 255, 0.5);
-  cursor: pointer;
   background-color: white;
 }
 

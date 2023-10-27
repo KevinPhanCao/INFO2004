@@ -17,17 +17,19 @@ import i18n from './lang'
 
 import './assets/style/global.css'
 
-/*router.beforeEach((to, from, next) => {
-  //guard
-    if (to.path === '/profile') {
-    let token = store.getters.getToken
-    if (!token) {
-      next('/signIn')
-    }
+router.beforeEach((to, from, next) => {
+    if (to.matched.some(record => record.meta.requiresAuth)) {
+        if (!Cookies.get('userToken')) {
+            // 用户未登录，将当前路由保存下来
+            store.commit('$_setRedirectRoute', to.fullPath);
+            next({ name: 'login' });
+        } else {
+            next();
+        }
   }
   next()
 })
-*/
+
 
 Vue.config.productionTip = false
 Vue.use(bcrypt);

@@ -33,27 +33,27 @@
     <div class="body_block">
       <h2 class="body_block_title">{{$t('home.hotEvents')}}</h2>
       <el-carousel indicator-position="outside" >
-        <el-carousel-item v-for="item in 4"  class="TrendingEvents_container">
-          <div v-for="index in 4" class="TrendingEvents_item card">
+        <el-carousel-item v-for="(events, index) in trendingEvents" :key="index"  class="TrendingEvents_container">
+          <div v-for="event in events" class="TrendingEvents_item card" @click="goEventDeatil(event.id)">
             <!--图片-->
             <div class="TrendingEvents_item_img">
               <img src="@/assets/images/event1.png">
             </div>
             <!--标题-->
-            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
+            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">{{event.name}}</div>
 
             <!--说明-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" >
-              Leave the crowds behind as you enter the Sydney Opera House, then settle back for an evening of opera’s most beautiful music, at the Opera Gala Concert. Make this your most glamorous New Year ever.
+              {{event.description}}
             </div>
             <!--日期-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_date">
               <i class="el-icon-date"></i>
-               &nbsp;31 DECEMBER 2023
+               &nbsp;{{event.startTime | formatDate}}
             </div>
             <!--地点-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_info">
-              <i class="el-icon-map-location"></i> <b>SYDNEY OPERA HOUSE</b>
+              <i class="el-icon-map-location"></i> <b>{{event.location}}</b>
             </div>
           </div>
         </el-carousel-item>
@@ -82,7 +82,7 @@
                 <!--标题-->
                 <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
                 <!--说明-->
-                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" >
+                <div class="TrendingEvents_item_txt LatestEvents_item_txt_text" >
                   Leave the crowds behind as you enter the Sydney Opera House, then settle back for an evening of opera’s most beautiful music, at the Opera Gala Concert. Make this your most glamorous New Year ever.
                 </div>
                 <!--日期-->
@@ -100,7 +100,7 @@
                 <!--标题-->
                 <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
                 <!--说明-->
-                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" >
+                <div class="TrendingEvents_item_txt LatestEvents_item_txt_text" >
                   Leave the crowds behind as you enter the Sydney Opera House, then settle back for an evening of opera’s most beautiful music, at the Opera Gala Concert. Make this your most glamorous New Year ever.
                 </div>
                 <!--日期-->
@@ -118,7 +118,7 @@
                 <!--标题-->
                 <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
                 <!--说明-->
-                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" >
+                <div class="TrendingEvents_item_txt LatestEvents_item_txt_text" >
                   Leave the crowds behind as you enter the Sydney Opera House, then settle back for an evening of opera’s most beautiful music, at the Opera Gala Concert. Make this your most glamorous New Year ever.
                 </div>
                 <!--日期-->
@@ -136,7 +136,7 @@
                 <!--标题-->
                 <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
                 <!--说明-->
-                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" >
+                <div class="TrendingEvents_item_txt LatestEvents_item_txt_text" >
                   Leave the crowds behind as you enter the Sydney Opera House, then settle back for an evening of opera’s most beautiful music, at the Opera Gala Concert. Make this your most glamorous New Year ever.
                 </div>
                 <!--日期-->
@@ -170,7 +170,7 @@
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">{{$t('home.newUserGuide')}}</div>
 
             <!--说明-->
-            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" >
+            <div class="TrendingEvents_item_txt LatestEvents_item_txt_text" >
               {{$t('home.newUserGuideInfo')}}
             </div>
 
@@ -192,7 +192,7 @@
           </div>
         </div>
         <!--发布活动-->
-        <div class="publish_events_button left">
+        <div class="publish_events_button left" @click="goPublishEvent">
           <div>{{$t('home.publishUrEvent')}}</div>
         </div>
       </div>
@@ -236,18 +236,22 @@ import comment from 'hbl-comment'
 
 import {trendingEvents} from  '@/api/event'
 import jwtDecode from "jwt-decode";
+import {formatDate} from "@/utils/formantDate";
 
 export default {
   mounted() {
-    /*trendingEvents().then(res => {
+    /*推荐活动*/
+    trendingEvents().then(res => {
       if (res.code == 0) {
-        this.trendingEvents=res.data.content;
+        this.trendingEvents=res.data;
         console.log(this.trendingEvents)
       } else {
         console.log('fail')
         console.log(res)
       }
-    })*/
+    })
+    /*最新活动*/
+    /*先获取类，然后根据类查询*/
   },
   data() {
     return {
@@ -266,22 +270,49 @@ export default {
     NavigationBar
   },
   methods: {
+    //跳到通知页面
     goAnnouncement(page_name){
-      this.$router.push({name:'announcement',params:{active_page: page_name}})
-    },
-    goFeedback(page_name){
-      this.$router.push({name:'feedback',params:{active_page: page_name}})
+      this.$router.push({name:'announcement',params:{active_page: page_name}}).then(() => {
+        window.scrollTo(0, 0);
+      });
     },
 
+    //跳到查询活动页面
     goFindEvents(){
-      console.log('1')
       this.$router.push({
         path: '/findEvents',
         query: {
           keywords: this.searchForm.event
         }
-      })
+      }).then(() => {
+        window.scrollTo(0, 0);
+      });
+    },
+
+    //跳到活动详情页面
+    goEventDeatil(eventID){
+      this.$router.push({
+        path: '/event',
+        query: {
+          eventID: eventID
+        }
+      }).then(() => {
+        window.scrollTo(0, 0);
+      });
+    },
+
+    //跳到反馈页面
+    goFeedback(page_name){
+      this.$router.push({name:'feedback',params:{active_page: page_name}})
+    },
+
+    //跳到发布活动页面
+    goPublishEvent(){
+      this.$router.push('/publishEvent')
     }
+  },
+  filters:{
+    formatDate
   }
 }
 </script>
@@ -424,6 +455,12 @@ export default {
   cursor: pointer;
 }
 .TrendingEvents_item_txt_text{
+  min-height: 80px;
+  max-height:100px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.LatestEvents_item_txt_text{
   max-height:100px;
   overflow: hidden;
   cursor: pointer;
