@@ -33,7 +33,7 @@
     <div class="body_block">
       <h2 class="body_block_title">{{$t('home.hotEvents')}}</h2>
       <el-carousel indicator-position="outside" >
-        <el-carousel-item v-for="events in trendingEvents"  class="TrendingEvents_container">
+        <el-carousel-item v-for="(events, index) in trendingEvents" :key="index"  class="TrendingEvents_container">
           <div v-for="event in events" class="TrendingEvents_item card" @click="goEventDeatil(event.id)">
             <!--图片-->
             <div class="TrendingEvents_item_img">
@@ -82,7 +82,7 @@
                 <!--标题-->
                 <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
                 <!--说明-->
-                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" >
+                <div class="TrendingEvents_item_txt LatestEvents_item_txt_text" >
                   Leave the crowds behind as you enter the Sydney Opera House, then settle back for an evening of opera’s most beautiful music, at the Opera Gala Concert. Make this your most glamorous New Year ever.
                 </div>
                 <!--日期-->
@@ -100,7 +100,7 @@
                 <!--标题-->
                 <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
                 <!--说明-->
-                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" >
+                <div class="TrendingEvents_item_txt LatestEvents_item_txt_text" >
                   Leave the crowds behind as you enter the Sydney Opera House, then settle back for an evening of opera’s most beautiful music, at the Opera Gala Concert. Make this your most glamorous New Year ever.
                 </div>
                 <!--日期-->
@@ -118,7 +118,7 @@
                 <!--标题-->
                 <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
                 <!--说明-->
-                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" >
+                <div class="TrendingEvents_item_txt LatestEvents_item_txt_text" >
                   Leave the crowds behind as you enter the Sydney Opera House, then settle back for an evening of opera’s most beautiful music, at the Opera Gala Concert. Make this your most glamorous New Year ever.
                 </div>
                 <!--日期-->
@@ -136,7 +136,7 @@
                 <!--标题-->
                 <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
                 <!--说明-->
-                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" >
+                <div class="TrendingEvents_item_txt LatestEvents_item_txt_text" >
                   Leave the crowds behind as you enter the Sydney Opera House, then settle back for an evening of opera’s most beautiful music, at the Opera Gala Concert. Make this your most glamorous New Year ever.
                 </div>
                 <!--日期-->
@@ -170,7 +170,7 @@
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">{{$t('home.newUserGuide')}}</div>
 
             <!--说明-->
-            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" >
+            <div class="TrendingEvents_item_txt LatestEvents_item_txt_text" >
               {{$t('home.newUserGuideInfo')}}
             </div>
 
@@ -451,6 +451,11 @@ export default {
 }
 .TrendingEvents_item_txt_text{
   min-height: 80px;
+  max-height:100px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.LatestEvents_item_txt_text{
   max-height:100px;
   overflow: hidden;
   cursor: pointer;
