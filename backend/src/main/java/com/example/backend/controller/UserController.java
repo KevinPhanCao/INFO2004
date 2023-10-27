@@ -4,8 +4,10 @@ import javax.validation.Valid;
 
 import com.example.backend.controller.model.UserInfoRequestV0;
 import com.example.backend.controller.model.UserResponseV0;
+import com.example.backend.entity.Follow;
 import com.example.backend.exception.BackendException;
 import com.example.backend.exception.ErrorEnum;
+import com.example.backend.repository.FollowRepository;
 import com.example.backend.repository.UserRepository;
 import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.beans.BeanUtils;
@@ -13,16 +15,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import com.example.backend.controller.model.OrganizationSignupRequestVO;
 import com.example.backend.controller.model.UserSignupRequestVO;
-import com.example.backend.entity.Organization;
 import com.example.backend.entity.User;
 import com.example.backend.service.OrganizationService;
 import com.example.backend.service.RoleService;
 import com.example.backend.service.UserService;
 import org.springframework.web.multipart.MultipartFile;
-
-import java.io.IOException;
 
 import java.util.Optional;
 
@@ -34,9 +32,9 @@ public class UserController {
     @Autowired
     private OrganizationService organizationService;
     @Autowired
-    private RoleService roleService;
-    @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private FollowRepository followRepository;
 
 
     @PostMapping("/signup/individual")
@@ -95,6 +93,31 @@ public class UserController {
             throw new BackendException(ErrorEnum.ERROR,"no such user");
 
     }
+
+    @GetMapping("/follow")
+    public void follow(@Parameter(hidden = true) com.example.backend.security.user.User user,Long followedId){
+        Optional<User> followedUser = userRepository.findById(followedId);
+        if(followedUser.isPresent()){
+            Follow follow = new Follow();
+            follow.setFollowed(followedUser.get());
+            follow.setFollower(user.getUser());
+            followRepository.save(follow);
+        }
+        else
+            throw new BackendException(ErrorEnum.ERROR,"no such user");
+    }
+
+    @DeleteMapping("/follow")
+    public void removeFollow(@Parameter(hidden = true) com.example.backend.security.user.User user,Long followedId){
+        Optional<Follow> byFollower_idAndFollowed_id = followRepository.findByFollower_IdAndFollowed_Id(user.getUser().getId(), followedId);
+        if(byFollower_idAndFollowed_id.isPresent()){
+            followRepository.deleteById(byFollower_idAndFollowed_id.get().getId());
+        }
+        else
+            throw new BackendException(ErrorEnum.ERROR,"remove failed");
+
+    }
+
     @PutMapping("/{userId}/upload-avatar")
     public ResponseEntity<Void> uploadAvatar(@RequestParam("file") MultipartFile file, @PathVariable("userId") Long userId) {
         try {

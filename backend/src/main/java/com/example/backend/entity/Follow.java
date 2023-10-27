@@ -14,9 +14,12 @@ public class Follow implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
     private Long id;
-    @Column(name = "follower_id")
-    private Long followerId;
-    @Column(name = "followed_id")
-    private Long followedId;
+    @ManyToOne
+    @JoinColumn(name = "follower_id")
+    private User follower;  // 关注者
+
+    @ManyToOne
+    @JoinColumn(name = "followed_id")
+    private User followed;  // 被关注者
 
 }

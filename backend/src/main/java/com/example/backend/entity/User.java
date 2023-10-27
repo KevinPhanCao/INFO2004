@@ -7,6 +7,7 @@ import lombok.EqualsAndHashCode;
 import javax.persistence.*;
 import java.time.LocalDateTime;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 
@@ -43,5 +44,11 @@ public class User {
     @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
     @JsonManagedReference
     private Set<Participation> participations = new HashSet<>();
+
+    @OneToMany(mappedBy = "follower")
+    private List<Follow> followedUsers;
+
+    @OneToMany(mappedBy = "followed")
+    private List<Follow> followers;
 
 }
