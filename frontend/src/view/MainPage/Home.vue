@@ -270,30 +270,41 @@ export default {
     NavigationBar
   },
   methods: {
+    //跳到通知页面
     goAnnouncement(page_name){
-      this.$router.push({name:'announcement',params:{active_page: page_name}})
-    },
-    goFeedback(page_name){
-      this.$router.push({name:'feedback',params:{active_page: page_name}})
+      this.$router.push({name:'announcement',params:{active_page: page_name}}).then(() => {
+        window.scrollTo(0, 0);
+      });
     },
 
+    //跳到查询活动页面
     goFindEvents(){
       this.$router.push({
         path: '/findEvents',
         query: {
           keywords: this.searchForm.event
         }
-      })
+      }).then(() => {
+        window.scrollTo(0, 0);
+      });
     },
 
+    //跳到活动详情页面
     goEventDeatil(eventID){
       this.$router.push({
         path: '/event',
         query: {
           eventID: eventID
         }
-      })
-    }
+      }).then(() => {
+        window.scrollTo(0, 0);
+      });
+    },
+
+    //跳到反馈页面
+    goFeedback(page_name){
+      this.$router.push({name:'feedback',params:{active_page: page_name}})
+    },
   },
   filters:{
     formatDate
