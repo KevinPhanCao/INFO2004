@@ -3,6 +3,7 @@ package com.example.backend.service;
 import java.util.List;
 import java.util.Optional;
 
+import com.example.backend.controller.model.event.EventSearchRequest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -22,6 +23,8 @@ public interface EventService {
     void deleteById(Long id);
 
     List<List<Event>> findLatestEvents();
+
+    List<Event> search(EventSearchRequest searchRequest);
 
     Page<Event> findAllByOrderByParticipationsSizeDesc(Pageable pageable);
     String setRichTxt(String richTxt);
