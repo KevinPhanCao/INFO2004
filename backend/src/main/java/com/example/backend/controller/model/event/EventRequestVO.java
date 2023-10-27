@@ -1,10 +1,11 @@
-    package com.example.backend.controller.model;
+    package com.example.backend.controller.model.event;
 
     import java.sql.Timestamp;
     import java.time.LocalDateTime;
     import java.util.List;
 
     import javax.validation.constraints.NotEmpty;
+    import javax.validation.constraints.NotNull;
 
     import org.springframework.format.annotation.DateTimeFormat;
 
@@ -21,9 +22,12 @@
         private String description;
         @NotEmpty(message = "location should not be empty")
         private String location;
+        private Double latitude;
+        private Double longitude;
 
         private Long categoryId;
         private String keyword;
+        @NotNull(message = "allowedSize should not be empty")
         private int allowedSize;
 
         //单独处理
@@ -33,8 +37,7 @@
         private Timestamp endTime;
         private String detail;
         private String picture;
-        private Double latitude;
-        private Double longitude;
+
         private List<String> imageUrls;
     }
 

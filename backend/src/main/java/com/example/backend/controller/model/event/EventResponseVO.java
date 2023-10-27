@@ -1,4 +1,4 @@
-package com.example.backend.controller.model;
+package com.example.backend.controller.model.event;
 
 import java.time.LocalDateTime;
 
@@ -18,12 +18,11 @@ public class EventResponseVO {
     private LocalDateTime endTime;
     private String keyword;
     private int allowedSize;
-
-
-    //单独处理
     private Double latitude;
     private Double longitude;
     private String picture;
+
+    //单独处理
     private String categoryName;
     private int numParticipation;
 }
