@@ -46,6 +46,7 @@
                     {{$t('event.participateNum')}}：({{ event.nowNum }}/{{ event.maxNum }})
                   </div>
                   <div>
+                    <!--参加活动-->
                     <el-button type="primary" class="participate" @click="joinEvent" v-show="!event.participated" style="margin-left: 0">{{$t('event.participate')}}</el-button>
                     <el-button type="info" class="participate" @click="cancelJoinEvent" v-show="event.participated" style="margin-left: 0">{{$t('event.participated')}}</el-button>
                     <!--el-button type="warning" icon="el-icon-star-off" circle></el-button-->
