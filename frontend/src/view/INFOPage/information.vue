@@ -67,7 +67,11 @@
                   <div class="event_info_header_right left">
                     <!--活动信息-->
                     <div>
-                      <h2 style="color: #e74477">{{ event._name }}</h2>
+                      <h2 style="color: #e74477">{{ event._name }}
+                        <!--控制按钮-->
+                          <el-button v-show="same_user=='same'" type="primary" icon="el-icon-edit" size="mini"  style="margin-left: 40px;" circle></el-button>
+                          <el-button v-show="same_user=='same'" type="danger" icon="el-icon-delete" size="mini" style="margin-left: 10px;" circle></el-button>
+                      </h2>
                       <!--描述-->
                       <div style="margin-bottom: 20px;color: #474747;min-height: 120px">
                         {{ event.description }}
