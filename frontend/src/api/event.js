@@ -10,6 +10,8 @@ export function trendingEvents() {
     });
 }
 
+//查找类别
+
 //latest events
 export function latestEvents() {
     return request({

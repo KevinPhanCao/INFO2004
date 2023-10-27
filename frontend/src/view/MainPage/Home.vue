@@ -33,27 +33,27 @@
     <div class="body_block">
       <h2 class="body_block_title">{{$t('home.hotEvents')}}</h2>
       <el-carousel indicator-position="outside" >
-        <el-carousel-item v-for="item in 4"  class="TrendingEvents_container">
-          <div v-for="index in 4" class="TrendingEvents_item card">
+        <el-carousel-item v-for="events in trendingEvents"  class="TrendingEvents_container">
+          <div v-for="event in events" class="TrendingEvents_item card" @click="goEventDeatil(event.id)">
             <!--图片-->
             <div class="TrendingEvents_item_img">
               <img src="@/assets/images/event1.png">
             </div>
             <!--标题-->
-            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
+            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">{{event.name}}</div>
 
             <!--说明-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_text" >
-              Leave the crowds behind as you enter the Sydney Opera House, then settle back for an evening of opera’s most beautiful music, at the Opera Gala Concert. Make this your most glamorous New Year ever.
+              {{event.description}}
             </div>
             <!--日期-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_date">
               <i class="el-icon-date"></i>
-               &nbsp;31 DECEMBER 2023
+               &nbsp;{{event.startTime | formatDate}}
             </div>
             <!--地点-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_info">
-              <i class="el-icon-map-location"></i> <b>SYDNEY OPERA HOUSE</b>
+              <i class="el-icon-map-location"></i> <b>{{event.location}}</b>
             </div>
           </div>
         </el-carousel-item>
@@ -236,9 +236,11 @@ import comment from 'hbl-comment'
 
 import {trendingEvents} from  '@/api/event'
 import jwtDecode from "jwt-decode";
+import {formatDate} from "@/utils/formantDate";
 
 export default {
   mounted() {
+    /*推荐活动*/
     trendingEvents().then(res => {
       if (res.code == 0) {
         this.trendingEvents=res.data;
@@ -248,6 +250,8 @@ export default {
         console.log(res)
       }
     })
+    /*最新活动*/
+    /*先获取类，然后根据类查询*/
   },
   data() {
     return {
@@ -274,14 +278,25 @@ export default {
     },
 
     goFindEvents(){
-      console.log('1')
       this.$router.push({
         path: '/findEvents',
         query: {
           keywords: this.searchForm.event
         }
       })
+    },
+
+    goEventDeatil(eventID){
+      this.$router.push({
+        path: '/event',
+        query: {
+          eventID: eventID
+        }
+      })
     }
+  },
+  filters:{
+    formatDate
   }
 }
 </script>
@@ -424,6 +439,7 @@ export default {
   cursor: pointer;
 }
 .TrendingEvents_item_txt_text{
+  min-height: 80px;
   max-height:100px;
   overflow: hidden;
   cursor: pointer;

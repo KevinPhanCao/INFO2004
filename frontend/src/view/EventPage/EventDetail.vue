@@ -91,13 +91,11 @@ import i18n from "@/lang";
 import {getEvents} from "../../api/event";
 
 export default {
-  props:{
-    eventId:String
-  },
   mounted() {
-    getEvents(this.eventId){
+    console.log(this.$route.query.eventID)
+    /*getEvents(this.eventId){
 
-    }
+    }*/
   },
   components: {
     Statistics,
