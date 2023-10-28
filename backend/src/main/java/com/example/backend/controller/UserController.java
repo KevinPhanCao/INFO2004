@@ -71,10 +71,11 @@ public class UserController {
             User user = optionalUser.get();
             UserResponseV0 responseV0 = new UserResponseV0();
             BeanUtils.copyProperties(user,responseV0);
+            responseV0.setSexual(user.getSex());
             if(user.getOrganization()!=null) {
-                responseV0.setOrganizationName(user.getOrganization().getName());
-                responseV0.setOrganizationAddress(user.getOrganization().getAddress());
-                responseV0.setOrganizationPhone(user.getOrganization().getPhone());
+                responseV0.setOrg_name(user.getOrganization().getName());
+                responseV0.setOrg_address(user.getOrganization().getAddress());
+                responseV0.setOrg_phone(user.getOrganization().getPhone());
                 responseV0.setIndividual(true);
             }
             else
