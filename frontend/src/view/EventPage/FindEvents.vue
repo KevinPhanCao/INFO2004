@@ -113,6 +113,7 @@ import {toFindEvents} from "@/api/event";
 
 export default {
   mounted() {
+    /*如果传来了活动，那就查询活动*/
     this.eventForm.keywords=this.$route.query.keywords
     toFindEvents({
       "searchWords":this.eventForm.keywords

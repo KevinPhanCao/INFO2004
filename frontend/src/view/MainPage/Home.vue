@@ -66,7 +66,7 @@
     <!--最新活动-->
     <div class="body_block">
         <h2 class="body_block_title">{{$t('home.latestEvents')}}
-          <i class="el-icon-refresh"></i>
+          <i class="el-icon-refresh" @click="getLatestEvents"></i>
         </h2>
 
       <!--贴图页-->
@@ -77,75 +77,22 @@
         <!--内容页-->
         <div class="latest_events_context left">
           <el-collapse v-model="activeName" accordion>
-            <el-collapse-item title="音乐" name="1">
-              <div v-for="index in 3" class="latest_events_contexts_item">
+
+            <el-collapse-item v-for="(category,index) in categories" :key="index" :title="category | upperCase" name="1">
+              <div v-for="event in latestEvents[index]" class="latest_events_contexts_item">
                 <!--标题-->
-                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
+                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">{{event.name}}</div>
                 <!--说明-->
                 <div class="TrendingEvents_item_txt LatestEvents_item_txt_text" >
-                  Leave the crowds behind as you enter the Sydney Opera House, then settle back for an evening of opera’s most beautiful music, at the Opera Gala Concert. Make this your most glamorous New Year ever.
+                  {{event.description}}
                 </div>
                 <!--日期-->
                 <div class="TrendingEvents_item_txt TrendingEvents_item_txt_date">
-                  <i class="el-icon-date"></i> &nbsp;31 DECEMBER 2023
+                  <i class="el-icon-date"></i> &nbsp;{{event.startTime | formatDate}}
                 </div>
                 <!--地点-->
                 <div class="TrendingEvents_item_txt TrendingEvents_item_txt_info">
-                  <i class="el-icon-map-location"></i> &nbsp;<b>SYDNEY OPERA HOUSE</b>
-                </div>
-              </div>
-            </el-collapse-item>
-            <el-collapse-item title="美术" name="2">
-              <div v-for="index in 3" class="latest_events_contexts_item">
-                <!--标题-->
-                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
-                <!--说明-->
-                <div class="TrendingEvents_item_txt LatestEvents_item_txt_text" >
-                  Leave the crowds behind as you enter the Sydney Opera House, then settle back for an evening of opera’s most beautiful music, at the Opera Gala Concert. Make this your most glamorous New Year ever.
-                </div>
-                <!--日期-->
-                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_date">
-                  31 DECEMBER 2023
-                </div>
-                <!--地点-->
-                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_info">
-                  <b>SYDNEY OPERA HOUSE</b>
-                </div>
-              </div>
-            </el-collapse-item>
-            <el-collapse-item title="体育" name="3">
-              <div v-for="index in 3" class="latest_events_contexts_item">
-                <!--标题-->
-                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
-                <!--说明-->
-                <div class="TrendingEvents_item_txt LatestEvents_item_txt_text" >
-                  Leave the crowds behind as you enter the Sydney Opera House, then settle back for an evening of opera’s most beautiful music, at the Opera Gala Concert. Make this your most glamorous New Year ever.
-                </div>
-                <!--日期-->
-                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_date">
-                  31 DECEMBER 2023
-                </div>
-                <!--地点-->
-                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_info">
-                  <b>SYDNEY OPERA HOUSE</b>
-                </div>
-              </div>
-            </el-collapse-item>
-            <el-collapse-item title="教育" name="4">
-              <div v-for="index in 3" class="latest_events_contexts_item">
-                <!--标题-->
-                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
-                <!--说明-->
-                <div class="TrendingEvents_item_txt LatestEvents_item_txt_text" >
-                  Leave the crowds behind as you enter the Sydney Opera House, then settle back for an evening of opera’s most beautiful music, at the Opera Gala Concert. Make this your most glamorous New Year ever.
-                </div>
-                <!--日期-->
-                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_date">
-                  31 DECEMBER 2023
-                </div>
-                <!--地点-->
-                <div class="TrendingEvents_item_txt TrendingEvents_item_txt_info">
-                  <b>SYDNEY OPERA HOUSE</b>
+                  <i class="el-icon-map-location"></i> &nbsp;<b>{{event.location}}</b>
                 </div>
               </div>
             </el-collapse-item>
@@ -237,6 +184,8 @@ import comment from 'hbl-comment'
 import {trendingEvents} from  '@/api/event'
 import jwtDecode from "jwt-decode";
 import {formatDate} from "@/utils/formantDate";
+import {getEventCategory, latestEvents} from "@/api/event";
+import {upperCase} from "@/utils/formantDate";
 
 export default {
   mounted() {
@@ -251,9 +200,8 @@ export default {
       }
     })
 
-    /*先获取类，然后根据类查询*/
-
-    /*最新活动*/
+    /*获取最新活动*/
+    this.getLatestEvents()
   },
   data() {
     return {
@@ -266,12 +214,42 @@ export default {
       activeName: '1',
       /*推薦的内容*/
       trendingEvents:null,
+      /*类别*/
+      categories:'',
+      /*最新活动*/
+      latestEvents:'',
     }
   },
   components: {
     NavigationBar
   },
   methods: {
+    //获取最新活动的方法
+    getLatestEvents(){
+      /*先获取类，然后根据类查询*/
+      getEventCategory().then(res => {
+        if (res.code == 0) {
+          console.log(res.data)
+          this.categories=res.data;
+          //获取活动类别
+          latestEvents({
+            categorylsName:this.categories
+          }).then(res => {
+            if (res.code == 0) {
+              console.log(res.data)
+              this.latestEvents=res.data;
+            } else {
+              console.log('fail')
+              console.log(res)
+            }
+          })
+        } else {
+          console.log('fail')
+          console.log(res)
+        }
+      })
+    },
+
     //跳到通知页面
     goAnnouncement(page_name){
       this.$router.push({name:'announcement',params:{active_page: page_name}}).then(() => {
@@ -314,7 +292,8 @@ export default {
     }
   },
   filters:{
-    formatDate
+    formatDate,
+    upperCase
   }
 }
 </script>

@@ -11,11 +11,22 @@ export function trendingEvents() {
 }
 
 //查找类别
+export function getEventCategory() {
+    return request({
+        url: '/category',
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
+
 
 //latest events
-export function latestEvents() {
+export function latestEvents(data) {
     return request({
         url: '/event/latestEvents',
+        data,
+        method: 'post',
     }, function (error) {
         // 对请求错误做些什么
         console.log(error)

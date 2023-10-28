@@ -18,3 +18,7 @@ export function formatDateShowTime(date){
     }
     return date.toLocaleDateString('en-AU', options);
 }
+
+export function upperCase(str){
+    return str.toUpperCase();
+}
