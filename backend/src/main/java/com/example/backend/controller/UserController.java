@@ -102,6 +102,9 @@ public class UserController {
 
     }
 
+
+
+
     @GetMapping("/follow")
     public void follow(@Parameter(hidden = true) com.example.backend.security.user.User user,Long followedId){
         Optional<User> followedUser = userRepository.findById(followedId);
