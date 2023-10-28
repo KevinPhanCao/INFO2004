@@ -250,8 +250,10 @@ export default {
         console.log(res)
       }
     })
-    /*最新活动*/
+
     /*先获取类，然后根据类查询*/
+
+    /*最新活动*/
   },
   data() {
     return {

@@ -2,7 +2,7 @@
   <div class="eventDetail">
     <div class="header">
       <!--导航栏-->
-      <NavigationBar :show_full_func="show_full_func"></NavigationBar>
+      <NavigationBar :show_full_func="show_full_func" @change_login_status="change_login_status"></NavigationBar>
     </div>
     <div class="body">
       <Share v-show="!hideShare" @ToHideShare="ToHideShare"></Share>
@@ -45,12 +45,16 @@
                   <div style="color:gray; font-size: 0.8em;margin-bottom: 10px;margin-left: 5px">
                     {{$t('event.participateNum')}}：({{ event.nowNum }}/{{ event.maxNum }})
                   </div>
-                  <div>
+                  <div v-show="isLogin">
                     <!--参加活动-->
                     <el-button type="primary" class="participate" @click="joinEvent" v-show="!event.participated" style="margin-left: 0">{{$t('event.participate')}}</el-button>
                     <el-button type="info" class="participate" @click="cancelJoinEvent" v-show="event.participated" style="margin-left: 0">{{$t('event.participated')}}</el-button>
                     <!--el-button type="warning" icon="el-icon-star-off" circle></el-button-->
                     <el-button type="success" icon="el-icon-share" circle @click="ToShowShare"></el-button>
+                  </div>
+                  <div v-show="!isLogin">
+                    <!--参加活动-->
+                    <span style="font-size: 0.9em;margin-left: 4px;color: gray">登录以参加活动</span>
                   </div>
                 </div>
               </div>
@@ -93,9 +97,18 @@ import i18n from "@/lang";
 
 import {getEvents} from "@/api/event";
 import {findComments} from "@//api/comments";
+import {hasParticipated} from "@/api/event";
+import {join_event} from "@/api/event";
+import {not_join_event} from "@/api/event";
+import Cookies from "js-cookie";
 
 export default {
   mounted() {
+    /*判断用户是否已经登陆*/
+    this.isLogin = Cookies.get('userToken');
+    /* watch 如果登录了，判断用户是否参加*/
+
+
     /*得到活动信息*/
     this.event_id=this.$route.query.eventID
     getEvents({
@@ -134,6 +147,7 @@ export default {
       /*展示导航栏的内容*/
       show_full_func: true, //是否显示导航栏
       hideShare:true, //是否展示分享页
+      isLogin:false, //是否已登陆
       activeName:'event_info',
       event_id:'',
       event:{
@@ -249,6 +263,11 @@ export default {
         }
       })
     },
+    /*监听导航栏的登陆状态*/
+    change_login_status(){
+      this.isLogin=false
+    },
+
     /*确认参加活动*/
     joinEvent() {
       this.$confirm(i18n.t('event.confirmParticipationInThisEvent'), i18n.t('event.hint'), {
@@ -257,9 +276,20 @@ export default {
         type: 'warning'
       }).then(() => {
         if(this.$data.event.nowNum<this.$data.event.maxNum){
-          this.event.participated=true
-          this.$data.event.nowNum+=1
           //和后端交互
+          join_event({
+            eventId:this.event_id
+          }).then(res => {
+            if (res.code == 0) {
+              console.log(res)
+              this.event.participated=true
+              this.$data.event.nowNum+=1
+            } else {
+              console.log('fail')
+              console.log(res)
+            }
+          })
+          //提示参加成功
           this.$message({
             type: 'success',
             message: i18n.t('event.success')
@@ -282,8 +312,20 @@ export default {
         cancelButtonText: i18n.t('event.cancel'),
         type: 'warning'
       }).then(() => {
-        this.event.participated=false
-        this.$data.event.nowNum-=1
+        //和后端交互
+        not_join_event({
+          eventId:this.event_id
+        }).then(res => {
+          if (res.code == 0) {
+            console.log(res)
+            this.event.participated=false
+            this.$data.event.nowNum-=1
+          } else {
+            console.log('fail')
+            console.log(res)
+          }
+        })
+        //前端提示
         this.$message({
           type: 'success',
           message: i18n.t('event.cancelSuccessfully')
@@ -295,7 +337,29 @@ export default {
         });
       });
     }
-  }
+
+
+  },
+  watch: {
+    'isLogin'(newValue, oldValue) {
+      if (newValue) {
+        console.log('开始验证用户是否参加')
+        /*是否已参加活动*/
+        hasParticipated({
+          userId:this.$store.getters.getId,
+          eventId:this.event_id
+        }).then(res => {
+          if (res.code == 0) {
+            console.log(res.data)
+            this.event.participated=res.data
+          } else {
+            console.log('fail')
+            console.log(res)
+          }
+        })
+      }
+    },
+  },
 }
 </script>
 
