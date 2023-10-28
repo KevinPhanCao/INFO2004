@@ -1,10 +1,12 @@
 package com.example.backend.service.impl;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
 import com.example.backend.controller.model.event.EventSearchRequest;
+import com.example.backend.entity.EventCategory;
 import com.example.backend.entity.specification.EventSpecification;
 import com.example.backend.repository.CategoryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,8 +57,13 @@ public class EventServiceImpl implements EventService {
     * Latest Events on home page
     * */
     @Override
-    public List<List<Event>> findLatestEvents() {
-        List<Long> categoriesId = categoryRepository.findAllCategories();
+    public List<List<Event>> findLatestEvents(List<String> categorylsName) {
+        List<Long> categoriesId = new ArrayList<>();
+        for(String name: categorylsName){
+            List<EventCategory> byName = categoryRepository.findByName(name);
+            categoriesId.add(byName.get(0).getId());
+        }
+        categoriesId = categoryRepository.findAllCategories();
         return categoriesId.stream().map(eventRepository::findTop3ByCategoryOrderByStartTimeDesc).collect(Collectors.toList());
     }
 

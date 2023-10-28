@@ -229,8 +229,8 @@ public class EventController {
     * 返回每个类别，最新的3个活动
     * */
     @GetMapping("/latestEvents")
-    public List<List<EventResponseVO>> latestEvents(){
-        List<List<Event>> latestEvents = eventService.findLatestEvents();
+    public List<List<EventResponseVO>> latestEvents(List<String> categorylsName){
+        List<List<Event>> latestEvents = eventService.findLatestEvents(categorylsName);
 
         return latestEvents.stream()
                 .map(list ->
@@ -332,6 +332,9 @@ public class EventController {
         return res;
     }
 
+    /*
+    * 推荐一些event，找到那些用户关注的人或者组织发布的活动
+    * */
     @GetMapping("/recommend")
     public List<Event> recommendEvents(@Parameter(hidden = true) User user){
         return null;

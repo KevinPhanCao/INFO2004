@@ -22,7 +22,7 @@ public interface EventService {
 
     void deleteById(Long id);
 
-    List<List<Event>> findLatestEvents();
+    List<List<Event>> findLatestEvents(List<String> categorylsName);
 
     List<Event> search(EventSearchRequest searchRequest);
 

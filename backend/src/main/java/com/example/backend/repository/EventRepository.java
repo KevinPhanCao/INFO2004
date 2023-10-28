@@ -31,4 +31,6 @@ public interface EventRepository extends JpaRepository<Event, Long>, JpaSpecific
     // 分页查询并按参与人数排序
     @Query("SELECT e FROM Event e ORDER BY SIZE(e.participations) DESC")
     Page<Event> findAllByOrderByParticipationsSizeDesc(Pageable pageable);
+
+
 }
