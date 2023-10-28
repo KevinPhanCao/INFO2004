@@ -88,7 +88,7 @@ public class EventController {
     * 得到event信息,测试成功10月26日晚10点
     * */
     @GetMapping()
-    public EventResponseVO findEvent(@Parameter(hidden = true) User user,Long eventId){
+    public EventResponseVO findEvent(Long eventId){
         return eventRepository.findById(eventId)
                 .map(event -> {
                     EventResponseVO responseVO = new EventResponseVO();
@@ -108,7 +108,6 @@ public class EventController {
                         responseVO.setPublisherId(event.getUser().getOrganization().getId());
                     }
                     responseVO.setPublisherAvatar(event.getUser().getAvatar());
-                    responseVO.setParticipated(participationService.isParticipated(user.getUser().getId(),eventId));
 
                     return responseVO;
                 })
@@ -309,7 +308,7 @@ public class EventController {
     * 搜索event,，10月27日晚测试完成
     * */
     @PostMapping("/search")
-    public List<EventResponseVO> search(@Parameter(hidden = true) User user,@RequestBody EventSearchRequest eventSearchRequest){
+    public List<EventResponseVO> search(@RequestBody EventSearchRequest eventSearchRequest){
         List<Event> searchRes = eventService.search(eventSearchRequest);
         List<EventResponseVO> res = new ArrayList<>();
         for(Event event: searchRes){
@@ -328,7 +327,6 @@ public class EventController {
                 eventResponseVO.setPublisherId(event.getUser().getOrganization().getId());
             }
             eventResponseVO.setPublisherAvatar(event.getUser().getAvatar());
-            eventResponseVO.setParticipated(participationService.isParticipated(user.getUser().getId(),event.getId()));
             res.add(eventResponseVO);
         }
         return res;

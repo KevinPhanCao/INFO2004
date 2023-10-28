@@ -28,6 +28,5 @@ public class EventResponseVO {
     private String publisherName;
     private Long publisherId;
     private String publisherAvatar;
-    private boolean participated;
 
 }

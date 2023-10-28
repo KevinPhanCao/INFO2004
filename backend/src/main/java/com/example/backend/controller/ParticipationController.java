@@ -69,8 +69,10 @@ public class ParticipationController {
         participationRepository.deleteByUser_IdAndEvent_Id(user.getUser().getId(),eventId);
     }
 
-
-
+    @GetMapping("/is")
+    public boolean isParticipation(Long userId, Long eventId){
+        return participationService.isParticipated(userId,eventId);
+    }
 
 
 }
