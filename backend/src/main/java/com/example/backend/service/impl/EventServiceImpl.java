@@ -60,10 +60,10 @@ public class EventServiceImpl implements EventService {
     public List<List<Event>> findLatestEvents(List<String> categorylsName) {
         List<Long> categoriesId = new ArrayList<>();
         for(String name: categorylsName){
-            List<EventCategory> byName = categoryRepository.findByName(name);
-            categoriesId.add(byName.get(0).getId());
+            EventCategory category = categoryRepository.findByName(name);
+            categoriesId.add(category.getId());
         }
-        categoriesId = categoryRepository.findAllCategories();
+        System.out.println(categoriesId);
         return categoriesId.stream().map(eventRepository::findTop3ByCategoryOrderByStartTimeDesc).collect(Collectors.toList());
     }
 

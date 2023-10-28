@@ -11,6 +11,7 @@ import javax.validation.Valid;
 
 
 import com.example.backend.controller.model.event.EventSearchRequest;
+import com.example.backend.controller.model.event.LatestEvent;
 import com.example.backend.entity.EventCategory;
 import com.example.backend.exception.BackendException;
 import com.example.backend.exception.ErrorEnum;
@@ -228,9 +229,10 @@ public class EventController {
     /*
     * 返回每个类别，最新的3个活动
     * */
-    @GetMapping("/latestEvents")
-    public List<List<EventResponseVO>> latestEvents(List<String> categorylsName){
-        List<List<Event>> latestEvents = eventService.findLatestEvents(categorylsName);
+    @PostMapping("/latestEvents")
+    public List<List<EventResponseVO>> latestEvents(@RequestBody LatestEvent request){
+
+        List<List<Event>> latestEvents = eventService.findLatestEvents(request.getCategorylsName());
 
         return latestEvents.stream()
                 .map(list ->
