@@ -22,7 +22,7 @@
                   <!--日期-->
                   <div >
                     <i class="el-icon-date"></i>
-                    &nbsp;{{ event._time }}
+                    &nbsp;&nbsp;{{ event.startTime | formatDateShowTime}} 至 {{ event.endTime | formatDateShowTime}}
                   </div>
                   <!--地点-->
                   <div >
@@ -101,6 +101,7 @@ import {hasParticipated} from "@/api/event";
 import {join_event} from "@/api/event";
 import {not_join_event} from "@/api/event";
 import Cookies from "js-cookie";
+import {formatDateShowTime} from "@/utils/formantDate";
 
 export default {
   mounted() {
@@ -108,14 +109,23 @@ export default {
     this.isLogin = Cookies.get('userToken');
     /* watch 如果登录了，判断用户是否参加*/
 
-
-    /*得到活动信息*/
+    /*得到活动id*/
     this.event_id=this.$route.query.eventID
+    /*得到活动信息*/
     getEvents({
       eventId:this.event_id
     }).then(res => {
       if (res.code == 0) {
-        console.log(res.data)
+        this.event._name=res.data.name
+        this.event.startTime=res.data.startTime
+        this.event.endTime=res.data.endTime
+        this.event._location=res.data.location
+        //TODO
+        this.event.publisher_avatar='https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png',
+        this.event.publisher_name=res.data.publisherName
+        this.event.publisher_id=res.data.publisherId
+        this.event.nowNum=res.data.numParticipation
+        this.event.maxNum=res.data.allowedSize
       } else {
         console.log('fail')
         console.log(res)
@@ -151,16 +161,16 @@ export default {
       activeName:'event_info',
       event_id:'',
       event:{
-        _id:'123',
-        _name:'The Opera Gala Concert',
-        _time:'31 DECEMBER 2023',
-        _location:'SYDNEY OPERA HOUSE',
-        publisher_avatar:'https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png',
-        publisher_name:'User name',
-        publisher_id:'223',
+        _name:'',
+        startTime:'',
+        endTime:'',
+        _location:'',
+        publisher_avatar:'',
+        publisher_name:'',
+        publisher_id:'',
         participated:false, //是否参加了
-        nowNum:100, //现在的人数
-        maxNum:500, //最多有多少人
+        nowNum:'', //现在的人数
+        maxNum:'', //最多有多少人
       },
       statistics:{
         age: {
@@ -360,6 +370,9 @@ export default {
       }
     },
   },
+  filters:{
+    formatDateShowTime
+  }
 }
 </script>
 
