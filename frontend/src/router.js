@@ -82,5 +82,9 @@ export default new Router({
             path: '/activity',
             component: () => import('@/view/ActivityPage/Activity.vue')
         },
+        {
+            path: '/avatarFunction',
+            component: () => import('@/view/AvatarUploadPage.vue')
+        },
     ]
 })
