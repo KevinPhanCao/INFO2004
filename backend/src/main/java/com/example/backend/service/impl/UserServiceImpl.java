@@ -73,7 +73,7 @@ public class UserServiceImpl implements UserService {
     }
     private String saveFileToStorage(MultipartFile file, Long userId) throws IOException {
         // Define the base directory.
-        String baseDir = "AvatarUploads";
+        String baseDir = "backend/src/main/resources/public/AvatarUploads";
 
         // Create the directory if it doesn't exist
         Path dirPath = Paths.get(baseDir);
@@ -92,7 +92,7 @@ public class UserServiceImpl implements UserService {
         Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
 
         // Return the path or URL. Here we return the relative path, but with forward slashes.
-        return "/" + filePath.toString().replace("\\", "/");
+        return "http://localhost:8080/AvatarUploads/" + newFileName;
     }
 
 

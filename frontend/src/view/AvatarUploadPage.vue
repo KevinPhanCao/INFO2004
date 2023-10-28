@@ -14,7 +14,7 @@ export default {
   data() {
     return {
       avatar: '',
-      baseUrl: 'http://localhost:8080'
+      //baseUrl: 'http://localhost:8080'
     };
   },
   props: {
@@ -33,7 +33,7 @@ export default {
       getUserAvatar(this.userId).then(res => {
         if (res && typeof res === 'string') {
           // Add the base URL to the fetched avatar path
-          this.avatar = this.baseUrl + res;
+          this.avatar =  res;
           console.log("Avatar fetched: " + this.avatar);
         } else {
           console.log("Failed to fetch avatar.");

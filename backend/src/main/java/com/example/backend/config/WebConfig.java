@@ -10,6 +10,6 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         registry.addResourceHandler("/AvatarUploads/**")
-                .addResourceLocations("file:AvatarUploads/");
+                .addResourceLocations("file:backend/src/main/resources/public/AvatarUploads/");
     }
 }
