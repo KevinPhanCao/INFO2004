@@ -50,7 +50,7 @@ export default {
       if (!avatarFile) return;
 
       uploadUserAvatar(this.userId, avatarFile).then(res => {
-        if (res.status === 200) {
+        if (res.status === 0) {
           console.log(res);
           console.log("Avatar uploaded successfully.");
         } else {

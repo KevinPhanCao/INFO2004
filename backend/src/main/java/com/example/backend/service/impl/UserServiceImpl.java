@@ -92,7 +92,7 @@ public class UserServiceImpl implements UserService {
         Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
 
         // Return the path or URL. Here we return the relative path, but with forward slashes.
-        return filePath.toString().replace("\\", "/");
+        return "/" + filePath.toString().replace("\\", "/");
     }
 
 
