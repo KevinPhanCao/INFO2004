@@ -18,42 +18,37 @@
 
         <!--form info-->
         <div class="profile-field">
-          <el-row>
-            <el-col :span="6">
-              <el-form  :model="profileForm" ref="profileFormRef" :rules="profileForm_rules" >
+          <el-form  :model="profileForm" ref="profileFormRef" :rules="profileForm_rules" >
+            <!--First Name-->
+            <el-form-item :label="$t('profile.firstName')" prop="firstName" :error="errorMsg.firstNameErrMsg">
+              <el-input :placeholder="$t('profile.firstName')" type="text" v-model="profileForm.firstName"></el-input>
+            </el-form-item>
 
-                <!--First Name-->
-                <el-form-item :label="$t('profile.firstName')" prop="firstName" :error="errorMsg.firstNameErrMsg">
-                  <el-input :placeholder="$t('profile.firstName')" type="text" v-model="profileForm.firstName"></el-input>
-                </el-form-item>
+            <!--last Name-->
+            <el-form-item :label="$t('profile.lastName')" prop="lastName" :error="errorMsg.lastNameErrMsg">
+              <el-input :placeholder="$t('profile.lastName')" v-model="profileForm.lastName"></el-input>
+            </el-form-item>
 
-                <!--last Name-->
-                <el-form-item :label="$t('profile.lastName')" prop="lastName" :error="errorMsg.lastNameErrMsg">
-                  <el-input :placeholder="$t('profile.lastName')" v-model="profileForm.lastName"></el-input>
-                </el-form-item>
+            <!--email-->
+            <el-form-item :label="$t('profile.email')" prop="email" :error="errorMsg.emailErrMsg">
+              <el-input :placeholder="$t('profile.email')" v-model="profileForm.email"></el-input>
+            </el-form-item>
 
-                <!--email-->
-                <el-form-item :label="$t('profile.email')" prop="email" :error="errorMsg.emailErrMsg">
-                  <el-input :placeholder="$t('profile.email')" v-model="profileForm.email"></el-input>
-                </el-form-item>
+            <!--address-->
+            <el-form-item :label="$t('profile.address')" prop="address" :error="errorMsg.addressErrMsg">
+              <el-input :placeholder="$t('profile.address')" v-model="profileForm.address"></el-input>
+            </el-form-item>
 
-                <!--address-->
-                <el-form-item :label="$t('profile.address')" prop="address" :error="errorMsg.addressErrMsg">
-                  <el-input :placeholder="$t('profile.address')" v-model="profileForm.address"></el-input>
-                </el-form-item>
+            <!--contact number-->
+            <el-form-item :label="$t('profile.contactNumber')" prop="contactNumber" :error="errorMsg.contactNumberErrMsg">
+              <el-input :placeholder="$t('profile.contactNumber')" v-model="profileForm.contactNumber"></el-input>
+            </el-form-item>
+          </el-form>
 
-                <!--contact number-->
-                <el-form-item :label="$t('profile.contactNumber')" prop="contactNumber" :error="errorMsg.contactNumberErrMsg">
-                  <el-input :placeholder="$t('profile.contactNumber')" v-model="profileForm.contactNumber"></el-input>
-                </el-form-item>
-              </el-form>
-
-              <div class=buttons>
-                <el-button class="cancel-button" :label="$t('profile.cancel')" prop="cancel">{{$t('Cancel')}}</el-button>
-                <el-button class="save-button" :label="$t('profile.save')" prop="save" type="submit" @click="onSubmit">{{$t('Save')}}</el-button>
-              </div>
-            </el-col>
-          </el-row>
+          <div class=buttons>
+            <el-button class="cancel-button" :label="$t('profile.cancel')" prop="cancel">{{$t('profile.cancel')}}</el-button>
+            <el-button class="save-button" :label="$t('profile.save')" prop="save" type="submit" @click="onSubmit">{{$t('profile.save')}}</el-button>
+          </div>
         </div>
       </div>
     </div>
@@ -175,7 +170,7 @@ export default {
   z-index: 2;
   overflow: hidden;
   margin-top: 70px;
-  margin-left: 55%;
+  margin-left: 69%;
 }
 
 .content{
@@ -192,10 +187,9 @@ export default {
   width: 20%;
 }
 .content .profile-field{
-  margin-left:350px;
-  padding: 10px;
+  margin-left: 150px;
   font-size: 30px;
-  width: 100%;
+  width: 60%;
   height: 100%;
   font-weight: bold;
 }
@@ -204,7 +198,7 @@ export default {
 .content .profile-field .buttons{
   width: 100px;
   display: flex;
-  gap: 150px;
+  gap: 590px;
 
 }
 
@@ -218,5 +212,4 @@ export default {
   color:#fe7107;
   border-color:#fe7107;
 }
-
 </style>

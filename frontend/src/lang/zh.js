@@ -10,8 +10,26 @@ export default {
         publishEvents:'发布活动'
     },
 
+    notification: {
+        Profile: '輪廓',
+        Activity: '活動',
+        Notification: '通知',
+        Message: '訊息',
+    },
+
     feedback:{
-        organizationName: 'Organization',
+        organizationVerification: '組織驗證',
+        feedback: '反饋',
+        publishActivity: '發佈活動',
+        organizationName: '組織名稱',
+        email: '電子郵件',
+        officeAddress: '辦公位址',
+        officeNumber: '辦公室號碼',
+        submit: '提交',
+        problem: '你有什麼樣的問題?',
+        review: '描述您的反饋',
+
+
     },
 
     profile:{
@@ -27,10 +45,10 @@ export default {
         lastNameInfo: '姓氏',
         save: '救',
         cancel: '取消',
-        Notification: '通知',
-        Edit: '編輯',
-        Activity: '活動',
-        Chat: '聊天',
+        notification: '通知',
+        edit: '編輯',
+        activity: '活動',
+        chat: '聊天',
     },
 
     login:{

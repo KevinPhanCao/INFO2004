@@ -11,19 +11,11 @@ import { ref } from 'vue';
 import { getUserAvatar, uploadUserAvatar } from '@/api/userAPI';
 
 export default {
-  data() {
+  data(){
     return {
-      avatar: '',
-      //baseUrl: 'http://localhost:8080'
-    };
-  },
-  props: {
-    userId: {
-      type: Number,
-      default: function() {
-        return parseInt(this.$route.params.userId);
-      }
-    }
+      userId : 1,
+      avatar : ''
+        }
   },
   mounted() {
     this.fetchAvatar();

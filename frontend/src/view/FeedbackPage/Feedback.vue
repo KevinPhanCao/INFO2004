@@ -8,77 +8,77 @@
       <div class="form">
         <!--Organization Verification-->
         <el-tabs type="border-card">
-          <el-tab-pane label="Organization Verification">
-
-            <div class="input-wrapper">{{$t('Organization Name')}}
-              <p class="link" :label="$t('feedback.organizationName')" prop="organizationName">
-                <el-input :placeholder="$t('profile.organizationName')" type="text" v-model="feedbackForm.organizationName"
-                          autocomplete="off"></el-input></p>
-            </div>
-            <div class="input-wrapper" >
-              <p class="link">Email</p>
-              <input type="email" name="email"  autocomplete="off" class="input-field" style="width: 800px ; height: 30px">
-            </div>
-            <div class="input-wrapper" >
-              <p class="link">Office Address</p>
-              <input name="address"  autocomplete="off" class="input-field" style="width: 800px ; height: 30px">
-            </div>
-            <div class="input-wrapper" >
-              <p class="link">Office Number</p>
-              <input type="text" name="number" autocomplete="off" class="input-field" style="width: 800px ; height: 30px">
-            </div>
-            <div class ="bottom-form">
-              <div class="file">
-                <el-upload class="el-icon-upload"></el-upload>
-              </div>
-
-              <div class = "ui-button">
-                <el-button type="submit" round>Submit</el-button>
-              </div>
-            </div>
+          <el-tab-pane :label="$t('feedback.organizationVerification')">
+            <el-form class="input-wrapper">
+              <el-form-item :label="$t('feedback.organizationName')" prop="organizationName">
+                <el-input type="text" v-model="feedbackForm.organizationName"
+                          autocomplete="off"></el-input>
+              </el-form-item>
+              <el-form-item :label="$t('feedback.email')" prop="email">
+                <el-input type="text" v-model="feedbackForm.email"
+                          autocomplete="off"></el-input>
+              </el-form-item>
+              <el-form-item :label="$t('feedback.officeAddress')" prop="officeAddress">
+                <el-input type="text" v-model="feedbackForm.officeAddress"
+                          autocomplete="off"></el-input>
+              </el-form-item>
+              <el-form-item :label="$t('feedback.officeNumber')" prop="officeNumber">
+                <el-input type="text" v-model="feedbackForm.officeNumber"
+                          autocomplete="off"></el-input>
+              </el-form-item>
+              <el-form-item class ="bottom-form">
+                <el-form-item class="file">
+                  <el-upload class="el-icon-upload"></el-upload>
+                  <el-button @click="goSubmit('feedbackForm')" round>{{$t('feedback.submit')}}</el-button>
+                </el-form-item>
+              </el-form-item>
+            </el-form>
           </el-tab-pane>
 
           <!--Feedback section-->
-          <el-tab-pane label="Feedback">
-            <div class="input-wrapper">
-              <p class="link"> What kind of problem you have?</p>
-              <input type="text" name="name" autocomplete="off" class="input-field" style="width: 800px ; height: 30px">
-            </div>
+          <el-tab-pane :label="$t('feedback.feedback')">
+            <el-form class="input-wrapper">
+              <el-form-item :label="$t('feedback.problem')" prop="problem">
+                <el-input type="text"  v-model="feedbackForm.officeFeedback"
+                          autocomplete="off"></el-input>
+              </el-form-item>
 
-            <div class="input-wrapper" >
-              <p class="link">Describe your feedback</p>
-              <input type="text" name="email"  autocomplete="off" class="input-field" style="width: 800px ; height: 100px">
-            </div>
-            <div class ="bottom-form">
-              <div class = "ui-button">
-                <el-button type="submit" round>Submit</el-button>
-              </div>
-            </div>
+              <el-form-item hieght = "300px" :label="$t('feedback.review')" prop="review">
+                <el-input type="text" v-model="feedbackForm.review"
+                          autocomplete="off"></el-input>
+              </el-form-item>
+
+              <el-form-item>
+                <el-button @click="goSubmit('feedbackForm')" round>{{$t('feedback.submit')}}</el-button>
+              </el-form-item>
+            </el-form>
           </el-tab-pane>
-          <el-tab-pane label="Publish Activity">
-            <div class="input-wrapper">
-              <p class="link">Organization name</p>
-              <input type="text" name="name" autocomplete="off" class="input-field" style="width: 800px ; height: 30px">
-            </div>
-            <div class="input-wrapper" >
-              <p class="link">Office Address</p>
-              <input name="address"  autocomplete="off" class="input-field" style="width: 800px ; height: 30px">
-            </div>
-            <div class="input-wrapper" >
-              <p class="link">Office Number</p>
-              <input type="text" name="number" autocomplete="off" class="input-field" style="width: 800px ; height: 30px">
-            </div>
 
-            <!--upload/submit-->
-            <div class ="bottom-form">
-              <div class="file">
-                <el-upload class="el-icon-upload"></el-upload>
-              </div>
+          <!--Publish Activity-->
+          <el-tab-pane :label="$t('feedback.publishActivity')">
+            <el-form class="input-wrapper">
+              <el-form-item :label="$t('feedback.organizationName')" prop="organizationName">
+                <el-input type="text" v-model="feedbackForm.organizationName"
+                          autocomplete="off"></el-input>
+              </el-form-item>
 
-              <div class = "ui-button">
-                <el-button type="submit" round>Submit</el-button>
-              </div>
-            </div>
+              <el-form-item :label="$t('feedback.officeAddress')" prop="officeAddress">
+                <el-input type="text" v-model="feedbackForm.officeAddress"
+                          autocomplete="off"></el-input>
+              </el-form-item>
+
+              <el-form-item :label="$t('feedback.officeNumber')" prop="officeNumber">
+                <el-input type="text" v-model="feedbackForm.officeNumber"
+                          autocomplete="off"></el-input>
+              </el-form-item>
+
+              <el-form-item class ="bottom-form">
+                <el-form-item class="file">
+                  <el-upload class="el-icon-upload"></el-upload>
+                  <el-button @click="goSubmit('feedbackForm')" round>{{$t('feedback.submit')}}</el-button>
+                </el-form-item>
+              </el-form-item>
+            </el-form>
           </el-tab-pane>
         </el-tabs>
       </div>
@@ -98,7 +98,11 @@ export default {
   data() {
     return {
       feedbackForm:{
-        organizationName: 'Organization Name'
+        organizationName: '',
+        officeNumber: '',
+        officeAddress: '',
+        officeReview: '',
+        officeFeedback:'',
 
       },
       labelPosition: 'right',
@@ -173,6 +177,7 @@ export default {
     font-size: large;
     margin: 0 auto;
     flex: 1;
+    gap: 100px;
   }
 
   .ui-button {
