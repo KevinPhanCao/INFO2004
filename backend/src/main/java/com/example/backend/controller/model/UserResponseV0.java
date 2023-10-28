@@ -11,5 +11,8 @@ public class UserResponseV0 {
     private String lastName;
     private String avatar;
     private String organizationName;
-    private String roleName;
+    private String organizationAddress;
+    private String organizationPhone;
+    private int sex;
+    private boolean individual;
 }

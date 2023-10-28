@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDate;
+import java.time.Period;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,4 +39,24 @@ public class analyzeController {
 
     }
 
+    /*
+    * 获取年龄区间
+    * */
+    @GetMapping("/ageRatio")
+    public int[] getAgeRatio(Long eventId){
+        List<Participation> participations = participationRepository.findAllByEvent_Id(eventId);
+        int[] res = new int[4];
+        for(Participation participation: participations){
+            int age = Period.between(participation.getUser().getBirth().toLocalDate(), LocalDate.now()).getYears();
+            if(age>=10 && age<20)
+                res[0]++;
+            else if(age>=20 && age<30)
+                res[1]++;
+            else if(age>=30 && age<50)
+                res[2]++;
+            else
+                res[3]++;
+        }
+        return res;
+    }
 }
