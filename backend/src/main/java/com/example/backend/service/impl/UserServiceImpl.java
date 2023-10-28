@@ -73,7 +73,7 @@ public class UserServiceImpl implements UserService {
     }
     private String saveFileToStorage(MultipartFile file, Long userId) throws IOException {
         // Define the base directory.
-        String baseDir = "uploads";
+        String baseDir = "AvatarUploads";
 
         // Create the directory if it doesn't exist
         Path dirPath = Paths.get(baseDir);

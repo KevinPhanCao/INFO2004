@@ -22,6 +22,9 @@ import com.example.backend.service.RoleService;
 import com.example.backend.service.UserService;
 import org.springframework.web.multipart.MultipartFile;
 
+
+import java.io.IOException;
+
 import java.util.Optional;
 
 @RestController
@@ -125,6 +128,15 @@ public class UserController {
             return ResponseEntity.ok().build();
         } catch (Exception e) {
             throw new RuntimeException(e);
+        }
+    }
+    @GetMapping("/{userId}/avatar")
+    public ResponseEntity<String> getUserAvatar(@PathVariable("userId") Long userId) {
+        Optional<User> optionalUser = userService.findById(userId);
+        if (optionalUser.isPresent()) {
+            return ResponseEntity.ok(optionalUser.get().getAvatar());
+        } else {
+            return ResponseEntity.notFound().build();
         }
     }
 }
