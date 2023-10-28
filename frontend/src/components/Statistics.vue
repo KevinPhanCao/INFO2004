@@ -29,43 +29,7 @@ use([
 
 export default {
   mounted() {
-    if (this.statistics_data.type=="pie"){
-      this.option = {
-        title: {
-          text: this.statistics_data.name,
-          left: 'left',
-        },
-        tooltip: {
-          trigger: 'item',
-          formatter: '{a} <br/>{b} : {c} ({d}%)',
-        },
-        series: [
-          this.statistics_data
-        ],
-      };
-    }
-    if (this.statistics_data.type=="bar"){
-      this.option = {
-        title: {
-          text: this.statistics_data.name,
-          left: 'left',
-        },
-        tooltip: {
-          trigger: 'item',
-          formatter: '{a} <br/>{b} : {c} ({d}%)',
-        },
-        xAxis: {
-          data: this.statistics_data.xAxis
-        },
-        yAxis: {},
-        series: [
-          {
-            data: this.statistics_data.data,
-            type: this.statistics_data.type,
-            stack: 'x',
-          },]
-      };
-    }
+    this.generateChart()
   },
   components: {
     VChart,
@@ -74,7 +38,51 @@ export default {
     statistics_data:Object
   },data(){
     return {
-      option:Object()
+      option:Object(),
+    }
+  },methods:{
+    generateChart(){
+      if (this.statistics_data.type=="pie"){
+        this.option = {
+          title: {
+            text: this.statistics_data.name,
+            left: 'left',
+          },
+          tooltip: {
+            trigger: 'item',
+            formatter: '{a} <br/>{b} : {c} ({d}%)',
+          },
+          series: [
+            this.statistics_data
+          ],
+        };
+      }
+      if (this.statistics_data.type=="bar"){
+        this.option = {
+          title: {
+            text: this.statistics_data.name,
+            left: 'left',
+          },
+          tooltip: {
+            trigger: 'item',
+            formatter: '{a} <br/>{b} : {c} ({d}%)',
+          },
+          xAxis: {
+            data: this.statistics_data.xAxis
+          },
+          yAxis: {},
+          series: [
+            {
+              data: this.statistics_data.data,
+              type: this.statistics_data.type,
+              stack: 'x',
+            },]
+        };
+      }
+    }
+  },watch:{
+    'statistics_data.data'(newValue, oldValue){
+      deep:true, this.generateChart()
     }
   }
 

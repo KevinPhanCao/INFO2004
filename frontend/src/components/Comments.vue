@@ -1,5 +1,8 @@
 <template>
   <div class="comment">
+    <div v-show="messages.length==0">
+      还没有人评论~
+    </div>
     <div v-for="msg in messages">
       <!--头像-->
       <div class="left">

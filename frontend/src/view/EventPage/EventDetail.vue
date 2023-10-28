@@ -72,7 +72,7 @@
 
               <!--性别比例-->
               <div class="sexual  left">
-                <Statistics class="statistic_sexual" :statistics_data="this.statistics.sexual"></Statistics>
+                <Statistics class="statistic_sexual" :statistics_data="this.statistics.sexual" ></Statistics>
               </div>
             </div>
           </el-tab-pane>
@@ -102,6 +102,7 @@ import {join_event} from "@/api/event";
 import {not_join_event} from "@/api/event";
 import Cookies from "js-cookie";
 import {formatDateShowTime} from "@/utils/formantDate";
+import {sexualDistribution,ageDistribution} from "@/api/statistics";
 
 export default {
   mounted() {
@@ -111,6 +112,7 @@ export default {
 
     /*得到活动id*/
     this.event_id=this.$route.query.eventID
+
     /*得到活动信息*/
     getEvents({
       eventId:this.event_id
@@ -131,6 +133,13 @@ export default {
         console.log(res)
       }
     })
+
+    /*得到统计信息*/
+    this.getStatistics()
+    //年龄
+
+    //性别
+
 
     /*得到评论信息*/
     findComments({
@@ -193,13 +202,7 @@ export default {
         ],
           radius: '55%',
           center: ['40%', '40%'],
-          data: [
-          {value: 335, name: 'Direct'},
-          {value: 310, name: 'Email'},
-          {value: 234, name: 'Ad Networks'},
-          {value: 135, name: 'Video Ads'},
-          {value: 1548, name: 'Search Engines'},
-        ],
+          data: [],
           emphasis: {
           itemStyle: {
             shadowBlur: 10,
@@ -211,27 +214,8 @@ export default {
         sexual:{
             name:i18n.t('event.sexualDistribution'),
             type:"bar",
-            xAxis:['a','b'],
-            data:[{
-              value: 1,
-              // 设置单个柱子的样式
-              itemStyle: {
-                color: '#ff4760',
-                shadowColor: '#ff4760',
-                borderType: 'dashed',
-                opacity: 0.5
-              }
-            },{
-              value: 2,
-              // 设置单个柱子的样式
-              itemStyle: {
-                color: '#1b2da7',
-                shadowColor: '#1b2da7',
-                borderType: 'dashed',
-                opacity: 0.5
-              }
-            }],
-
+            xAxis:[],
+            data:[],
           }
         },
       messages:[],
@@ -264,6 +248,56 @@ export default {
     ToShowShare() {
       this.hideShare = false
     },
+
+    //更新数据统计信息
+    getStatistics(){
+      ageDistribution({
+        eventId:this.event_id
+      }).then(res => {
+        if (res.code == 0) {
+          this.statistics.age.data= [
+              //TODO
+            {value: 335, name: '10~20'},
+            {value: 310, name: '20~30'},
+            {value: 234, name: '30~50'},
+            {value: 135, name: '50以上'},
+          ]
+        } else {
+          console.log('fail')
+          console.log(res)
+        }
+      })
+      sexualDistribution({
+        eventId:this.event_id
+      }).then(res => {
+        if (res.code == 0) {
+          this.statistics.sexual.xAxis=['男','女']
+          this.statistics.sexual.data=[
+            {
+              value: res.data[1],
+              // 设置单个柱子的样式
+              itemStyle: {
+                color: '#ff4760',
+                shadowColor: '#ff4760',
+                borderType: 'dashed',
+                opacity: 0.5
+              }
+            },{
+              value: res.data[0],
+              // 设置单个柱子的样式
+              itemStyle: {
+                color: '#1b2da7',
+                shadowColor: '#1b2da7',
+                borderType: 'dashed',
+                opacity: 0.5
+              }
+            }]
+        } else {
+          console.log('fail')
+          console.log(res)
+        }
+      })
+    },
     /*去访问个人页面*/
     goInformation(user_id){
       this.$router.push({
@@ -294,6 +328,7 @@ export default {
               console.log(res)
               this.event.participated=true
               this.$data.event.nowNum+=1
+              this.getStatistics()
             } else {
               console.log('fail')
               console.log(res)
@@ -330,6 +365,7 @@ export default {
             console.log(res)
             this.event.participated=false
             this.$data.event.nowNum-=1
+            this.getStatistics()
           } else {
             console.log('fail')
             console.log(res)
