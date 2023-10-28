@@ -64,7 +64,8 @@
             </div>
           </el-tab-pane>
           <el-tab-pane :label="$t('event.statistics')" name="statistics" >
-            <div class="statistics_container">
+            <div class="empty_notification" v-if="event.nowNum==0">还没有人参加活动哦~</div>
+            <div class="statistics_container" v-if="event.nowNum!=0">
               <!--年龄分布-->
               <div class="age left">
                 <Statistics class="statistic_age" :statistics_data="this.statistics.age"></Statistics>
@@ -78,7 +79,10 @@
           </el-tab-pane>
           <!--评论-->
           <el-tab-pane :label="$t('event.comments')" name="comments">
-            <div style="margin-left: 20px;margin-top: 50px">
+            <div class="empty_notification" v-show="this.messages.length<=0">
+              还没有人评论哦~
+            </div>
+            <div style="margin-left: 20px;margin-top: 50px" v-show="this.messages.length>=1">
               <Comments :messages="this.messages" :eventID="this.event_id" ></Comments>
             </div>
           </el-tab-pane>
@@ -257,10 +261,10 @@ export default {
         if (res.code == 0) {
           this.statistics.age.data= [
               //TODO
-            {value: 335, name: '10~20'},
-            {value: 310, name: '20~30'},
-            {value: 234, name: '30~50'},
-            {value: 135, name: '50以上'},
+            {value: res.data[0], name: '10~20'},
+            {value: res.data[1], name: '20~30'},
+            {value: res.data[2], name: '30~50'},
+            {value: res.data[3], name: '50以上'},
           ]
         } else {
           console.log('fail')
@@ -423,6 +427,14 @@ export default {
   background-color: white;
 }
 
+.empty_notification{
+  height: 100px;
+  color: #525252;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
 .eventDetail{
   width: 100%;
   padding-bottom: 100px;
