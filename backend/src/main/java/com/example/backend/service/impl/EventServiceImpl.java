@@ -6,9 +6,9 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import com.example.backend.controller.model.event.EventSearchRequest;
-import com.example.backend.entity.EventCategory;
+import com.example.backend.entity.*;
 import com.example.backend.entity.specification.EventSpecification;
-import com.example.backend.repository.CategoryRepository;
+import com.example.backend.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
@@ -16,8 +16,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
-import com.example.backend.entity.Event;
-import com.example.backend.repository.EventRepository;
 import com.example.backend.service.EventService;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -31,6 +29,9 @@ public class EventServiceImpl implements EventService {
 
     @Autowired
     private CategoryRepository categoryRepository;
+
+    @Autowired
+    private FollowRepository followRepository;
 
     public Page<Event> findAll(Event example, Pageable pageable) {
         return eventRepository.findAll(Example.of(example), pageable);
@@ -114,5 +115,20 @@ public class EventServiceImpl implements EventService {
         }
         String pictureUrl = saveFileToStorage(file, eventId.toString());
         return pictureUrl;
+    }
+
+    @Override
+    public List<Event> recommendEvents(Long userId) {
+        List<Follow> follows = followRepository.findAllByFollower_Id(userId);
+        List<Long> publishersId = new ArrayList<>();
+        List<Event> res = new ArrayList<>();
+        for(Follow follow:follows){
+            publishersId.add(follow.getFollowed().getId());
+        }
+        for(Long publisherId: publishersId){
+            List<Event> allByUser_id = eventRepository.findAllByUser_Id(publisherId);
+            res.addAll(allByUser_id);
+        }
+        return res;
     }
 }

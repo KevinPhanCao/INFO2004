@@ -29,4 +29,5 @@ public interface EventService {
     Page<Event> findAllByOrderByParticipationsSizeDesc(Pageable pageable);
     String setRichTxt(String richTxt);
     String uploadPicture(Long eventId, MultipartFile file) throws Exception;
+    List<Event> recommendEvents(Long userId);
 }

@@ -30,8 +30,9 @@ export default {
   methods: {
     fetchAvatar() {
       getUserAvatar(this.userId).then(res => {
-        if (res.status === 200) {
-          this.avatar = res.data;
+        if (res && typeof res === 'string') {
+          this.avatar = res;
+          console.log("Avatar fetched: " + res);
         } else {
           console.log("Failed to fetch avatar.");
         }
@@ -49,10 +50,12 @@ export default {
       if (!avatarFile) return;
 
       uploadUserAvatar(this.userId, avatarFile).then(res => {
-        if (res.status === 200) {
+        if (res.status === 0) {
+          console.log(res);
           console.log("Avatar uploaded successfully.");
         } else {
           console.log("Failed to upload avatar.");
+          console.log(res);
         }
       }).catch(err => {
         console.log(err);
