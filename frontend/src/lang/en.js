@@ -9,6 +9,29 @@ export default {
         myEvents:'My Events',
         publishEvents:'Publish Events'
     },
+
+    notification: {
+        Profile: 'Profile',
+        Activity: 'Activity',
+        Notification: 'Notification',
+        Message: 'Message',
+    },
+
+    feedback:{
+        organizationVerification: 'Organization Verification',
+        feedback: 'Feedback',
+        publishActivity: 'Publish Activity',
+        organizationName: 'Organization Name',
+        email: 'Email',
+        officeAddress: 'Office Address',
+        officeNumber: 'Office Number',
+        submit: 'Submit',
+        problem: 'What kind of problem you have?',
+        review: 'Describe your feedback',
+
+
+    },
+
     profile:{
         firstName: 'First Name',
         lastName: 'Last Name',
@@ -26,7 +49,8 @@ export default {
         edit: 'Edit',
         activity: 'Activity',
         chat: 'Chat',
-
+        text: 'Edit Profiles',
+        invalidEmail:'Email is invalid',
         requireFirstName: 'First Name is required',
         requireLastName: 'Last Name is required',
         requireEmail: 'Email is required',

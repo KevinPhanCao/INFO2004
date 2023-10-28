@@ -3,23 +3,24 @@
     <el-header>
       <NavigationBar :show_full_func="show_full_func"></NavigationBar>
     </el-header>
+
     <el-container>
       <el-aside width="200px">
         <el-menu default-active="0" class="el-menu-demo" mode="vertical">
           <el-menu-item class="title" index="1" :label="$t('profile.edit')" prop="Edit">
-            <a class="el-icon-edit" href="#" @click="changePage('editProfile')">{{$t('Edit')}}</a>
+            <a class="el-icon-edit" href="#" @click="changePage('editProfile')">{{$t('profile.edit')}}</a>
           </el-menu-item>
 
           <el-menu-item index="2" :label="$t('profile.notification')" prop="Notification" >
-            <i class="el-icon-bell" @click="goNotification()">{{$t('Notification')}}</i>
+            <i class="el-icon-bell" @click="goNotification()">{{$t('profile.notification')}}</i>
           </el-menu-item>
 
           <el-menu-item index="3"  :label="$t('profile.activity')" prop="Activity" >
-            <i class="el-icon-alarm-clock" @click="goHome()">{{$t('Activity')}}</i>
+            <i class="el-icon-alarm-clock" @click="goActivity()">{{$t('profile.activity')}}</i>
           </el-menu-item>
 
           <el-menu-item index="4"  :label="$t('profile.chat')" prop="Chat">
-            <i class="el-icon-message" @click="goChat()">{{$t('Chat')}}</i>
+            <i class="el-icon-message" @click="goChat()">{{$t('profile.chat')}}</i>
           </el-menu-item>
 
         </el-menu>
@@ -31,11 +32,6 @@
       </el-main>
 
     </el-container>
-    <!--languages-->
-    <div class="change_lang">
-      <div @click="changeLang('en')"> English </div>
-      <div @click="changeLang('zh')"> 简体中文 </div>
-    </div>
 
   </div>
 </template>
@@ -62,8 +58,8 @@ export default {
       this.$store.commit('$_setLang', lang)
       i18n.locale = lang;
     },
-    goHome() {
-      this.$router.push('/home')
+    goActivity() {
+      this.$router.push('/activity')
     },
     goNotification() {
       this.$router.push('/notification')
