@@ -10,59 +10,37 @@
             </el-avatar>
           </router-link>
         </div>
-        <div class="edit">
-          Profile
+
+        <div class="edit" :label="$t('profile.text')" prop="text">
         </div>
         <!--form info-->
         <div class="profile-field">
-          <el-row class="form">
-            <el-col :span="6">
-              <el-form ref="form" >
-                <el-form-item :label="$t('profile.firstName')" prop="firstName">
-                  <el-input :placeholder="$t('profile.firstNameInfo')" type="text" v-model="profileForm.firstName"
-                            autocomplete="off"></el-input>
-                </el-form-item>
-              </el-form>
-            </el-col>
-            <el-col :span="6">
-              <el-form ref="form" >
-                <el-form-item :label="$t('profile.lastName')" prop="lastName">
-                  <el-input :placeholder="$t('profile.lastNameInfo')" type="text" v-model="profileForm.lastName"
-                            autocomplete="off"></el-input>
-                </el-form-item>
-              </el-form>
-            </el-col>
-          </el-row>
-          <el-row class="form">
-            <el-col :span="12">
-              <el-form ref="form">
-                <el-form-item :label="$t('profile.email')" prop="email">
-                  <el-input :placeholder="$t('profile.email')" type="text" v-model="profileForm.email"
-                            autocomplete="off"></el-input>
-                </el-form-item>
-              </el-form>
-            </el-col>
-          </el-row>
-          <el-row class="form">
-            <el-col :span="12">
-              <el-form ref="form">
-                <el-form-item :label="$t('profile.address')" prop="address">
-                  <el-input :placeholder="$t('profile.addressInfo')" type="text" v-model="profileForm.address"
-                            autocomplete="off"></el-input>
-                </el-form-item>
-              </el-form>
-            </el-col>
-          </el-row>
-          <el-row class="form">
-            <el-col :span="12">
-              <el-form ref="form">
-                <el-form-item :label="$t('profile.contactNumber')" prop="contactNumber">
-                  <el-input :placeholder="$t('profile.contactNumber')" type="text" v-model="profileForm.contactNumber"
-                            autocomplete="off"></el-input>
-                </el-form-item>
-              </el-form>
-            </el-col>
-          </el-row>
+          <el-form ref="form" >
+            <el-form-item :label="$t('profile.firstName')" prop="firstName">
+              <el-input :placeholder="$t('profile.firstNameInfo')" type="text" v-model="profileForm.firstName"
+                        autocomplete="off"></el-input>
+            </el-form-item>
+
+            <el-form-item :label="$t('profile.lastName')" prop="lastName">
+              <el-input :placeholder="$t('profile.lastNameInfo')" type="text" v-model="profileForm.lastName" autocomplete="off"></el-input>
+            </el-form-item>
+
+            <el-form-item :label="$t('profile.email')" prop="email">
+              <el-input :placeholder="$t('profile.email')" type="text" v-model="profileForm.email"
+                        autocomplete="off"></el-input>
+            </el-form-item>
+
+            <el-form-item :label="$t('profile.address')" prop="address">
+              <el-input :placeholder="$t('profile.addressInfo')" type="text" v-model="profileForm.address"
+                        autocomplete="off"></el-input>
+            </el-form-item>
+
+
+            <el-form-item :label="$t('profile.contactNumber')" prop="contactNumber">
+              <el-input :placeholder="$t('profile.contactNumber')" type="text" v-model="profileForm.contactNumber"
+                        autocomplete="off"></el-input>
+            </el-form-item>
+          </el-form>
         </div>
       </div>
     </div>
@@ -113,7 +91,7 @@ export default {
   display: inline-block;
   margin-top: 2%;
   z-index: 2;
-  margin-left: 40%;
+  margin-left: 77%;
 }
 
 .content{
@@ -121,6 +99,7 @@ export default {
   height: 100%;
   z-index: 1;
 }
+
 
 .content .edit{
   font-size: 25px;
@@ -130,10 +109,10 @@ export default {
   width: 20%;
 }
 .content .profile-field{
-  margin-left:20px;
+  margin: auto;
   padding: 10px;
   font-size: 30px;
-  width: 100%;
+  width: 60%;
   height: 100%;
   font-weight: bold;
 
