@@ -14,7 +14,9 @@ export default {
   props: {
     userId: {
       type: Number,
-      required: true
+      default: function() {
+        return parseInt(this.$route.params.userId);
+      }
     }
   },
   mounted() {
