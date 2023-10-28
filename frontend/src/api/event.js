@@ -44,3 +44,49 @@ export function toFindEvents(data) {
         console.log(error)
     });
 }
+
+//是否已参加活动
+export function hasParticipated(params) {
+    return request({
+        url: '/participation/is',
+        params
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
+
+//参加活动
+export function join_event(params) {
+    return request({
+        url: '/participation/insert',
+        params
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
+
+//取消参加活动
+export function not_join_event(params) {
+    return request({
+        url: '/participation/remove',
+        params
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
+
+
+//查找活动分类
+export function findEventsCategory(data) {
+    return request({
+        url: '/event/search',
+        data,
+        method: 'post',
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
