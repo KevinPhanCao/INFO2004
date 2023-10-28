@@ -362,6 +362,34 @@ public class EventController {
         return res;
     }
 
+    /*
+    * 根据发布者获取活动信息
+    * */
+    @GetMapping("/byPublisher")
+    public List<EventResponseVO> getByPulisher(Long publisherId){
+        List<Event> allByUser_id = eventRepository.findAllByUser_Id(publisherId);
+        List<EventResponseVO> res  = new ArrayList<>();
+        for(Event event: allByUser_id){
+            EventResponseVO eventResponseVO = new EventResponseVO();
+            BeanUtils.copyProperties(event,eventResponseVO);
+            if(event.getCategory()!=null)
+                eventResponseVO.setCategoryName(event.getCategory().getName());
+            eventResponseVO.setNumParticipation(event.getParticipations().size());
+            //个人发布的
+            if(event.getUser().getOrganization()==null){
+                eventResponseVO.setPublisherName(event.getUser().getFirstName()+" "+event.getUser().getLastName());
+                eventResponseVO.setPublisherId(event.getUser().getId());
+            }
+            else {//组织发布
+                eventResponseVO.setPublisherName(event.getUser().getOrganization().getName());
+                eventResponseVO.setPublisherId(event.getUser().getOrganization().getId());
+            }
+            eventResponseVO.setPublisherAvatar(event.getUser().getAvatar());
+            res.add(eventResponseVO);
+        }
+        return res;
+    }
+
     @PostMapping("/uploadImage")
     public ResponseEntity<String> uploadImage(@RequestParam("eventId") Long eventId, @RequestParam("image") MultipartFile file) {
         try {

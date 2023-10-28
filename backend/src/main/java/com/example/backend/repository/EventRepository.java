@@ -33,4 +33,5 @@ public interface EventRepository extends JpaRepository<Event, Long>, JpaSpecific
     Page<Event> findAllByOrderByParticipationsSizeDesc(Pageable pageable);
 
     List<Event> findAllByUser_Id(Long publisherId);
+
 }

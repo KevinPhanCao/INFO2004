@@ -14,4 +14,6 @@ public interface FollowRepository extends JpaRepository<Follow,Long> {
     Optional<Follow> findByFollower_IdAndFollowed_Id(Long followerId, Long followedId);
 
     List<Follow> findAllByFollower_Id(Long followerId);
+
+    List<Follow> findAllByFollowed_Id(Long followedId);
 }
