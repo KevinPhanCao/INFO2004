@@ -60,6 +60,27 @@ export function resetPass(data) {
     });
 }
 
+//查询是否已经关注了
+export function isFollowed(params) {
+    return request({
+        url: '/follow/is',
+        params
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
+
+//被关注量
+export function followedNum(params) {
+    return request({
+        url: '/follow/num',
+        params
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
 //关注
 export function follow(params) {
     return request({

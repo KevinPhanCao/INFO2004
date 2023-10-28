@@ -5,7 +5,8 @@
       <NavigationBar :show_full_func="show_full_func"></NavigationBar>
     </div>
     <div class="body">
-      <div class="body_container">
+      <div v-show="!user_exists" class="empty_notification"> 该用户不存在~</div>
+      <div v-show="user_exists" class="body_container">
         <!--信息界面-->
         <div class="user_info">
           <!--头像信息-->
@@ -133,7 +134,7 @@
                 </div>
               </div>
             </el-tab-pane>
-            <el-tab-pane :name="this.same_user+'1'"  label="可能喜欢的活动" >
+            <el-tab-pane :name="this.same_user+'2'"  label="可能喜欢的活动" >
               <div style="margin-top: 30px"></div>
               <div class="event_container" v-for="event in preferred_event_info">
                 <div class="event_info_header">
@@ -176,18 +177,12 @@ import NavigationBar from '@/components/NavigationBar.vue'
 import {follow} from "@/api/account";
 import {removeFollow} from "@/api/account";
 import {getUserInfo} from "@/api/account";
+import {followedNum, isFollowed} from "../../api/account";
 
 export default {
   mounted() {
-    /*查询是否是同一人*/
     console.log(this.$store.getters.getId)
     console.log(this.$route.query.userId )
-    if(this.$store.getters.getId == this.$route.query.userId ){
-      console.log('same')
-      this.same_user='same'
-    }else {
-      this.same_user='not_same'
-    }
 
     /*查询用户的个人信息*/
     getUserInfo({
@@ -196,12 +191,52 @@ export default {
       if (res.code == 0) {
         console.log(res.data)
         this.user_info=res.data
+
+        this.user_exists=true
+        /*查询是否是同一人*/
+        if(this.$store.getters.getId == this.$route.query.userId ){
+          console.log('same')
+          this.same_user='same'
+        }
+        else {
+          /*标记为不是一个人*/
+          this.same_user='not_same'
+          /*查询是否被关注了*/
+          isFollowed({
+            followedId:this.$route.query.userId
+          }).then(res => {
+            if (res.code == 0) {
+              console.log(res.data)
+              this.follow_info.followed=res.data
+            }
+            else {
+              console.log('fail')
+              console.log(res)
+            }
+          })
+        }
+
+        /*查询被关注的数量*/
+        followedNum({
+          userId:this.$route.query.userId
+        }).then(res => {
+          if (res.code == 0) {
+            this.follow_info.followednum=res.data
+          } else {
+            console.log('fail')
+            console.log(res)
+          }
+        })
+
       } else {
         console.log('fail')
         console.log(res)
       }
     })
+
   },
+
+
   components: {
     NavigationBar
   },
@@ -209,6 +244,7 @@ export default {
     return {
       /*展示导航栏的内容*/
       show_full_func: true,
+      user_exists:false,
       same_user:'', //是否为同一用户
 
       follow_info:{
@@ -340,6 +376,14 @@ export default {
 
 }
 
+.empty_notification{
+  height: 100px;
+  color: #525252;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
 .user_info{
   width: 100%;
   //background-color: #2865ee;
@@ -431,7 +475,7 @@ export default {
   display: none;
 }
 
-/deep/ #tab-not_same1{
+/deep/ #tab-not_same2{
 display: none;
 }
 </style>
