@@ -55,11 +55,9 @@ public class ParticipationServiceImpl implements ParticipationService {
         ParticipationStatusConverter converter = new ParticipationStatusConverter();
         System.out.println(status);
         if(status==null || status.equals("")) {
-            System.out.println("111");
             return participationRepository.findAllByUser_Id(user.getId());
         }
         else {
-            System.out.println("222");
             return participationRepository.findAllByUser_IdAndStatus(user.getId(), converter.convertToEntityAttribute(status));
         }
     }
@@ -70,6 +68,15 @@ public class ParticipationServiceImpl implements ParticipationService {
         ParticipationStatusConverter converter = new ParticipationStatusConverter();
         participation.setStatus(converter.convertToEntityAttribute(status));
         participationRepository.save(participation);
+    }
+
+    @Override
+    public boolean isParticipated(Long userId, Long eventId) {
+        Optional<Participation> byEvent_idAndUser_id = participationRepository.findByEvent_IdAndUser_Id(eventId, userId);
+        if(byEvent_idAndUser_id.isPresent())
+            return true;
+        else
+            return false;
     }
 
 

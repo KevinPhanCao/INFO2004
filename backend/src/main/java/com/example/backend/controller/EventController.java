@@ -17,6 +17,8 @@ import com.example.backend.exception.ErrorEnum;
 import com.example.backend.repository.CategoryRepository;
 
 import com.example.backend.repository.EventRepository;
+import com.example.backend.repository.ParticipationRepository;
+import com.example.backend.service.ParticipationService;
 import com.google.maps.model.PlaceDetails;
 
 import org.springframework.beans.BeanUtils;
@@ -65,6 +67,8 @@ public class EventController {
     private GoogleMapService googleMapService;
     @Autowired
     private EventRepository eventRepository;
+    @Autowired
+    private ParticipationService participationService;
 
     //暂时无用
     @GetMapping("/events")
@@ -84,7 +88,7 @@ public class EventController {
     * 得到event信息,测试成功10月26日晚10点
     * */
     @GetMapping()
-    public EventResponseVO findEvent(Long eventId){
+    public EventResponseVO findEvent(@Parameter(hidden = true) User user,Long eventId){
         return eventRepository.findById(eventId)
                 .map(event -> {
                     EventResponseVO responseVO = new EventResponseVO();
@@ -93,6 +97,19 @@ public class EventController {
                     if(event.getCategory()!=null)
                         responseVO.setCategoryName(event.getCategory().getName());
                     responseVO.setNumParticipation(event.getParticipations().size());
+
+                    //个人发布的
+                    if(event.getUser().getOrganization()==null){
+                        responseVO.setPublisherName(event.getUser().getFirstName()+" "+event.getUser().getLastName());
+                        responseVO.setPublisherId(event.getUser().getId());
+                    }
+                    else {//组织发布
+                        responseVO.setPublisherName(event.getUser().getOrganization().getName());
+                        responseVO.setPublisherId(event.getUser().getOrganization().getId());
+                    }
+                    responseVO.setPublisherAvatar(event.getUser().getAvatar());
+                    responseVO.setParticipated(participationService.isParticipated(user.getUser().getId(),eventId));
+
                     return responseVO;
                 })
                 .orElseThrow(() -> new BackendException(ErrorEnum.ERROR, "no such event"));
@@ -131,7 +148,7 @@ public class EventController {
         event.setStartTime(requestVO.getStartTime().toLocalDateTime());
         event.setEndTime(requestVO.getEndTime().toLocalDateTime());
         //处理publisher
-
+        event.setUser(user.getUser());
         eventService.save(event);
         Event savedEvent = eventService.save(event);
         EventResponseVO responseVO = new EventResponseVO();
@@ -292,7 +309,7 @@ public class EventController {
     * 搜索event,，10月27日晚测试完成
     * */
     @PostMapping("/search")
-    public List<EventResponseVO> search(@RequestBody EventSearchRequest eventSearchRequest){
+    public List<EventResponseVO> search(@Parameter(hidden = true) User user,@RequestBody EventSearchRequest eventSearchRequest){
         List<Event> searchRes = eventService.search(eventSearchRequest);
         List<EventResponseVO> res = new ArrayList<>();
         for(Event event: searchRes){
@@ -301,6 +318,17 @@ public class EventController {
             if(event.getCategory()!=null)
                 eventResponseVO.setCategoryName(event.getCategory().getName());
             eventResponseVO.setNumParticipation(event.getParticipations().size());
+            //个人发布的
+            if(event.getUser().getOrganization()==null){
+                eventResponseVO.setPublisherName(event.getUser().getFirstName()+" "+event.getUser().getLastName());
+                eventResponseVO.setPublisherId(event.getUser().getId());
+            }
+            else {//组织发布
+                eventResponseVO.setPublisherName(event.getUser().getOrganization().getName());
+                eventResponseVO.setPublisherId(event.getUser().getOrganization().getId());
+            }
+            eventResponseVO.setPublisherAvatar(event.getUser().getAvatar());
+            eventResponseVO.setParticipated(participationService.isParticipated(user.getUser().getId(),event.getId()));
             res.add(eventResponseVO);
         }
         return res;

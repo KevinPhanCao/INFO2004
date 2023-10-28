@@ -25,4 +25,9 @@ public class EventResponseVO {
     //单独处理
     private String categoryName;
     private int numParticipation;
+    private String publisherName;
+    private Long publisherId;
+    private String publisherAvatar;
+    private boolean participated;
+
 }

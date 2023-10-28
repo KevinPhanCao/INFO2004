@@ -6,6 +6,7 @@ import com.example.backend.entity.Participation;
 import com.example.backend.entity.converter.ParticipationStatusConverter;
 import com.example.backend.exception.BackendException;
 import com.example.backend.exception.ErrorEnum;
+import com.example.backend.repository.ParticipationRepository;
 import com.example.backend.service.ParticipationService;
 import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.beans.BeanUtils;
@@ -25,6 +26,9 @@ public class ParticipationController {
 
     @Autowired
     private ParticipationService participationService;
+
+    @Autowired
+    private ParticipationRepository participationRepository;
 
     @GetMapping("/insert")
     public void participation(@Parameter(hidden = true) com.example.backend.security.user.User user, @RequestParam Long eventId){
@@ -59,6 +63,11 @@ public class ParticipationController {
         participationService.updateStatus(status,eventId,user.getUser().getId());
     }
 
+
+    @GetMapping("/remove")
+    public void removeParticipation(@Parameter(hidden = true) com.example.backend.security.user.User user,Long eventId){
+        participationRepository.deleteByUser_IdAndEvent_Id(user.getUser().getId(),eventId);
+    }
 
 
 

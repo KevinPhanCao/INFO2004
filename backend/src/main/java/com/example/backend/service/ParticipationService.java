@@ -12,4 +12,6 @@ public interface ParticipationService {
     List<Participation> findParticipations(User user, String status);
 
     void updateStatus(String status,Long eventId, Long userId);
+
+    boolean isParticipated(Long userId, Long eventId);
 }

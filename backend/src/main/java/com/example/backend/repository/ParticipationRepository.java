@@ -17,4 +17,7 @@ public interface ParticipationRepository extends JpaRepository<Participation,Lon
 
     List<Participation> findAllByUser_IdAndStatus(Long userId, ParticipationStatus status);
 
+    @Transactional
+    void deleteByUser_IdAndEvent_Id(Long userId, Long eventId);
+
 }
