@@ -11,6 +11,11 @@ import { ref } from 'vue';
 import { getUserAvatar, uploadUserAvatar } from '@/api/userAPI';
 
 export default {
+  data() {
+    return {
+      avatar: ''
+    };
+  },
   props: {
     userId: {
       type: Number,

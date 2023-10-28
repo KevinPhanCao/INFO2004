@@ -133,6 +133,7 @@ public class UserController {
     @GetMapping("/{userId}/avatar")
     public ResponseEntity<String> getUserAvatar(@PathVariable("userId") Long userId) {
         Optional<User> optionalUser = userService.findById(userId);
+        //System.out.println(optionalUser.isPresent() + optionalUser.get().getAvatar());
         if (optionalUser.isPresent()) {
             return ResponseEntity.ok(optionalUser.get().getAvatar());
         } else {
