@@ -93,4 +93,3 @@ export function getUserInfo(params) {
         console.log(error)
     });
 }
-user

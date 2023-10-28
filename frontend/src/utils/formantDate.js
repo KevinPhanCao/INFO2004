@@ -22,3 +22,7 @@ export function formatDateShowTime(date){
 export function upperCase(str){
     return str.toUpperCase();
 }
+
+export function capitalizeFirstLetter(str){
+    return str.charAt(0).toUpperCase() + str.slice(1);
+}

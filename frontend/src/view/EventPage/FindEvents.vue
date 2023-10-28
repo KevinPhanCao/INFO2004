@@ -30,18 +30,9 @@
               </el-form-item>
               <el-form-item :label="$t('event.type')" prop="category">
                 <el-checkbox-group v-model="eventForm.category">
-                  <el-checkbox label="美食/餐厅线上活动" name="category"></el-checkbox>
-                  <el-checkbox label="地推活动" name="category"></el-checkbox>
-                  <el-checkbox label="线下主题活动" name="category"></el-checkbox>
-                  <el-checkbox label="单纯品牌曝光" name="category"></el-checkbox>
+                  <el-checkbox v-for="category in categories" :label="category | capitalizeFirstLetter" name="category"></el-checkbox>
                 </el-checkbox-group>
               </el-form-item>
-              <!--el-form-item :label="$t('event.location')" prop="location">
-                <el-checkbox-group v-model="eventForm.location">
-                  <el-checkbox label="美食/餐厅线上活动" name="location"></el-checkbox>
-                  <el-checkbox label="地推活动" name="location"></el-checkbox>
-                </el-checkbox-group>
-              </el-form-item-->
               </div>
             </el-collapse-transition>
             <el-form-item>
@@ -93,11 +84,11 @@
             </div>
             <!--发布者-->
             <div class="event_publisher" style="cursor: pointer;">
-              <div class="left event_publisher_avatar" @click="goInformation('TODO')">
+              <div class="left event_publisher_avatar" @click="goInformation(event.publisherId)">
                 <img src="@/assets/images/event1.png">
               </div>
-              <div class="left event_publisher_name"  @click="goInformation('TODO')">
-                User Name
+              <div class="left event_publisher_name"  @click="goInformation(event.publisherId)">
+                {{event.publisherName}}
               </div>
             </div>
           </div>
@@ -110,6 +101,8 @@
 <script>
 import NavigationBar from '@/components/NavigationBar.vue'
 import {toFindEvents} from "@/api/event";
+import {getEventCategory} from "@/api/event";
+import {capitalizeFirstLetter} from "@/utils/formantDate";
 
 export default {
   mounted() {
@@ -126,7 +119,16 @@ export default {
         console.log(res)
       }
     })
-    //向后端请求参数的代码
+    //获取类别
+    getEventCategory().then(res => {
+      if (res.code == 0) {
+        console.log(res.data)
+        this.categories=res.data;
+      } else {
+        console.log('fail')
+        console.log(res)
+      }
+    })
   },
   components: {
     NavigationBar
@@ -137,6 +139,7 @@ export default {
       show_full_func: true, //是否显示导航栏
       show_search:false,//是否显示额外搜索框
       show3: false,
+      categories:'',
       eventForm:{
         keywords:'',
         category:[],
@@ -190,6 +193,9 @@ export default {
         window.scrollTo(0, 0);
       });
     },
+  },
+  filters:{
+    capitalizeFirstLetter
   }
 }
 </script>
