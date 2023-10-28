@@ -18,3 +18,11 @@ export function formatDateShowTime(date){
     }
     return date.toLocaleDateString('en-AU', options);
 }
+
+export function upperCase(str){
+    return str.toUpperCase();
+}
+
+export function capitalizeFirstLetter(str){
+    return str.charAt(0).toUpperCase() + str.slice(1);
+}

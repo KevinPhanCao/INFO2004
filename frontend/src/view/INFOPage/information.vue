@@ -11,7 +11,7 @@
           <!--头像信息-->
           <div class="left">
             <div class="avatar">
-              <el-avatar :size="150" :src="user_info.avatarUrl" shape="square"></el-avatar>
+              <el-avatar :size="150" :src="user_info.avatar" shape="square"></el-avatar>
             </div>
 
           </div>
@@ -24,7 +24,7 @@
                 <span>{{user_info.firstName}} </span>
                 <span>{{user_info.lastName}}</span>
                 <!--企业-->
-                <div v-show="!user_info.individual"><span><b>{{user_info.org_name}}</b></span></div>
+                <div v-show="!user_info.individual"><span><b>{{user_info.organizationName}}</b></span></div>
                  <!--性别-->
                 <i class="el-icon-male sexual" v-show="user_info.sexual==1" style="color: #2865ee"></i>
                 <i class="el-icon-female sexual" v-show="user_info.sexual==0" style="color: #ec467a"></i>
@@ -167,14 +167,29 @@
 import NavigationBar from '@/components/NavigationBar.vue'
 import {follow} from "@/api/account";
 import {removeFollow} from "@/api/account";
+import {getUserInfo} from "@/api/account";
 
 export default {
   mounted() {
+    /*查询是否是同一人*/
     if(this.$store.getters.getId == this.$route.query.userId ){
       this.same_user='same'
     }else {
       this.same_user='not_same'
     }
+
+    /*查询用户的个人信息*/
+    getUserInfo({
+      userId:this.$route.query.userId
+    }).then(res => {
+      if (res.code == 0) {
+        console.log(res.data)
+        this.user_info=res.data
+      } else {
+        console.log('fail')
+        console.log(res)
+      }
+    })
   },
   components: {
     NavigationBar
@@ -190,14 +205,14 @@ export default {
         followednum:123 //被关注量
       },
       user_info:{
-        firstName:"firstName",
+        /*firstName:"firstName",
         lastName:"lastName",
         avatarUrl:"https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png",
         sexual:0, //0女1男
         org_name:'ORG Name',
         org_address:'org address',
         org_phone:'org phone',
-        individual:true,
+        individual:true,*/
       },
       event_info:[
         {

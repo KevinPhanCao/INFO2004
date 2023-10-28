@@ -17,14 +17,14 @@ public class EventResponseVO {
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime endTime;
     private String keyword;
-    private int allowedSize;//这个是最大人数
+    private int allowedSize;
     private Double latitude;
     private Double longitude;
     private String picture;
 
     //单独处理
     private String categoryName;
-    private int numParticipation;//这个是参与了的人数
+    private int numParticipation;
     private String publisherName;
     private Long publisherId;
     private String publisherAvatar;
