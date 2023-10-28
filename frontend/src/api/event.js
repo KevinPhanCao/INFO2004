@@ -101,3 +101,14 @@ export function findEventsCategory(data) {
         console.log(error)
     });
 }
+
+//按ID查找活动
+export function findEventsById(params) {
+    return request({
+        url: '/event/byPublisher',
+        params,
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}

@@ -73,13 +73,14 @@
               <div class="event_container" v-for="event in event_info">
                 <div class="event_info_header">
                   <div class="event_info_header_left left">
+                    <!--TODO-->
                     <img src="@/assets/images/event1.png">
                   </div>
                   <!--文本内容-->
                   <div class="event_info_header_right left">
                     <!--活动信息-->
                     <div>
-                      <h2 style="color: #e74477">{{ event._name }}
+                      <h2 style="color: #e74477">{{ event.name }}
                         <!--控制按钮-->
                           <el-button v-show="same_user=='same'" type="primary" icon="el-icon-edit" size="mini"  style="margin-left: 40px;" circle></el-button>
                           <el-button v-show="same_user=='same'" type="danger" icon="el-icon-delete" size="mini" style="margin-left: 10px;" circle></el-button>
@@ -92,11 +93,11 @@
                       <!--日期-->
                       <div >
                         <i class="el-icon-date"></i>
-                        &nbsp;{{ event._time }}
+                        &nbsp;{{ event.startTime | formatDateShowTime}} 至 {{ event.endTime | formatDateShowTime}}
                       </div>
                       <!--地点-->
                       <div >
-                        <i class="el-icon-map-location"></i> {{ event._location }}
+                        <i class="el-icon-map-location"></i> {{ event.location }}
                       </div>
                     </div>
                   </div>
@@ -178,6 +179,8 @@ import {follow} from "@/api/account";
 import {removeFollow} from "@/api/account";
 import {getUserInfo} from "@/api/account";
 import {followedNum, isFollowed} from "../../api/account";
+import {findEventsById} from "../../api/event";
+import {formatDateShowTime} from "@/utils/formantDate";
 
 export default {
   mounted() {
@@ -192,6 +195,7 @@ export default {
         console.log(res.data)
         this.user_info=res.data
 
+        /*用户存在*/
         this.user_exists=true
         /*查询是否是同一人*/
         if(this.$store.getters.getId == this.$route.query.userId ){
@@ -222,7 +226,22 @@ export default {
         }).then(res => {
           if (res.code == 0) {
             this.follow_info.followednum=res.data
-          } else {
+          }
+          else {
+            console.log('fail')
+            console.log(res)
+          }
+        })
+
+        /*查询发布的活动*/
+        findEventsById({
+          publisherId:this.$route.query.userId
+        }).then(res => {
+          if (res.code == 0) {
+            console.log(res.data)
+            this.event_info=res.data
+          }
+          else {
             console.log('fail')
             console.log(res)
           }
@@ -261,23 +280,7 @@ export default {
         org_phone:'org phone',
         individual:true,*/
       },
-      event_info:[
-        {
-        _id:'123',
-        _name:'The Opera Gala Concert',
-        _img:'@/assets/images/event1.png',
-        description:'sads asddsa asdasdas adsada',
-        _time:'31 DECEMBER 2023',
-        _location:'SYDNEY OPERA HOUSE'
-      },
-        {
-        _id:'123',
-        _name:'The Opera Gala Concert',
-        _img:'@/assets/images/event1.png',
-        description:'sads asddsa asdasdas adsada',
-        _time:'31 DECEMBER 2023',
-        _location:'SYDNEY OPERA HOUSE'
-      }],
+      event_info:[],
       attended_event_info:[
         {
           _id:'123',
@@ -344,6 +347,9 @@ export default {
       })
     },
   },
+  filters:{
+    formatDateShowTime
+  }
 }
 </script>
 
