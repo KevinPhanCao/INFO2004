@@ -46,7 +46,7 @@ server:
         name: SESSION
         max-age: -1
       session:
-        timeout: 12h
+        timeout: 259200
 
 google:
   maps:

@@ -130,7 +130,6 @@ public class UserController {
             throw new RuntimeException(e);
         }
     }
-
     @GetMapping("/{userId}/avatar")
     public ResponseEntity<String> getUserAvatar(@PathVariable("userId") Long userId) {
         Optional<User> optionalUser = userService.findById(userId);

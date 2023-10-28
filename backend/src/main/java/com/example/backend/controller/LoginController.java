@@ -30,7 +30,7 @@ public class LoginController {
             @Parameter(hidden = true) HttpSession session) {
         int width = 120;
         int height = 30;
-        String generateToken = VerifyCodeUtils.generateToken(4);
+        String generateToken = VerifyCodeUtils.generateToken(6);
         session.setAttribute("captcha", generateToken);
         BufferedImage image = VerifyCodeUtils.generateTokenImage(width, height, generateToken);
         try {

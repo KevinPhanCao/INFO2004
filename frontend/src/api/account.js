@@ -82,3 +82,15 @@ export function removeFollow(params) {
         console.log(error)
     });
 }
+
+//获取用户信息
+export function getUserInfo(params) {
+    return request({
+        url: '/user',
+        params
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
+user
