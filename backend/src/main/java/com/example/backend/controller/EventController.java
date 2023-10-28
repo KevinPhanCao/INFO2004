@@ -142,7 +142,7 @@ public class EventController {
         }
         if(requestVO.getCategoryId()!=null){
 
-            EventCategory category = categoryRepository.findById(requestVO.getCategoryId()).get();
+            EventCategory category = categoryRepository.findById(requestVO.getCategoryId()).orElseThrow(() -> new BackendException(ErrorEnum.ERROR, "No such category"));
             event.setCategory(category);
         }
         event.setStartTime(requestVO.getStartTime().toLocalDateTime());
