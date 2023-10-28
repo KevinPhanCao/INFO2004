@@ -1,6 +1,10 @@
 package com.example.backend.controller.model;
 
+import java.time.LocalDateTime;
+
 import javax.validation.constraints.NotEmpty;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
 
 import lombok.Data;
 
@@ -13,4 +17,7 @@ public class UserSignupRequestVO {
     private String firstName;
     private String lastName;
     private String avatar;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime birth;
+    private int sex;
 }

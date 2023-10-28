@@ -73,7 +73,7 @@ public class UserServiceImpl implements UserService {
     }
     private String saveFileToStorage(MultipartFile file, Long userId) throws IOException {
         // Define the base directory.
-        String baseDir = "uploads";
+        String baseDir = "AvatarUploads";
 
         // Create the directory if it doesn't exist
         Path dirPath = Paths.get(baseDir);
@@ -91,9 +91,10 @@ public class UserServiceImpl implements UserService {
         // Save the file to the file system
         Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
 
-        // Return the path or URL. Here we return the relative path.
-        return filePath.toString();
+        // Return the path or URL. Here we return the relative path, but with forward slashes.
+        return filePath.toString().replace("\\", "/");
     }
+
 
     private String getFileExtension(String originalFileName) {
         int dotIndex = originalFileName.lastIndexOf(".");
