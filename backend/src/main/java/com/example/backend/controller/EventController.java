@@ -338,8 +338,28 @@ public class EventController {
     * 推荐一些event，找到那些用户关注的人或者组织发布的活动
     * */
     @GetMapping("/recommend")
-    public List<Event> recommendEvents(@Parameter(hidden = true) User user){
-        return null;
+    public List<EventResponseVO> recommendEvents(@Parameter(hidden = true) User user){
+        List<Event> recommendls = eventService.recommendEvents(user.getUser().getId());
+        List<EventResponseVO> res  = new ArrayList<>();
+        for(Event event: recommendls){
+            EventResponseVO eventResponseVO = new EventResponseVO();
+            BeanUtils.copyProperties(event,eventResponseVO);
+            if(event.getCategory()!=null)
+                eventResponseVO.setCategoryName(event.getCategory().getName());
+            eventResponseVO.setNumParticipation(event.getParticipations().size());
+            //个人发布的
+            if(event.getUser().getOrganization()==null){
+                eventResponseVO.setPublisherName(event.getUser().getFirstName()+" "+event.getUser().getLastName());
+                eventResponseVO.setPublisherId(event.getUser().getId());
+            }
+            else {//组织发布
+                eventResponseVO.setPublisherName(event.getUser().getOrganization().getName());
+                eventResponseVO.setPublisherId(event.getUser().getOrganization().getId());
+            }
+            eventResponseVO.setPublisherAvatar(event.getUser().getAvatar());
+            res.add(eventResponseVO);
+        }
+        return res;
     }
 
     @PostMapping("/uploadImage")

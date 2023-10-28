@@ -11,4 +11,5 @@ import com.example.backend.entity.User;
 public interface UserRepository extends CrudRepository<User, Long> {
 
     Optional<User> findByEmail(String email);
+
 }
