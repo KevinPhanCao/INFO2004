@@ -13,7 +13,8 @@ import { getUserAvatar, uploadUserAvatar } from '@/api/userAPI';
 export default {
   data() {
     return {
-      avatar: ''
+      avatar: '',
+      baseUrl: 'http://localhost:8080'
     };
   },
   props: {
@@ -31,8 +32,9 @@ export default {
     fetchAvatar() {
       getUserAvatar(this.userId).then(res => {
         if (res && typeof res === 'string') {
-          this.avatar = res;
-          console.log("Avatar fetched: " + res);
+          // Add the base URL to the fetched avatar path
+          this.avatar = this.baseUrl + res;
+          console.log("Avatar fetched: " + this.avatar);
         } else {
           console.log("Failed to fetch avatar.");
         }
@@ -42,6 +44,7 @@ export default {
     },
     handleAvatarChange(e) {
       if (e.target.files && e.target.files[0]) {
+        // Use the selected file for immediate preview without fetching from the backend
         this.avatar = URL.createObjectURL(e.target.files[0]);
       }
     },
@@ -51,8 +54,10 @@ export default {
 
       uploadUserAvatar(this.userId, avatarFile).then(res => {
         if (res.status === 0) {
-          console.log(res);
           console.log("Avatar uploaded successfully.");
+
+          // Fetch the newly uploaded avatar to get the correct path from the backend
+          this.fetchAvatar();
         } else {
           console.log("Failed to upload avatar.");
           console.log(res);
