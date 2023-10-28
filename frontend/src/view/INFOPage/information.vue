@@ -21,17 +21,25 @@
               <!--名称-->
               <h3>
                 <!--个人-->
-                <span>{{user_info.firstName}} </span>
-                <span>{{user_info.lastName}}</span>
+                <div  v-show="user_info.individual" class="left">
+                  <span>{{user_info.firstName}} </span>
+                  <span>{{user_info.lastName}}</span>
+                </div>
                 <!--企业-->
-                <div v-show="!user_info.individual"><span><b>{{user_info.organizationName}}</b></span></div>
+                <div v-show="!user_info.individual" class="left">
+                  <span><b>{{user_info.organizationName}}</b></span>
+                </div>
                  <!--性别-->
-                <i class="el-icon-male sexual" v-show="user_info.sexual==1" style="color: #2865ee"></i>
-                <i class="el-icon-female sexual" v-show="user_info.sexual==0" style="color: #ec467a"></i>
+                <div class="left">
+                  <i class="el-icon-male sexual" v-show="user_info.sexual==1" style="color: #2865ee"></i>
+                  <i class="el-icon-female sexual" v-show="user_info.sexual==0" style="color: #ec467a"></i>
+                </div>
+
               </h3>
             </div>
 
             <div class="org_info" v-show="!user_info.individual">
+              <div style="clear: both"></div>
               <div>
                 <i class="el-icon-phone-outline"></i>
                 <span>&nbsp;{{user_info.org_phone}}</span></div>
@@ -172,7 +180,10 @@ import {getUserInfo} from "@/api/account";
 export default {
   mounted() {
     /*查询是否是同一人*/
+    console.log(this.$store.getters.getId)
+    console.log(this.$route.query.userId )
     if(this.$store.getters.getId == this.$route.query.userId ){
+      console.log('same')
       this.same_user='same'
     }else {
       this.same_user='not_same'
