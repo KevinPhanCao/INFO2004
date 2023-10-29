@@ -13,6 +13,9 @@ import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import com.example.backend.controller.model.UserSignupRequestVO;
@@ -25,6 +28,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 
+import java.util.Collections;
 import java.util.Optional;
 
 @RestController
@@ -47,14 +51,22 @@ public class UserController {
         if (userRepository.existsByEmail(user.getEmail())) {
             throw new BackendException(ErrorEnum.ERROR, "Email is already in use");
         }
-        userService.signup(user);
+        user = userService.signup(user);
+        Authentication authentication = UsernamePasswordAuthenticationToken.authenticated(
+                new com.example.backend.security.user.User(user), user.getPassword(),
+                Collections.emptySet());
+        SecurityContextHolder.getContext().setAuthentication(authentication);
     }
 
     @PostMapping("/signup/organization")
     public void signupOrganization(@Valid @RequestBody UserSignupRequestVO requestVO) {
         User user = new User();
         BeanUtils.copyProperties(requestVO, user);
-        userService.signup(user);
+        user = userService.signup(user);
+        Authentication authentication = UsernamePasswordAuthenticationToken.authenticated(
+                new com.example.backend.security.user.User(user), user.getPassword(),
+                Collections.emptySet());
+        SecurityContextHolder.getContext().setAuthentication(authentication);
     }
 
     @PostMapping("/update")
