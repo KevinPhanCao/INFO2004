@@ -37,6 +37,8 @@ export function verifyEmail(data) {
     });
 }
 
+
+
 //返回token供后台注册
 export function returnToken4SignUp(params) {
     return request({
@@ -52,18 +54,6 @@ export function returnToken4SignUp(params) {
 export function forgetPass(data) {
     return request({
         url: '/password/forget',
-        method: 'post',
-        data
-    }, function (error) {
-        // 对请求错误做些什么
-        console.log(error)
-    });
-}
-
-//重置密码
-export function resetPass(data) {
-    return request({
-        url: '/account/reset',
         method: 'post',
         data
     }, function (error) {
@@ -121,6 +111,19 @@ export function getUserInfo(params) {
     return request({
         url: '/user',
         params
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
+
+
+//发送表单信息
+export function resetPass(data){
+    return request({
+        url: '/password/reset',
+        method: 'post',
+        data
     }, function (error) {
         // 对请求错误做些什么
         console.log(error)

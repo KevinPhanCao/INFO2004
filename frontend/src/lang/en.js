@@ -67,6 +67,7 @@ export default {
 
         ForgetPassword:'Forget Password',
         Back:'Back',
+        Continue:'Continue',
         sendEmail:'Send a email',
 
         ResetPassword:'Reset Password',

@@ -48,27 +48,57 @@
       <el-form :model="sendEmailForm" ref="sendEmailFormRef" :rules="emailForm_rules">
         <!-- 邮箱 -->
         <!-- mail -->
-        <el-form-item :label="$t('login.email')" prop="email" :error="errorMsg.sendEmailErrMsg" >
-          <el-input :placeholder="$t('login.emailInfo')" type="text"
-                    v-model="sendEmailForm.email" autocomplete="off"></el-input>
-        </el-form-item>
-        <!--验证码-->
-        <el-form-item :label="$t('login.captcha')" prop="captcha"  class="captcha_input left">
-          <el-input  type="text" v-model="sendEmailForm.code" autocomplete="off"></el-input>
+        <div v-show="!changePsss">
+          <el-form-item :label="$t('login.email')" prop="email" :error="errorMsg.sendEmailErrMsg" >
+            <el-input :placeholder="$t('login.emailInfo')" type="text"
+                      v-model="sendEmailForm.email" autocomplete="off"></el-input>
+          </el-form-item>
+          <!--验证码-->
+          <el-form-item :label="$t('login.captcha')" prop="captcha"  class="captcha_input left">
+            <el-input  type="text" v-model="sendEmailForm.code" autocomplete="off"></el-input>
+          </el-form-item>
 
-        </el-form-item>
-        <!--发送按钮-->
-        <div label=" " class="captcha_img left" style="width: 125px;">
-          <!--可以发送-->
-          <el-button v-show="!hasSend" type="primary" @click="sendEmail('loginForm')" round style="margin-top: -5px">{{$t('login.sendEmail')}}</el-button>
-          <!--不能发送-->
-          <el-button v-show="hasSend" type="info" round style="margin-top: -4px;margin-left:-3px">{{timerToken}} {{$t('login.hasSendEmail')}}</el-button>
+          <!--发送按钮-->
+          <div label=" " class="captcha_img left" style="width: 125px;">
+            <!--可以发送-->
+            <el-button v-show="!hasSend" type="primary" @click="sendEmail('loginForm')" round style="margin-top: -5px">{{$t('login.sendEmail')}}</el-button>
+            <!--不能发送-->
+            <el-button v-show="hasSend" type="info" round style="margin-top: -4px;margin-left:-3px">{{timerToken}} {{$t('login.hasSendEmail')}}</el-button>
+          </div>
+
+          <div style="clear: both"></div>
+          <!-- 按钮 -->
+          <el-form-item style="margin-top: 20px;width: 310px">
+            <div>
+              <el-button @click="ToChangePass" type="primary" round style="margin-bottom: 10px">{{$t('login.Continue')}}</el-button>
+            </div>
+            <div>
+              <el-button @click="goLogin('loginForm')" round>{{$t('login.Back')}}</el-button>
+            </div>
+
+          </el-form-item>
         </div>
-        <div style="clear: both"></div>
-        <!-- 按钮 -->
-        <el-form-item style="margin-top: 10px">
-          <el-button @click="goLogin('loginForm')" round>{{$t('login.Back')}}</el-button>
-        </el-form-item>
+
+        <div v-show="changePsss">
+          <!--密码-->
+          <el-form-item :label="$t('login.password')" prop="password">
+            <el-input  type="text" v-model="sendEmailForm.password" autocomplete="off"></el-input>
+          </el-form-item>
+
+
+          <div style="clear: both"></div>
+          <!-- 按钮 -->
+          <el-form-item style="margin-top: 20px;width: 310px">
+            <div>
+              <el-button @click="resetPassword()" type="primary" round style="margin-bottom: 10px">{{$t('login.ResetPassword')}}</el-button>
+            </div>
+            <div>
+              <el-button @click="goLogin('loginForm')" round>{{$t('login.Back')}}</el-button>
+            </div>
+          </el-form-item>
+        </div>
+
+
       </el-form>
 
     </div>
@@ -88,6 +118,7 @@ import {encrypt} from '@/utils/hashEncryption'
 Interface for interacting with the backend*/
 import {submitLogin} from '@/api/account'
 import {verifyEmail} from '@/api/account'
+import {resetPass} from "../../api/account";
 
 /*bind data*/
 export default {
@@ -110,6 +141,7 @@ export default {
       captcha_URL:'http://localhost:8080/login/captcha',
       timerToken:30,
       hasSend:false,
+      changePsss:false,
       /*Login form data*/
       loginForm:
           {
@@ -286,14 +318,7 @@ export default {
                 } else {
                   console.log(res)
                   if (res.code == '5') {
-                    if (res.message.indexOf("user") != '-1') {
-                      this.errorMsg.sendEmailErrMsg = i18n.t('login.noSuchUser')
-                    }
-                  } else {
-                    console.log(res.message)
-                    if (res.message.indexOf("not found") != '-1') {
-                      this.errorMsg.mailErrorMsg = i18n.t('login.noSuchUser')
-                    }
+                    this.errorMsg.sendEmailErrMsg = i18n.t('login.noSuchUser')
                   }
                 }
               })
@@ -304,6 +329,28 @@ export default {
           }
       );
     },
+
+    ToChangePass(){
+      this.changePsss=true
+    },
+
+    resetPassword(){
+      resetPass({
+        email: this.sendEmailForm.email,
+        password:this.sendEmailForm.password,
+        code:this.sendEmailForm.code
+      }).then(res => {
+        if (res.code == 0) {
+          console.log(res)
+
+        } else {
+          console.log(res)
+          if (res.code == '5') {
+            this.errorMsg.sendEmailErrMsg = i18n.t('login.noSuchUser')
+          }
+        }
+      })
+    }
   },
   watch:{
     hasSend(newValue, oldValue) {

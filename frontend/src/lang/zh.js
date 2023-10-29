@@ -63,6 +63,7 @@ export default {
 
         ForgetPassword:'忘记密码',
         Back:'返回',
+        Continue:'继续',
         sendEmail:'确认',
 
         ResetPassword:'重置密码',
