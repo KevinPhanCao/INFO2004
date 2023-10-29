@@ -192,7 +192,8 @@ export default {
         publishSuccess:'发布成功，下面将跳转到个人中心页',
         publishFail:'发布失败，请稍后再试',
         locationRequire:'需要活动位置',
-        richDescription: '细节'
+        richDescription: '细节',
+        PublishedEvents:'发布的活动',
 
     },
 
