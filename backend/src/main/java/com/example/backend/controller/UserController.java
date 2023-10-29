@@ -44,6 +44,9 @@ public class UserController {
     public void signupUser(@Valid @RequestBody UserSignupRequestVO requestVO) {
         User user = new User();
         BeanUtils.copyProperties(requestVO, user);
+        if (userRepository.existsByEmail(user.getEmail())) {
+            throw new BackendException(ErrorEnum.ERROR, "Email is already in use");
+        }
         userService.signup(user);
     }
 
