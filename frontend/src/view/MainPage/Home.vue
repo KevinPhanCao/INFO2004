@@ -211,7 +211,7 @@ export default {
       /*展示导航栏的内容*/
       show_full_func: false, //是否显示导航栏
       /*控制最新活动的*/
-      activeName: this.categories[0],
+      activeName: '1',
       /*推薦的内容*/
       trendingEvents:null,
       /*类别*/
@@ -231,6 +231,7 @@ export default {
         if (res.code == 0) {
           console.log(res.data)
           this.categories=res.data;
+          this.activeName=this.categories[0]
           //获取活动类别
           latestEvents({
             categorylsName:this.categories
