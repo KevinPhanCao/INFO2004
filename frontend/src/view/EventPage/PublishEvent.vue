@@ -86,7 +86,7 @@
 import NavigationBar from '@/components/NavigationBar.vue';
 import i18n from '@/lang';
 import {getEventCategory} from "@/api/event";
-import {publishEvent} from "../../api/event";
+import {publishEvent, updateEvent} from "../../api/event";
 import {capitalizeFirstLetter} from "@/utils/formantDate";
 
 export default {
@@ -101,6 +101,29 @@ export default {
         console.log(res)
       }
     })
+
+    /*如果是要更新活动,就动态读取*/
+    if (this.$route.query.eventID){
+      /*得到活动信息*/
+      getEvents({
+        eventId:this.this.$route.query.eventID
+      }).then(res => {
+        if (res.code == 0) {
+          this.form.name=res.data.name
+          this.form.time[0]=res.data.startTime
+          this.form.time[1]=res.data.endTime
+          this.form.description=res.data.description
+          this.form.category=res.data.categoryId
+          this.form.location=res.data.location
+          this.form.maxSize=res.data.allowedSize
+          this.form.tags=res.data.keyword.split(",")
+          this.form.cover=res.data.picture
+        } else {
+          console.log('fail')
+          console.log(res)
+        }
+      })
+    }
   },
   components: {
     NavigationBar
@@ -117,7 +140,7 @@ export default {
         description:'',
         category:'',
         location:'',
-        maxSize:1,
+        maxSize:100,
         tags:[],
         cover:'',
       },
@@ -173,37 +196,78 @@ export default {
             this.errorMsg.maxSizeErrorMsg=''
             if (valid) {
               console.log(this.form)
-              publishEvent({
-                name:this.form.name,
-                description:this.form.description,
-                location:this.form.location,
-                startTime:this.form.time[0],
-                endTime:this.form.time[1],
-                categoryId:this.form.category,
-                keyword:this.form.tags.toString()
-              }).then(res => {
-                if (res.code == 0) {
-                  console.log(res.data)
-                  //提示成功
-                  this.$alert('发布成功，下面将跳转到个人中心页', '发布成功', {
-                    confirmButtonText: '确定',
-                    callback: action => {
-                      /*去访问个人页面*/
-                      this.$router.push({
-                        path: '/information',
-                        query: {
-                          userId: this.$store.getters.getId
-                        }
-                      })
-                    }
-                  });
+              if (this.$route.query.eventID){
+                //如果是更新活动
+                updateEvent({
+                  id:this.$route.query.eventID,
+                  name:this.form.name,
+                  description:this.form.description,
+                  location:this.form.location,
+                  startTime:this.form.time[0],
+                  endTime:this.form.time[1],
+                  categoryId:this.form.category,
+                  keyword:this.form.tags.toString(),
+                  allowedSize:this.form.maxSize,
+                  picture:this.form.cover
+                }).then(res => {
+                  if (res.code == 0) {
+                    console.log(res.data)
+                    //提示成功
+                    this.$alert('发布成功，下面将跳转到个人中心页', '发布成功', {
+                      confirmButtonText: '确定',
+                      callback: action => {
+                        /*去访问个人页面*/
+                        this.$router.push({
+                          path: '/information',
+                          query: {
+                            userId: this.$store.getters.getId
+                          }
+                        })
+                      }
+                    });
 
-                } else {
-                  this.$alert('发布失败，请稍后再试', '发布失败', {
-                    confirmButtonText: '确定',
-                  });
-                }
-              })
+                  } else {
+                    this.$alert('发布失败，请稍后再试', '发布失败', {
+                      confirmButtonText: '确定',
+                    });
+                  }
+                })
+              }else{
+                //如果不是更新活动，就创建活动
+                publishEvent({
+                  name:this.form.name,
+                  description:this.form.description,
+                  location:this.form.location,
+                  startTime:this.form.time[0],
+                  endTime:this.form.time[1],
+                  categoryId:this.form.category,
+                  keyword:this.form.tags.toString(),
+                  allowedSize:this.form.maxSize,
+                  picture:this.form.cover
+                }).then(res => {
+                  if (res.code == 0) {
+                    console.log(res.data)
+                    //提示成功
+                    this.$alert('发布成功，下面将跳转到个人中心页', '发布成功', {
+                      confirmButtonText: '确定',
+                      callback: action => {
+                        /*去访问个人页面*/
+                        this.$router.push({
+                          path: '/information',
+                          query: {
+                            userId: this.$store.getters.getId
+                          }
+                        })
+                      }
+                    });
+
+                  } else {
+                    this.$alert('发布失败，请稍后再试', '发布失败', {
+                      confirmButtonText: '确定',
+                    });
+                  }
+                })
+              }
             } else {
               console.log('error submit!!');
               return false;
