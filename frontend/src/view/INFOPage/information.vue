@@ -94,7 +94,7 @@
                       <h2 style="color: #e74477"><span @click="goEventDetail(event.id)">{{ event.name }}</span>
                         <!--控制按钮-->
                           <el-button v-show="same_user=='same'" @click="goPublishEvent_update(event.id)" type="primary" icon="el-icon-edit" size="mini"  style="margin-left: 40px;" circle></el-button>
-                          <el-button v-show="same_user=='same'" type="danger" icon="el-icon-delete" size="mini" style="margin-left: 10px;" circle></el-button>
+                          <el-button v-show="same_user=='same'" @click="deleteEvents(event.id)" type="danger" icon="el-icon-delete" size="mini" style="margin-left: 10px;" circle></el-button>
                       </h2>
                       <!--描述-->
                       <div style="margin-bottom: 20px;color: #474747;min-height: 120px" @click="goEventDetail(event.id)">
@@ -249,6 +249,7 @@ import {followedNum, isFollowed} from "../../api/account";
 import {findEventsById, myEvents, recommendEvents} from "@/api/event";
 import {formatDateShowTime} from "@/utils/formantDate";
 import Cookies from "js-cookie";
+import {delEvents} from "../../api/event";
 
 export default {
   mounted() {
@@ -425,6 +426,38 @@ export default {
           console.log(res)
         }
       })
+    },
+
+    deleteEvents(eventID){
+      this.$confirm('此操作将永久删除该活动, 是否继续?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        //删除活动
+        delEvents({
+          id:eventID
+        }).then(res => {
+          if (res.code == 0) {
+            console.log("删除成功")
+            location.reload();
+          }
+          else {
+            console.log('fail')
+            console.log(res)
+          }
+        })
+        this.$message({
+          type: 'success',
+          message: '删除成功!'
+        });
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消删除'
+        });
+      });
+
     },
     goSignIn(){
       this.$router.push('/login')

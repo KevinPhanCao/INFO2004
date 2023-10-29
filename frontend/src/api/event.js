@@ -156,3 +156,15 @@ export function updateEvent(data) {
         console.log(error)
     });
 }
+
+//删除活动
+export function delEvents(params) {
+    return request({
+        url: '/event/events',
+        method: 'delete',
+        params,
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
