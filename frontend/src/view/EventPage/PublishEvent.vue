@@ -27,9 +27,6 @@
           <el-form-item :label="$t('event.eventLocation')" prop="location" :error="errorMsg.locationErrorMsg">
             <el-input v-model="form.location"></el-input>
           </el-form-item>
-          <el-form-item :label="$t('event.richDescription')" prop="richDescription">
-            <quill-editor v-model="form.richDescription"></quill-editor>
-          </el-form-item>
           <el-form-item :label="$t('event.descripition')" prop="description" :error="errorMsg.descriptionErrorMsg">
             <el-input
                 type="textarea"
@@ -38,6 +35,9 @@
                 maxlength="256"
                 show-word-limit>
             </el-input>
+          </el-form-item>
+          <el-form-item :label="$t('event.richDescription')" prop="richDescription">
+            <quill-editor v-model="form.richDescription"></quill-editor>
           </el-form-item>
           <el-form-item :label="$t('event.type')" prop="category" :error="errorMsg.categoryErrorMsg">
             <el-radio v-for="(category,index) in categories" :key="index" v-model="form.category" :label="index+1">{{ category | capitalizeFirstLetter }}</el-radio>
@@ -351,5 +351,9 @@ export default {
 
 .form_container{
   width: 70%;
+}
+
+/deep/.ql-blank{
+  min-height: 400px;
 }
 </style>
