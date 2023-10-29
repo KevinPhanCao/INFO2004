@@ -27,6 +27,9 @@
           <el-form-item :label="$t('event.eventLocation')" prop="location" :error="errorMsg.locationErrorMsg">
             <el-input v-model="form.location"></el-input>
           </el-form-item>
+          <el-form-item :label="$t('event.richDescription')" prop="richDescription">
+            <quill-editor v-model="form.richDescription"></quill-editor>
+          </el-form-item>
           <el-form-item :label="$t('event.descripition')" prop="description" :error="errorMsg.descriptionErrorMsg">
             <el-input
                 type="textarea"
@@ -91,6 +94,11 @@ import {getEventCategory} from "@/api/event";
 import {publishEvent, updateEvent,getEvents} from "@/api/event";
 import {capitalizeFirstLetter} from "@/utils/formantDate";
 
+import 'quill/dist/quill.core.css'
+import 'quill/dist/quill.snow.css'
+import 'quill/dist/quill.bubble.css'
+import { quillEditor  } from 'vue-quill-editor'
+
 export default {
   mounted() {
     //获取类别
@@ -131,7 +139,8 @@ export default {
     }
   },
   components: {
-    NavigationBar
+    NavigationBar,
+    quillEditor
   },
   data(){
     return {
@@ -149,6 +158,7 @@ export default {
         maxSize:1,
         tags:[],
         cover:'',
+        richDescription: '',
       },
       // 表单验证规则对象
       /*form validation rules*/
@@ -212,11 +222,11 @@ export default {
       // });
       this.$refs.formRef.validate((valid) => {
             //let password = encrypt(this.loginForm.password)
-            this.errorMsg.nameErrorMsg='',
-            this.errorMsg.timeErrorMsg = ''
-            this.errorMsg.descriptionErrorMsg=''
-            this.errorMsg.categoryErrorMsg=''
-            this.errorMsg.maxSizeErrorMsg=''
+            this.errorMsg.nameErrorMsg='';
+            this.errorMsg.timeErrorMsg = '';
+            this.errorMsg.descriptionErrorMsg='';
+            this.errorMsg.categoryErrorMsg='';
+            this.errorMsg.maxSizeErrorMsg='';
             if (valid) {
               console.log(this.form)
               if (this.$route.query.eventID){
@@ -231,7 +241,8 @@ export default {
                   categoryId:this.form.category,
                   keyword:this.form.tags.toString(),
                   allowedSize:this.form.maxSize,
-                  picture:this.form.cover
+                  picture:this.form.cover,
+                  detail:this.form.richDescription
                 }).then(res => {
                   if (res.code == 0) {
                     console.log(res.data)
@@ -267,7 +278,8 @@ export default {
                   categoryId:this.form.category,
                   keyword:this.form.tags.toString(),
                   allowedSize:this.form.maxSize,
-                  picture:this.form.cover
+                  picture:this.form.cover,
+                  detail:this.form.richDescription
                 }).then(res => {
                   if (res.code == 0) {
                     console.log(res.data)

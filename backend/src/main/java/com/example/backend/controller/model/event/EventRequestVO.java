@@ -40,5 +40,6 @@
         private String picture;
         private MultipartFile pictureFile;
         private List<String> imageUrls;
+        private String richDescription;
     }
 

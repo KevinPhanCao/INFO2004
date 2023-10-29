@@ -6,6 +6,7 @@ import org.jsoup.select.Elements;
 import org.jsoup.nodes.Element;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
@@ -14,6 +15,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.util.Base64;
 import java.util.Objects;
 
 public class SavePictureToLocal {
@@ -27,13 +29,23 @@ public class SavePictureToLocal {
         for (Element imgElement : imgElements) {
             String src = imgElement.attr("src");
 
-            // 如果URL是外部的 (例如: 不是你自己的服务器上的)，则可能需要下载图像并保存到你自己的存储系统
-            if (isExternalURL(src)) {
+            // Check if the URL is a data URL
+            if (src.startsWith("data:image")) {
+                String newUrl = saveDataUrlImageToStorage(src);
+                imgElement.attr("src", newUrl);
+            } else if (isExternalURL(src)) {
                 String newUrl = saveImageFromExternalURLToStorage(src);
                 imgElement.attr("src", newUrl);
             }
         }
         return document.html();
+    }
+    public static String saveDataUrlImageToStorage(String dataUrl) throws IOException {
+        String base64Image = dataUrl.split(",")[1];
+        byte[] imageBytes = Base64.getDecoder().decode(base64Image);
+        InputStream inputStream = new ByteArrayInputStream(imageBytes);
+        // Assume .png as the default format for now, you can extract the format from the data URL if needed
+        return saveImageToStorage(inputStream, "dataImage.png");
     }
     public static String saveImageFromExternalURLToStorage(String imageUrl) throws IOException {
         // 下载图像

@@ -128,15 +128,17 @@ public class EventController {
     * 显然有待 负责图片的哥们来修改
     * */
     @PostMapping("/events")
-    public ResponseEntity<EventResponseVO> createEvent(@Parameter(hidden = true) User user, @Valid @RequestBody EventRequestVO requestVO) {
+    public ResponseEntity<EventResponseVO> createEvent(@Parameter(hidden = true) User user, @Valid @RequestBody EventRequestVO requestVO) throws IOException {
 //        if(user.getUser().getOrganization()==null){
 //            if(eventRepository.findAllByUser_Id(user.getUser().getId()).size()>2)
 //                throw new BackendException(ErrorEnum.ERROR,"individual can only publish one activity");
 //        }
         Event event = new Event();
         BeanUtils.copyProperties(requestVO, event);
-        String descriptionWithImages = requestVO.getDescription();
-        requestVO.setDescription(sanitizeHTML(descriptionWithImages));
+
+        String detailWithImages = requestVO.getDetail();
+        System.out.println(detailWithImages);
+        requestVO.setDetail(sanitizeHTML(saveRichTxt(detailWithImages)));
         String placeId = googleMapService.getPlaceIdByAddress(requestVO.getLocation());
         if (placeId != null){
             PlaceDetails placeDetails = googleMapService.getPlaceDetails(placeId);
@@ -150,6 +152,7 @@ public class EventController {
             EventCategory category = categoryRepository.findById(requestVO.getCategoryId()).orElseThrow(() -> new BackendException(ErrorEnum.ERROR, "No such category"));
             event.setCategory(category);
         }
+        event.setDescription(requestVO.getDescription());
         event.setStartTime(requestVO.getStartTime().toLocalDateTime());
         event.setEndTime(requestVO.getEndTime().toLocalDateTime());
         event.setPicture(requestVO.getPicture());
