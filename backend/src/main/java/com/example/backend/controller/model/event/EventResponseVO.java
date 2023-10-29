@@ -29,4 +29,5 @@ public class EventResponseVO {
     private Long publisherId;
     private String publisherAvatar;
     private boolean valid;
+    private Long categoryId;
 }

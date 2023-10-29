@@ -98,8 +98,10 @@ public class EventController {
                     EventResponseVO responseVO = new EventResponseVO();
                     BeanUtils.copyProperties(event, responseVO);
                     //这里需要处理event的图片和经纬度吗？还是直接数据库属性传上去就可以
-                    if(event.getCategory()!=null)
+                    if(event.getCategory()!=null) {
                         responseVO.setCategoryName(event.getCategory().getName());
+                        responseVO.setCategoryId(event.getCategory().getId());
+                    }
                     responseVO.setNumParticipation(event.getParticipations().size());
 
                     //个人发布的
@@ -171,8 +173,8 @@ public class EventController {
     *修改event方法，10月26日晚测试成功
     * */
     @PutMapping("/events")
-    public void saveEvent(@Parameter(hidden = true) User user,Long id, @Valid @RequestBody EventRequestVO requestVO) {
-        eventService.findById(id).ifPresent(event -> {
+    public void saveEvent(@Parameter(hidden = true) User user, @Valid @RequestBody EventRequestVO requestVO) {
+        eventService.findById(requestVO.getId()).ifPresent(event -> {
             BeanUtils.copyProperties(requestVO, event);
             event.setStartTime(requestVO.getStartTime().toLocalDateTime());
             event.setEndTime(requestVO.getEndTime().toLocalDateTime());
@@ -377,7 +379,7 @@ public class EventController {
     * */
     @GetMapping("/byPublisher")
     public List<EventResponseVO> getByPublisher(Long publisherId){
-        List<Event> allByUser_id = eventRepository.findAllByUser_Id(publisherId);
+        List<Event> allByUser_id = eventRepository.findAllByUser_IdOrderBy_IdDesc(publisherId);
         List<EventResponseVO> res  = new ArrayList<>();
         for(Event event: allByUser_id){
             EventResponseVO eventResponseVO = new EventResponseVO();
@@ -403,7 +405,7 @@ public class EventController {
 
     @GetMapping("/myParticipate")
     public List<EventResponseVO> getMyParticipate(@Parameter(hidden = true) User user){
-        List<Participation> allByUser_id = participationRepository.findAllByUser_Id(user.getUser().getId());
+        List<Participation> allByUser_id = participationRepository.findAllByEvent_IdOrderByEvent_IdDesc(user.getUser().getId());
         List<Event> events = new ArrayList<>();
         for(Participation participation: allByUser_id){
             Optional<Event> byId = eventRepository.findById(participation.getEvent().getId());
