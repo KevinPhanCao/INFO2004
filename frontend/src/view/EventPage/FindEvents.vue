@@ -337,6 +337,7 @@ export default {
   border-radius:50%;
   background-color: yellow;
   overflow: hidden;
+  img{width: 100%}
 }
 .event_publisher_name{
   margin-left: 18px;

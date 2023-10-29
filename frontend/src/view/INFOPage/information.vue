@@ -88,7 +88,7 @@
               <div class="event_container" v-show="event_info.length>=1" v-for="event in event_info">
                 <div class="event_info_header">
                   <div class="event_info_header_left left" @click="goEventDetail(event.id)" style="cursor: pointer">
-                    <img :src="event_info.picture">
+                    <img :src="event.picture">
                   </div>
                   <!--文本内容-->
                   <div class="event_info_header_right left" style="cursor: pointer">
@@ -130,7 +130,7 @@
               <div class="event_container" v-show="attended_event_info.length>=1" v-for="event in attended_event_info">
                 <div class="event_info_header">
                   <div class="event_info_header_left left"  @click="goEventDetail(event.id)" style="cursor: pointer">
-                    <img :src="attended_event_info.picture">
+                    <img :src="event.picture">
                   </div>
                   <!--文本内容-->
                   <div class="event_info_header_right left"  @click="goEventDetail(event.id)" style="cursor: pointer">
@@ -164,7 +164,7 @@
               <div class="event_container" v-show="preferred_event_info.length>=1" v-for="event in preferred_event_info">
                 <div class="event_info_header">
                   <div class="event_info_header_left left">
-                    <img :src="preferred_event_info.picture" @click="goEventDetail(event.id)" style="cursor: pointer">
+                    <img :src="event.picture" @click="goEventDetail(event.id)" style="cursor: pointer">
                   </div>
                   <!--文本内容-->
                   <div class="event_info_header_right left" @click="goEventDetail(event.id)" style="cursor: pointer">
@@ -207,7 +207,7 @@
               <div class="event_container" v-show="event_info.length>=1" v-for="event in event_info">
                 <div class="event_info_header">
                   <div class="event_info_header_left left" @click="goEventDetail(event.id)" style="cursor: pointer">
-                    <img :src="event_info.picture">
+                    <img :src="event.picture">
                   </div>
                   <!--文本内容-->
                   <div class="event_info_header_right left" @click="goEventDetail(event.id)" style="cursor: pointer">

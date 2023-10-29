@@ -22,7 +22,7 @@
                   <!--日期-->
                   <div >
                     <i class="el-icon-date"></i>
-                    &nbsp;&nbsp;{{ event.startTime | formatDateShowTime}} 至 {{ event.endTime | formatDateShowTime}}
+                    &nbsp;&nbsp;{{ event.startTime | formatDateShowTime}}  {{$t('event.To')}} {{ event.endTime | formatDateShowTime}}
                   </div>
                   <!--地点-->
                   <div >
