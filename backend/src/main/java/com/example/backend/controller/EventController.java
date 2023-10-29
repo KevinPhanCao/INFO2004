@@ -379,7 +379,7 @@ public class EventController {
     * */
     @GetMapping("/byPublisher")
     public List<EventResponseVO> getByPublisher(Long publisherId){
-        List<Event> allByUser_id = eventRepository.findAllByUser_IdOrderBy_IdDesc(publisherId);
+        List<Event> allByUser_id = eventRepository.findAllByUser_IdOrderByIdDesc(publisherId);
         List<EventResponseVO> res  = new ArrayList<>();
         for(Event event: allByUser_id){
             EventResponseVO eventResponseVO = new EventResponseVO();
