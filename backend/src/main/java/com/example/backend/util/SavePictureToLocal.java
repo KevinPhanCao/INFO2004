@@ -17,7 +17,9 @@ import java.nio.file.StandardCopyOption;
 import java.util.Objects;
 
 public class SavePictureToLocal {
-
+    public static Long GetRecentTime(){
+       return System.currentTimeMillis()/1000;
+    }
     public static String saveRichTxt(String richText) throws IOException {
         Document document = Jsoup.parse(richText);
         Elements imgElements = document.select("img[src]");
@@ -90,14 +92,14 @@ public class SavePictureToLocal {
         String fileExtension = getFileExtension(Objects.requireNonNull(file.getOriginalFilename()));
 
         // Construct file path with userId
-        String newFileName = "Cover" + fileExtension;
+        String newFileName = "Cover" + GetRecentTime() + fileExtension;
         Path filePath = dirPath.resolve(newFileName);
-        int counter = 1;
-        while (Files.exists(filePath)) {
-            newFileName = newFileName + "_" + counter + fileExtension;
-            filePath = dirPath.resolve(newFileName);
-            counter++;
-        }
+//        int counter = 1;
+//        while (Files.exists(filePath)) {
+//            newFileName = newFileName + "_" + counter + fileExtension;
+//            filePath = dirPath.resolve(newFileName);
+//            counter++;
+//        }
 
 
         Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);

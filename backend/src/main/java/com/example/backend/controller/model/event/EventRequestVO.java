@@ -26,7 +26,6 @@
         private String location;
         private Double latitude;
         private Double longitude;
-
         private Long categoryId;
         private String keyword;
         @NotNull(message = "allowedSize should not be empty")
@@ -38,7 +37,7 @@
         @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
         private Timestamp endTime;
         private String detail;
-        //private String picture;
+        private String picture;
         private MultipartFile pictureFile;
         private List<String> imageUrls;
     }

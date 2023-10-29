@@ -41,6 +41,8 @@ public class SecurityConfig {
     @Autowired
     private UserDetailsService userDetailsService;
 
+
+
     @SuppressWarnings("deprecation")
     @Bean
     public static PasswordEncoder passwordEncoder() {
