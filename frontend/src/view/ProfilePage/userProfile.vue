@@ -3,8 +3,9 @@
     <!--Main -->
     <div class="main">
       <div class="content">
+
         <div class="avatar">
-          <router-link to="/">
+          <router-link to="/avatar/:userId">
             <el-avatar>
               <img src="@/assets/logo.png">
             </el-avatar>

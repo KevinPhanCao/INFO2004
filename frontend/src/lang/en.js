@@ -10,6 +10,13 @@ export default {
         publishEvents:'Publish Events'
     },
 
+    activity: {
+        trend: 'Trends',
+        time: 'Activity Time',
+        setting: 'Settings',
+
+    },
+
     notification: {
         Profile: 'Profile',
         Activity: 'Activity',
@@ -47,7 +54,7 @@ export default {
         edit: 'Edit',
         activity: 'Activity',
         chat: 'Chat',
-        text: 'Edit Profiles',
+        text: 'Edit Profile',
         invalidEmail:'Email is invalid',
         requireFirstName: 'First Name is required',
         requireLastName: 'Last Name is required',

@@ -49,6 +49,8 @@ export default {
         edit: '編輯',
         activity: '活動',
         chat: '聊天',
+        text: '編輯個人資料',
+
     },
 
     login:{

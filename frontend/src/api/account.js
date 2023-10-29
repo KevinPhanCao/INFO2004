@@ -1,6 +1,19 @@
 /*存储所有和登录注册相关的接口*/
 import request from '@/utils/request'
 
+export function submitProfile(data){
+    return request({
+        url: '/profile/edit',
+        method: 'post',
+        data
+    }, function (error) {
+        console.log(error)
+    });
+}
+
+
+
+
 //login
 export function submitLogin(data) {
     return request({

@@ -4,7 +4,7 @@
     <div class="main">
       <div class="content">
         <div class="avatar">
-          <router-link to="/">
+          <router-link to="/avatar/:userId">
             <el-avatar>
               <img src="@/assets/logo.png">
             </el-avatar>
@@ -13,7 +13,7 @@
 
 
         <div class="edit">
-          Edit Profile
+          <i>{{$t('profile.text')}}</i>
         </div>
 
         <!--form info-->
@@ -46,29 +46,26 @@
           </el-form>
 
           <div class=buttons>
-            <el-button class="cancel-button" :label="$t('profile.cancel')" prop="cancel">{{$t('profile.cancel')}}</el-button>
-            <el-button class="save-button" :label="$t('profile.save')" prop="save" type="submit" @click="onSubmit">{{$t('profile.save')}}</el-button>
+            <el-button class="cancel-button" :label="$t('profile.cancel')" prop="cancel" @click="resetForm('profileForm')">{{$t('profile.cancel')}}</el-button>
+            <el-button class="save-button" :label="$t('profile.save')" prop="save" type="submit" @click="profile('profileForm')" round>{{$t('profile.save')}}</el-button>
           </div>
         </div>
       </div>
     </div>
   </div>
 </template>
-
 <script>
 
 import i18n from '@/lang'
 import {isEmail} from "@/utils/validator";
-import {submitProfile} from '@/api/account'
+import {submitProfile} from '@/api/account';
 
-import {submitLogin, verifyEmail} from "@/api/account";
 
 export default {
   props: {
     show_full_func: true,
   },
   data() {
-    /*Implementation of verification rules and error messages */
     let validateEmail = (rule, value, callback) => {
       if (!isEmail(value)) {
         callback(new Error(i18n.t('profile.invalidEmail')))
@@ -76,8 +73,8 @@ export default {
         callback()
       }
     }
-
     return {
+      getUserInfo_URL: "http://localhost:8080/profile",
       profileForm_rules: {
         firstName: [
           {
@@ -103,7 +100,6 @@ export default {
             required: true, message: i18n.t('profile.requireAddress'), trigger: 'blur'
           }
         ],
-
         contactNumber: [
           {
             required: true, message: i18n.t('profile.requireContactNumber'), trigger: 'blur'
@@ -119,7 +115,6 @@ export default {
         addressErrMsg: '',
         contactNumberErrMsg: '',
       },
-
       profileForm:
           {
             firstName: '',
@@ -136,21 +131,34 @@ export default {
       this.$store.commit('$_setLang', lang)
       i18n.locale = lang;
     },
+    resetForm(formName){
+      this.$refs[formName].restfields()
+    },
 
     profile(formName) {
       this.$refs.profileFormRef.validate((valid) => {
-            //let password = encrypt(this.loginForm.password)
-            this.errorMsg.firstNameErrMsg = ''
-            this.errorMsg.lastNameErrMsg = ''
-            this.errorMsg.emailErrMsg = ''
-            this.errorMsg.addressErrMsg = ''
-            this.errorMsg.contactNumberErrMsg = ''
-          },
+        this.errorMsg.firstNameErrMsg = ''
+        this.errorMsg.lastNameErrMsg = ''
+        this.errorMsg.emailErrMsg = ''
+        this.errorMsg.addressErrMsg = ''
+        this.errorMsg.contactNumberErrMsg = ''
+            if (valid) {
+              submitProfile({
+                firstName: this.profileForm.firstName,
+                lastName: this.profileForm.lastName,
+                email: this.profileForm.email,
+                address: this.profileForm.address,
+                contactNumber: this.profileForm.contactNumber,
+              })
+            } else {
+              console.log('error submit!!');
+              return false;
+            }
+          }
       );
     },
-  },
+  }
 }
-
 
 </script>
 
