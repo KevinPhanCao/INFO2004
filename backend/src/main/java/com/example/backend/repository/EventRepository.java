@@ -34,7 +34,7 @@ public interface EventRepository extends JpaRepository<Event, Long>, JpaSpecific
 
     List<Event> findAllByUser_Id(Long publisherId);
 
-    List<Event> findAllByUser_IdOrderBy_IdDesc(Long publisherId);
+    List<Event> findAllByUser_IdOrderByIdDesc(Long publisherId);
 
 
 }
