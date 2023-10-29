@@ -2,7 +2,7 @@
   <div class="findEvents">
     <div class="header">
       <!--导航栏-->
-      <NavigationBar :show_full_func="show_full_func"></NavigationBar>
+      <NavigationBar :show_full_func="show_full_func" @change_login_status="change_login_status"></NavigationBar>
     </div>
     <div class="body">
       <div v-show="!user_exists" class="empty_notification"> 该用户不存在~</div>
@@ -53,7 +53,10 @@
             <div class="follow_info">
               <span>被关注量:</span>
               <span style="margin-left: 2px">{{ follow_info.followednum }}</span>
-              <span v-show="same_user=='not_same'">
+              <span v-show="!isLogin">
+                <el-button @click="goSignIn" type="info" size="mini" style="margin-left: 30px">登陆后关注</el-button>
+                </span>
+              <span v-show="isLogin && same_user=='not_same'">
                 <el-button v-show="!follow_info.followed" @click="ToFollow" type="primary" size="mini" style="margin-left: 10px" >关注</el-button>
                 <el-button v-show="follow_info.followed" @click="CancelFollow" type="info" size="mini" style="margin-left: 10px">取消关注</el-button>
               </span>
@@ -72,12 +75,12 @@
               <div style="margin-top: 30px"></div>
               <div class="event_container" v-for="event in event_info">
                 <div class="event_info_header">
-                  <div class="event_info_header_left left">
+                  <div class="event_info_header_left left" @click="goEventDetail(event.id)" style="cursor: pointer">
                     <!--TODO-->
                     <img src="@/assets/images/event1.png">
                   </div>
                   <!--文本内容-->
-                  <div class="event_info_header_right left">
+                  <div class="event_info_header_right left" @click="goEventDetail(event.id)" style="cursor: pointer">
                     <!--活动信息-->
                     <div>
                       <h2 style="color: #e74477">{{ event.name }}
@@ -108,11 +111,11 @@
               <div style="margin-top: 30px"></div>
               <div class="event_container" v-for="event in attended_event_info">
                 <div class="event_info_header">
-                  <div class="event_info_header_left left">
+                  <div class="event_info_header_left left"  @click="goEventDetail(event.id)" style="cursor: pointer">
                     <img src="@/assets/images/event1.png">
                   </div>
                   <!--文本内容-->
-                  <div class="event_info_header_right left">
+                  <div class="event_info_header_right left"  @click="goEventDetail(event.id)" style="cursor: pointer">
                     <!--活动信息-->
                     <div>
                       <h2 style="color: #e74477">{{ event._name }}</h2>
@@ -141,13 +144,13 @@
                 <div class="event_info_header">
                   <div class="event_info_header_left left">
                     <!--TODO-->
-                    <img src="@/assets/images/event1.png">
+                    <img src="@/assets/images/event1.png" @click="goEventDetail(event.id)" style="cursor: pointer">
                   </div>
                   <!--文本内容-->
-                  <div class="event_info_header_right left">
+                  <div class="event_info_header_right left" @click="goEventDetail(event.id)" style="cursor: pointer">
                     <!--活动信息-->
                     <div>
-                      <h2 style="color: #e74477">{{ event.name }}</h2>
+                      <h2 style="color: #e74477" >{{ event.name }}</h2>
                       <!--描述-->
                       <div style="margin-bottom: 20px;color: #474747;min-height: 120px">
                         {{ event.description }}
@@ -182,9 +185,13 @@ import {getUserInfo} from "@/api/account";
 import {followedNum, isFollowed} from "../../api/account";
 import {findEventsById, recommendEvents} from "../../api/event";
 import {formatDateShowTime} from "@/utils/formantDate";
+import Cookies from "js-cookie";
 
 export default {
   mounted() {
+    /*判断用户是否已经登陆*/
+    this.isLogin = Cookies.get('userToken');
+
     console.log(this.$store.getters.getId)
     console.log(this.$route.query.userId )
 
@@ -265,12 +272,13 @@ export default {
     return {
       /*展示导航栏的内容*/
       show_full_func: true,
-      user_exists:false,
+      isLogin:false, //用户是否登录
+      user_exists:false, //用户是否存在
       same_user:'', //是否为同一用户
 
       follow_info:{
         followed:false, //是否已经关注该人了
-        followednum:123 //被关注量
+        followednum:0 //被关注量
       },
       user_info:{
         /*firstName:"firstName",
@@ -297,6 +305,10 @@ export default {
     }
   },
   methods: {
+    /*监听导航栏的登陆状态*/
+    change_login_status(){
+      this.isLogin=false
+    },
     ToFollow(){
       follow({
         followedId:this.$route.query.userId
@@ -323,7 +335,7 @@ export default {
         }
       })
     },
-    refreshTabs(tab){
+    /*refreshTabs(tab){
       let event_id=tab.$el.id
       if (event_id.endsWith("same")){
         console.log("same")
@@ -331,7 +343,7 @@ export default {
         console.log("same2")
         this.refreshRecommendEvents()
         }
-      },
+      },*/
     refreshRecommendEvents(){
       console.log('refreshRecommendEvents')
       recommendEvents().then(res => {
@@ -344,7 +356,21 @@ export default {
           console.log(res)
         }
       })
-    }
+    },
+    goSignIn(){
+      this.$router.push('/login')
+    },
+    //跳到活动详情页面
+    goEventDetail(eventID){
+      this.$router.push({
+        path: '/event',
+        query: {
+          eventID: eventID.toString()
+        }
+      }).then(() => {
+        window.scrollTo(0, 0);
+      });
+    },
   },
   filters:{
     formatDateShowTime
