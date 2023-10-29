@@ -86,7 +86,7 @@
 import NavigationBar from '@/components/NavigationBar.vue';
 import i18n from '@/lang';
 import {getEventCategory} from "@/api/event";
-import {publishEvent, updateEvent} from "../../api/event";
+import {publishEvent, updateEvent,getEvents} from "@/api/event";
 import {capitalizeFirstLetter} from "@/utils/formantDate";
 
 export default {
@@ -102,22 +102,25 @@ export default {
       }
     })
 
+    console.log(this.$route.query.eventID)
     /*如果是要更新活动,就动态读取*/
     if (this.$route.query.eventID){
       /*得到活动信息*/
       getEvents({
-        eventId:this.this.$route.query.eventID
+        eventId:this.$route.query.eventID
       }).then(res => {
         if (res.code == 0) {
           this.form.name=res.data.name
-          this.form.time[0]=res.data.startTime
-          this.form.time[1]=res.data.endTime
+          this.form.time[0]=new Date(res.data.startTime).getTime()
+          this.form.time[1]=new Date(res.data.endTime).getTime()
+          this.defaultValue=[this.form.time[0],this.form.time[1]]
           this.form.description=res.data.description
           this.form.category=res.data.categoryId
           this.form.location=res.data.location
           this.form.maxSize=res.data.allowedSize
           this.form.tags=res.data.keyword.split(",")
           this.form.cover=res.data.picture
+          console.log(this.form)
         } else {
           console.log('fail')
           console.log(res)
@@ -133,10 +136,11 @@ export default {
       /*展示导航栏的内容*/
       show_full_func: true, //是否显示导航栏
       categories:[],
+      defaultValue:[],
       /*表单*/
       form: {
         name: '',
-        time:'',
+        time:[],
         description:'',
         category:'',
         location:'',

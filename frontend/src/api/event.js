@@ -149,7 +149,7 @@ export function publishEvent(data) {
 export function updateEvent(data) {
     return request({
         url: '/event/events',
-        method: 'save',
+        method: 'put',
         data,
     }, function (error) {
         // 对请求错误做些什么
