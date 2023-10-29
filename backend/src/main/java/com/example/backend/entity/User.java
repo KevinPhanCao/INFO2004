@@ -30,7 +30,7 @@ public class User {
     @Column(name = "last_name")
     private String lastName;
     @Column(name = "avatar")
-    private String avatar;
+    private String avatar = "default_avatar.pgn";
     @Column(name = "birth")
     private LocalDateTime birth;
     @Column(name = "sex")//1 woman : 0 unknown 2:man
