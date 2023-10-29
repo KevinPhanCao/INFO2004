@@ -36,8 +36,8 @@
               </div>
             </el-collapse-transition>
             <el-form-item>
-              <el-button  type="primary" @click="findEvents">Advanced Search</el-button>
-              <el-button  @click="resetForm('eventForm')">Reset</el-button>
+              <el-button  type="primary" @click="findEvents">{{$t('event.AdvancedSearch')}}</el-button>
+              <el-button  @click="resetForm('eventForm')">{{$t('event.reset')}}</el-button>
             </el-form-item>
           </el-form>
         <div @click="show3 = !show3" class="moreOption">

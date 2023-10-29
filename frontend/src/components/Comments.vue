@@ -1,7 +1,7 @@
 <template>
   <div class="comment">
     <div class="empty_notification" v-show="this.messages.length<=0">
-      还没有人评论哦~
+      {{$t('event.nobodyComment')}}
     </div>
     <div v-for="msg in messages">
       <!--头像-->
@@ -34,12 +34,12 @@
           <el-input
               type="textarea" class="left reply_input_text"
               :autosize="{ minRows: 2, maxRows: 20}"
-              placeholder="请输入内容"
-              v-model="textarea"
+              :placeholder="$t('event.enterCommentInfo')"
+          v-model="textarea"
               >
           </el-input>
-          <el-button type="primary" style="float: right;margin-top: 20px;margin-right: -20px" @click="sendMsg">Reply</el-button>
-          <el-button type="info" style="float: right;margin-top: 20px;margin-right: 10px" @click="hideReply=true">Hide</el-button>
+          <el-button type="primary" style="float: right;margin-top: 20px;margin-right: -20px" @click="sendMsg">{{$t('event.reply')}}</el-button>
+          <!--el-button type="info" style="float: right;margin-top: 20px;margin-right: 10px" @click="hideReply=true">Hide</el-button-->
         </div>
       </div>
     </div>

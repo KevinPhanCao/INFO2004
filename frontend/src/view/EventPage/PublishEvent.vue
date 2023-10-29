@@ -217,8 +217,8 @@ export default {
                   if (res.code == 0) {
                     console.log(res.data)
                     //提示成功
-                    this.$alert('发布成功，下面将跳转到个人中心页', '发布成功', {
-                      confirmButtonText: '确定',
+                    this.$alert(i18n.t('event.publishSuccess'), i18n.t('event.hint'), {
+                      confirmButtonText: i18n.t('event.confirm'),
                       callback: action => {
                         /*去访问个人页面*/
                         this.$router.push({
@@ -231,8 +231,8 @@ export default {
                     });
 
                   } else {
-                    this.$alert('发布失败，请稍后再试', '发布失败', {
-                      confirmButtonText: '确定',
+                    this.$alert(i18n.t('event.publishFail'), i18n.t('event.hint'), {
+                      confirmButtonText: i18n.t('event.confirm'),
                     });
                   }
                 })
@@ -252,8 +252,8 @@ export default {
                   if (res.code == 0) {
                     console.log(res.data)
                     //提示成功
-                    this.$alert('发布成功，下面将跳转到个人中心页', '发布成功', {
-                      confirmButtonText: '确定',
+                    this.$alert(i18n.t('event.publishSuccess'), i18n.t('event.hint'), {
+                      confirmButtonText: i18n.t('event.confirm'),
                       callback: action => {
                         /*去访问个人页面*/
                         this.$router.push({
@@ -266,8 +266,8 @@ export default {
                     });
 
                   } else {
-                    this.$alert('发布失败，请稍后再试', '发布失败', {
-                      confirmButtonText: '确定',
+                    this.$alert(i18n.t('event.publishFail'), i18n.t('event.hint'), {
+                      confirmButtonText: i18n.t('event.confirm'),
                     });
                   }
                 })

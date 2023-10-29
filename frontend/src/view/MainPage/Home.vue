@@ -123,7 +123,7 @@
 
           </div>
           <!--机构认证-->
-          <div class="publish_events_guide_article card left">
+          <div class="publish_events_guide_article card left" @click="goOrgIdentity">
             <!--图片-->
             <div class="publish_events_guide_article_img">
               <img src="@/assets/images/HomePage/organization_identity.jpg">
@@ -289,6 +289,11 @@ export default {
     //跳到发布活动页面
     goPublishEvent(){
       this.$router.push('/publishEvent')
+    },
+
+    //跳到企业认证页面
+    goOrgIdentity(){
+      this.$router.push('/orgIdentity')
     }
   },
   filters:{
