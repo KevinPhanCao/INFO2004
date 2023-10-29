@@ -1,5 +1,6 @@
 package com.example.backend.controller;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -55,6 +56,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.web.multipart.MultipartFile;
 
 import static com.example.backend.util.RichText.sanitizeHTML;
+import static com.example.backend.util.SavePictureToLocal.*;
 
 @RestController
 @RequestMapping("/event")
@@ -133,16 +135,8 @@ public class EventController {
         }
         Event event = new Event();
         BeanUtils.copyProperties(requestVO, event);
+        event.setPicture("EventCoverUploads/default.png");
         String descriptionWithImages = requestVO.getDescription();
-        if (requestVO.getImageUrls() != null) {
-            for (String imageUrl : requestVO.getImageUrls()) {
-                if (descriptionWithImages.contains("[img]")) {
-                    descriptionWithImages = descriptionWithImages.replaceFirst("\\[img\\]", "<img src=\"" + imageUrl + "\" alt=\"Uploaded image\" />");
-                } else {
-                    break; // No more [img] tags left in the description
-                }
-            }
-        }
         requestVO.setDescription(sanitizeHTML(descriptionWithImages));
         String placeId = googleMapService.getPlaceIdByAddress(requestVO.getLocation());
         if (placeId != null){
@@ -168,7 +162,24 @@ public class EventController {
         return ResponseEntity.ok(responseVO);
     }
 
-
+    @PostMapping("/upload-cover")
+    public ResponseEntity<String> uploadCover(@RequestParam("file") MultipartFile file) {
+        try {
+            String coverURL = saveCoverFileToStorage(file);
+            return ResponseEntity.ok(coverURL);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+    @PostMapping("/upload-richtxt")
+    public ResponseEntity<String> uploadRichTxt(@RequestParam("richText") String richText) {
+        try {
+            String processedText = saveRichTxt(richText);
+            return ResponseEntity.ok(processedText);
+        } catch (IOException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error processing the rich text.");
+        }
+    }
     /*
     *修改event方法，10月26日晚测试成功
     * */
