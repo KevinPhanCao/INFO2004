@@ -53,6 +53,7 @@ import {encrypt} from '@/utils/hashEncryption'
 
 /*异步操作的内容*/
 import {submitSignUp} from '@/api/account'
+import Cookies from "js-cookie";
 
 export default {
   data() {
@@ -147,13 +148,30 @@ export default {
               //验证通过了，然后这里开始去发注册请求
               /*开始提交*/
               submitSignUp({
-                firstname: this.loginForm.firstName,
-                lastname: this.loginForm.lastName,
+                firstName: this.loginForm.firstName,
+                lastName: this.loginForm.lastName,
                 email: this.loginForm.email,
                 password: this.loginForm.password
               }).then(res => {
                 if (res.code == 0) {
                   console.log(res)
+                  Cookies.set("userToken", 123456, {expires: 0.5});
+                  this.$store.commit('$_setId', res.data.id);
+                  //email
+                  this.$store.commit('$_setEmail', this.loginForm.email)
+                  //name
+                  this.$store.commit('$_setFirstName', this.loginForm.firstName)
+                  this.$store.commit('$_setLastName', this.loginForm.lastName)
+
+                  //跳转
+                  let redirectRoute = this.$store.getters.getRedirectRoute;
+                  if (redirectRoute != '') {
+                    // 存在重定向路由，导航到该路由
+                    this.$router.push(redirectRoute);
+                  } else {
+                    // 否则导航到默认的登录后页面
+                    this.$router.push('/home')
+                  }
                 } else {
                   console.log(res.message)
                   if (res.message.indexOf("already in use") != '-1') {
