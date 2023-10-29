@@ -16,7 +16,7 @@ export function submitLogin(data) {
 //signUp
 export function submitSignUp(data) {
     return request({
-        url: '/account/verify',
+        url: '/user/signup/individual',
         method: 'post',
         data
     }, function (error) {
@@ -28,7 +28,7 @@ export function submitSignUp(data) {
 //verify_email
 export function verifyEmail(data) {
     return request({
-        url: '/account/verify_reset',
+        url: '/password/forget',
         method: 'post',
         data
     }, function (error) {
@@ -36,6 +36,8 @@ export function verifyEmail(data) {
         console.log(error)
     });
 }
+
+
 
 //返回token供后台注册
 export function returnToken4SignUp(params) {
@@ -48,10 +50,10 @@ export function returnToken4SignUp(params) {
     });
 }
 
-//重置密码
-export function resetPass(data) {
+//忘记密码
+export function forgetPass(data) {
     return request({
-        url: '/account/reset',
+        url: '/password/forget',
         method: 'post',
         data
     }, function (error) {
@@ -109,6 +111,19 @@ export function getUserInfo(params) {
     return request({
         url: '/user',
         params
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
+
+
+//发送表单信息
+export function resetPass(data){
+    return request({
+        url: '/password/reset',
+        method: 'post',
+        data
     }, function (error) {
         // 对请求错误做些什么
         console.log(error)

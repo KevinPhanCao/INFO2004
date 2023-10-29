@@ -5,9 +5,9 @@
         <!-- 登录表单 -->
         <el-form :model="loginForm" ref="loginFormRef" :rules="loginForm_rules" label-position="top">
           <!-- 邮箱 -->
-          <el-form-item :label="$t('login.email')" prop="email">
+          <el-form-item :label="$t('login.email')" prop="email" :error="errorMsg.mailErrorMsg">
             <el-input :placeholder="$t('login.emailInfo')" type="text" v-model="loginForm.email"
-                      autocomplete="off"></el-input>
+                      autocomplete="off" ></el-input>
           </el-form-item>
           <!--姓名-->
           <!-- 名 -->
@@ -123,6 +123,10 @@ export default {
           }
         ]
       },
+      //错误提示信息
+      errorMsg: {
+        mailErrorMsg: '',
+      },
     };
   },
 
@@ -135,7 +139,8 @@ export default {
      *这里不止是对rules进行校验，后端校验的内容也会出现在这里 */
     login(formName) {
       this.$refs.loginFormRef.validate((valid) => {
-            let password = encrypt(this.loginForm.password)
+            //let password = encrypt(this.loginForm.password)
+            this.errorMsg.mailErrorMsg = ''
             if (valid) {
               console.log(this.loginForm.email);
               console.log(this.loginForm.password);
@@ -147,11 +152,13 @@ export default {
                 email: this.loginForm.email,
                 password: this.loginForm.password
               }).then(res => {
-                if (res.code == 200) {
+                if (res.code == 0) {
                   console.log(res)
                 } else {
-                  //这里改成不跳转
-                  console.log(res.msg)
+                  console.log(res.message)
+                  if (res.message.indexOf("already in use") != '-1') {
+                    this.errorMsg.mailErrorMsg = i18n.t('login.mailExist')
+                  }
                 }
               })
             } else {

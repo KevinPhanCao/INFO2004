@@ -45,21 +45,60 @@
       <h3>{{$t('login.ForgetPassword')}}</h3>
       <!-- 重置密码表单 -->
       <!-- form -->
-      <el-form :model="sendEmailForm" ref="sendEmailFormRef" :rules="loginForm_rules">
+      <el-form :model="sendEmailForm" ref="sendEmailFormRef" :rules="emailForm_rules">
         <!-- 邮箱 -->
         <!-- mail -->
-        <el-form-item :label="$t('login.email')" prop="email" :error="errorMsg.sendEmailErrMsg">
-          <el-input :placeholder="$t('login.emailInfo')" type="text"
-                    v-model="sendEmailForm.email" autocomplete="off"></el-input>
-        </el-form-item>
+        <div v-show="!changePsss">
+          <el-form-item :label="$t('login.email')" prop="email" :error="errorMsg.sendEmailErrMsg" >
+            <el-input :placeholder="$t('login.emailInfo')" type="text"
+                      v-model="sendEmailForm.email" autocomplete="off"></el-input>
+          </el-form-item>
+          <!--验证码-->
+          <el-form-item :label="$t('login.captcha')" prop="captcha"  class="captcha_input left">
+            <el-input  type="text" v-model="sendEmailForm.code" autocomplete="off"></el-input>
+          </el-form-item>
 
-        <!-- 按钮 -->
-        <el-form-item class="login_submit">
-          <el-button type="primary" @click="sendEmail('loginForm')" round>{{$t('login.sendEmail')}}</el-button>
-        </el-form-item>
-        <el-form-item>
-          <el-button @click="goLogin('loginForm')" round>{{$t('login.Back')}}</el-button>
-        </el-form-item>
+          <!--发送按钮-->
+          <div label=" " class="captcha_img left" style="width: 125px;">
+            <!--可以发送-->
+            <el-button v-show="!hasSend" type="primary" @click="sendEmail('loginForm')" round style="margin-top: -5px">{{$t('login.sendEmail')}}</el-button>
+            <!--不能发送-->
+            <el-button v-show="hasSend" type="info" round style="margin-top: -4px;margin-left:-3px">{{timerToken}} {{$t('login.hasSendEmail')}}</el-button>
+          </div>
+
+          <div style="clear: both"></div>
+          <!-- 按钮 -->
+          <el-form-item style="margin-top: 20px;width: 310px">
+            <div>
+              <el-button @click="ToChangePass" type="primary" round style="margin-bottom: 10px">{{$t('login.Continue')}}</el-button>
+            </div>
+            <div>
+              <el-button @click="goLogin('loginForm')" round>{{$t('login.Back')}}</el-button>
+            </div>
+
+          </el-form-item>
+        </div>
+
+        <div v-show="changePsss">
+          <!--密码-->
+          <el-form-item :label="$t('login.password')" prop="password">
+            <el-input  type="text" v-model="sendEmailForm.password" autocomplete="off"></el-input>
+          </el-form-item>
+
+
+          <div style="clear: both"></div>
+          <!-- 按钮 -->
+          <el-form-item style="margin-top: 20px;width: 310px">
+            <div>
+              <el-button @click="resetPassword()" type="primary" round style="margin-bottom: 10px">{{$t('login.ResetPassword')}}</el-button>
+            </div>
+            <div>
+              <el-button @click="goLogin('loginForm')" round>{{$t('login.Back')}}</el-button>
+            </div>
+          </el-form-item>
+        </div>
+
+
       </el-form>
 
     </div>
@@ -79,6 +118,7 @@ import {encrypt} from '@/utils/hashEncryption'
 Interface for interacting with the backend*/
 import {submitLogin} from '@/api/account'
 import {verifyEmail} from '@/api/account'
+import {resetPass} from "../../api/account";
 
 /*bind data*/
 export default {
@@ -99,6 +139,9 @@ export default {
     /*data*/
     return {
       captcha_URL:'http://localhost:8080/login/captcha',
+      timerToken:30,
+      hasSend:false,
+      changePsss:false,
       /*Login form data*/
       loginForm:
           {
@@ -108,7 +151,9 @@ export default {
           },
       /*Reset password form data*/
       sendEmailForm: {
-        email: ''
+        email: '',
+        password:'',
+        code:''
       },
 
       // 表单验证规则对象
@@ -132,6 +177,15 @@ export default {
           }
         ],
       },
+      emailForm_rules: {
+        email: [
+          {
+            required: true, message: i18n.t('login.requireEmail'), trigger: 'blur'
+          }, {
+            validator: validateEmail, trigger: 'blur'
+          }
+        ],
+      },
       /*Error message interface*/
       errorMsg: {
         mailErrorMsg: '',
@@ -147,17 +201,17 @@ export default {
   },
   /*methods involved*/
   methods: {
-    changeLang(lang){
+    changeLang(lang) {
       this.$store.commit('$_setLang', lang)
-      i18n.locale=lang;
+      i18n.locale = lang;
     },
     /*重置表单事件*/
     /*Reset form*/
     resetForm(formName) {
       this.$refs[formName].resetFields()
     },
-    refresh_captcha(){
-      this.captcha_URL='http://localhost:8080/login/captcha?random='+Math.random() * 10;
+    refresh_captcha() {
+      this.captcha_URL = 'http://localhost:8080/login/captcha?random=' + Math.random() * 10;
     },
     /*跳转事件*/
     /*jump event*/
@@ -181,7 +235,7 @@ export default {
             //let password = encrypt(this.loginForm.password)
             this.errorMsg.passErrorMsg = ''
             this.errorMsg.mailErrorMsg = ''
-            this.errorMsg.captchaErrorMsg=''
+            this.errorMsg.captchaErrorMsg = ''
             if (valid) {
               /*console.log(this.loginForm.email);
               console.log(this.loginForm.password);*/
@@ -191,7 +245,7 @@ export default {
               submitLogin({
                 username: this.loginForm.email,
                 password: this.loginForm.password,
-                captcha:this.loginForm.captcha,
+                captcha: this.loginForm.captcha,
               }).then(res => {
                 /*response*/
                 /*success*/
@@ -202,7 +256,7 @@ export default {
                   //id
 
                   //this.$store.commit('$_setLoginState', true);
-                  Cookies.set("userToken", 123456, { expires: 0.5 });
+                  Cookies.set("userToken", 123456, {expires: 0.5});
                   this.$store.commit('$_setId', res.data.id);
                   //email
                   this.$store.commit('$_setEmail', res.data.username)
@@ -214,8 +268,8 @@ export default {
                   //this.$store.commit('$_setAvatarUrl', res.data.avatar)
 
                   //跳转
-                  let redirectRoute=this.$store.getters.getRedirectRoute;
-                  if (redirectRoute!='') {
+                  let redirectRoute = this.$store.getters.getRedirectRoute;
+                  if (redirectRoute != '') {
                     // 存在重定向路由，导航到该路由
                     this.$router.push(redirectRoute);
                   } else {
@@ -234,8 +288,9 @@ export default {
                   }
                   if (res.message.indexOf("password") != '-1') {
                     this.errorMsg.passErrorMsg = i18n.t('login.incorrectPassword')
-                  }if(res.message.indexOf("captcha")!='-1'){
-                    this.errorMsg.captchaErrorMsg=i18n.t('login.incorrectCaptcha')
+                  }
+                  if (res.message.indexOf("captcha") != '-1') {
+                    this.errorMsg.captchaErrorMsg = i18n.t('login.incorrectCaptcha')
                   }
                 }
               })
@@ -252,38 +307,19 @@ export default {
       //获取这个表单上的内容
       this.$refs.sendEmailFormRef.validate((valid) => {
             if (valid) {
+              this.hasSend=true
               /*console.log(this.sendEmailForm.email);*/
               /*开始提交*/
               verifyEmail({
                 email: this.sendEmailForm.email,
               }).then(res => {
-                if (res.code == 200) {
+                if (res.code == 0) {
                   console.log(res)
-                  this.$router.push({
-                    path: '/verify',
-                    query: {
-                      states: 0,
-                      email: this.sendEmailForm.email
-                    }
-                  })
                 } else {
                   console.log(res)
-                  if (res.code == '500') {
-                    if (res.msg.indexOf("email") != '-1') {
-                      this.errorMsg.sendEmailErrMsg = i18n.t('login.unverifiedEmail')
-                    }
-                    if (res.msg.indexOf("user") != '-1') {
-                      this.errorMsg.sendEmailErrMsg = i18n.t('login.noSuchUser')
-                    }
-                  } else {
-                    this.$router.push({
-                      path: '/verify',
-                      query: {
-                        states: 2
-                      }
-                    })
+                  if (res.code == '5') {
+                    this.errorMsg.sendEmailErrMsg = i18n.t('login.noSuchUser')
                   }
-
                 }
               })
             } else {
@@ -292,6 +328,46 @@ export default {
             }
           }
       );
+    },
+
+    ToChangePass(){
+      this.changePsss=true
+    },
+
+    resetPassword(){
+      resetPass({
+        email: this.sendEmailForm.email,
+        password:this.sendEmailForm.password,
+        code:this.sendEmailForm.code
+      }).then(res => {
+        if (res.code == 0) {
+          console.log(res)
+
+        } else {
+          console.log(res)
+          if (res.code == '5') {
+            this.errorMsg.sendEmailErrMsg = i18n.t('login.noSuchUser')
+          }
+        }
+      })
+    }
+  },
+  watch:{
+    hasSend(newValue, oldValue) {
+      if (newValue) {
+        this.timerToken=30;
+        // 启动变换数据计时器
+        const timer = setInterval(() => {
+          // 更新数据显示元素的内容
+          this.timerToken-=1
+        }, 1000);
+
+        // 设置一个30秒后停止计时器
+        setTimeout(() => {
+          clearInterval(timer); // 停止计时器
+          this.hasSend=false
+        }, 30000); // 30秒
+      }
     }
   }
 }
@@ -343,7 +419,8 @@ export default {
 }
 
 button {
-  width: 300px;
+  width: 100%;
+  //width: 300px;
 }
 
 </style>
