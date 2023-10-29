@@ -21,7 +21,7 @@ public class User {
     @Column(name = "id", nullable = false)
     @EqualsAndHashCode.Include
     private Long id;
-    @Column(name = "email")
+    @Column(name = "email",unique = true)
     private String email;
     @Column(name = "password")
     private String password;
