@@ -16,7 +16,6 @@ public class UserSignupRequestVO {
     private String password;
     private String firstName;
     private String lastName;
-    private String avatar;
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime birth;
     private int sex;
