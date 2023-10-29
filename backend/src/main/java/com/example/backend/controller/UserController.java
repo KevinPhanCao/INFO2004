@@ -2,6 +2,7 @@ package com.example.backend.controller;
 
 import javax.validation.Valid;
 
+import com.example.backend.controller.model.UserIdResponseVO;
 import com.example.backend.controller.model.UserInfoRequestV0;
 import com.example.backend.controller.model.UserResponseV0;
 import com.example.backend.entity.Follow;
@@ -45,28 +46,34 @@ public class UserController {
 
 
     @PostMapping("/signup/individual")
-    public void signupUser(@Valid @RequestBody UserSignupRequestVO requestVO) {
+    public UserIdResponseVO signupUser(@Valid @RequestBody UserSignupRequestVO requestVO) {
         User user = new User();
         BeanUtils.copyProperties(requestVO, user);
         if (userRepository.existsByEmail(user.getEmail())) {
             throw new BackendException(ErrorEnum.ERROR, "Email is already in use");
         }
         user = userService.signup(user);
+        UserIdResponseVO responseVO = new UserIdResponseVO();
+        responseVO.setId(user.getId());
         Authentication authentication = UsernamePasswordAuthenticationToken.authenticated(
                 new com.example.backend.security.user.User(user), user.getPassword(),
                 Collections.emptySet());
         SecurityContextHolder.getContext().setAuthentication(authentication);
+        return responseVO;
     }
 
     @PostMapping("/signup/organization")
-    public void signupOrganization(@Valid @RequestBody UserSignupRequestVO requestVO) {
+    public UserIdResponseVO signupOrganization(@Valid @RequestBody UserSignupRequestVO requestVO) {
         User user = new User();
         BeanUtils.copyProperties(requestVO, user);
         user = userService.signup(user);
+        UserIdResponseVO responseVO = new UserIdResponseVO();
+        responseVO.setId(user.getId());
         Authentication authentication = UsernamePasswordAuthenticationToken.authenticated(
                 new com.example.backend.security.user.User(user), user.getPassword(),
                 Collections.emptySet());
         SecurityContextHolder.getContext().setAuthentication(authentication);
+        return responseVO;
     }
 
     @PostMapping("/update")
