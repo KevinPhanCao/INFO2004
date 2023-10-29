@@ -87,6 +87,7 @@ export default {
     SignOut() {
       //this.$store.commit('$_signOut');
       Cookies.remove('userToken');
+      this.$store.commit('$_signOut')
       this.$store.commit('$_setRedirectRoute','')
       this.$emit('change_login_status', false)
       this.isLogin=false

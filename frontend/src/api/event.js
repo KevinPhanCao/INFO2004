@@ -122,3 +122,13 @@ export function recommendEvents() {
         console.log(error)
     });
 }
+
+//我参加的活动
+export function myEvents() {
+    return request({
+        url: '/event/myParticipate',
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
