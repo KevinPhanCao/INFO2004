@@ -93,7 +93,7 @@
                     <div>
                       <h2 style="color: #e74477">{{ event.name }}
                         <!--控制按钮-->
-                          <el-button v-show="same_user=='same'" type="primary" icon="el-icon-edit" size="mini"  style="margin-left: 40px;" circle></el-button>
+                          <el-button v-show="same_user=='same'" @click="goPublishEvent_update(event.id)" type="primary" icon="el-icon-edit" size="mini"  style="margin-left: 40px;" circle></el-button>
                           <el-button v-show="same_user=='same'" type="danger" icon="el-icon-delete" size="mini" style="margin-left: 10px;" circle></el-button>
                       </h2>
                       <!--描述-->
@@ -213,9 +213,6 @@
                     <!--活动信息-->
                     <div>
                       <h2 style="color: #e74477">{{ event.name }}
-                        <!--控制按钮-->
-                        <el-button v-show="same_user=='same'" type="primary" icon="el-icon-edit" size="mini"  style="margin-left: 40px;" circle></el-button>
-                        <el-button v-show="same_user=='same'" type="danger" icon="el-icon-delete" size="mini" style="margin-left: 10px;" circle></el-button>
                       </h2>
                       <!--描述-->
                       <div style="margin-bottom: 20px;color: #474747;min-height: 120px">
@@ -447,6 +444,14 @@ export default {
     //去发布活动页面
     goPublishEvents(){
       this.$router.push('/publishEvent')
+    },
+    goPublishEvent_update(eventID){
+      this.$router.push({
+        path: '/publishEvent',
+        query: {
+          eventID: eventID.toString()
+        }
+      })
     },
 
     //去搜索活动页
