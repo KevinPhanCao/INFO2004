@@ -144,3 +144,15 @@ export function publishEvent(data) {
         console.log(error)
     });
 }
+
+//更新活动
+export function updateEvent(data) {
+    return request({
+        url: '/event/events',
+        method: 'save',
+        data,
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
