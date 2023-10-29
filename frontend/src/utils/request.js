@@ -18,6 +18,10 @@ instance.interceptors.request.use(function (config) {
     /*if(Cookies.get('userToken')){
         Cookies.set("userToken", 'What are you doing', { expires: 7 });
     }*/
+    /*console.log("COOKIE")
+    console.log(config.headers)
+    console.log(config.headers.Cookie)*/
+    /*console.log(window.sessionStorage)*/
     return config
 }, function (error) {
     // 对请求错误做些什么

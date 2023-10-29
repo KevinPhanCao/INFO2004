@@ -16,7 +16,7 @@ export function submitLogin(data) {
 //signUp
 export function submitSignUp(data) {
     return request({
-        url: '/account/verify',
+        url: '/user/signup/individual',
         method: 'post',
         data
     }, function (error) {
@@ -28,7 +28,7 @@ export function submitSignUp(data) {
 //verify_email
 export function verifyEmail(data) {
     return request({
-        url: '/account/verify_reset',
+        url: '/password/forget',
         method: 'post',
         data
     }, function (error) {
@@ -42,6 +42,18 @@ export function returnToken4SignUp(params) {
     return request({
         url: '/account/signUp',
         params
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
+
+//忘记密码
+export function forgetPass(data) {
+    return request({
+        url: '/password/forget',
+        method: 'post',
+        data
     }, function (error) {
         // 对请求错误做些什么
         console.log(error)

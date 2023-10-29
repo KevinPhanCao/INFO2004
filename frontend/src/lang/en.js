@@ -28,8 +28,6 @@ export default {
         submit: 'Submit',
         problem: 'What kind of problem you have?',
         review: 'Describe your feedback',
-
-
     },
 
     profile:{
@@ -96,6 +94,9 @@ export default {
         passwordLackLetter:'Password must contain at least one letter.',
         passwordNotMatch:'Does not match password field.',
         requireFirstName:'First name is required.',
+        mailExist:'The email address has already been registered',
+        hasSendEmail:'s',
+
         easterEgg:'What are you doing?'
     },
     home:{
