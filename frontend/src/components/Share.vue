@@ -8,6 +8,7 @@
       </div>
       <div >
         <div class="card_container">
+          <!--TODO-->
           <img src="@/assets/images/event1.png" class="image">
         </div>
         <div class="content" >
