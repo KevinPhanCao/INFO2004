@@ -5,7 +5,7 @@
       <NavigationBar :show_full_func="show_full_func" @change_login_status="change_login_status"></NavigationBar>
     </div>
     <div class="body">
-      <Share v-show="!hideShare" @ToHideShare="ToHideShare"></Share>
+      <Share v-show="!hideShare" @ToHideShare="ToHideShare" :eventDetail="event"></Share>
       <!--活动的粗略信息-->
       <div class="event_container">
         <el-tabs type="card" v-model="activeName">

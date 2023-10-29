@@ -13,15 +13,16 @@
         <div class="content" >
           <div class="content_info left" >
             <!--标题-->
-            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">The Opera Gala Concert</div>
+            <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">{{ eventDetail._name }}</div>
 
             <!--日期-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_date">
-              <i class="el-icon-date"></i> &nbsp;31 DECEMBER 2023
+              <i class="el-icon-date"></i> &nbsp;{{ eventDetail.startTime | formatDateShowTime}}至{{ eventDetail.endTime | formatDateShowTime}}
             </div>
             <!--地点-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_info">
-              <i class="el-icon-map-location"></i> &nbsp;<b>SYDNEY OPERA HOUSE</b>
+              <i class="el-icon-map-location"></i> &nbsp;<b>{{ eventDetail._location }}
+            </b>
             </div>
           </div>
           <div class="content_QRcode left" ref="qrCodeUrl">
@@ -36,26 +37,15 @@
 import QRCode from 'qrcodejs2';
 import {ToImage} from '@/utils/domToImg'
 
+import {formatDateShowTime} from "@/utils/formantDate";
+
 export default {
   mounted() {
-    console.log(this.centerDialogVisible)
-    var qrcode = new QRCode(this.$refs.qrCodeUrl, {
-      text: 'xxxx', // 需要转换为二维码的内容
-      width: 90,
-      height: 90,
-      colorDark: '#000000',
-      colorLight: '#ffffff',
-      correctLevel: QRCode.CorrectLevel.H
-    })
+    //console.log(this.centerDialogVisible)
+    console.log(this.eventDetail)
   },
   props:{
-    eventDetail:{
-      img:'1',
-      title:'2',
-      location:'3',
-      date:'4',
-      url:'5'
-    }
+    eventDetail:Object
   },
   data(){
     return{
@@ -68,7 +58,24 @@ export default {
     },
     downloadImg(){
       ToImage(this.$refs.event)
+    },
+    createQRCode(){
+      var qrcode = new QRCode(this.$refs.qrCodeUrl, {
+        text: this.eventDetail._name, // 需要转换为二维码的内容
+        width: 90,
+        height: 90,
+        colorDark: '#000000',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      })
     }
+  },watch: {
+    'eventDetail._name'(newValue, oldValue){
+      this.createQRCode()
+    }
+  },
+  filters:{
+    formatDateShowTime
   }
 }
 </script>
