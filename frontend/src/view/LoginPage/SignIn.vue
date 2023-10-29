@@ -82,7 +82,7 @@
         <div v-show="changePsss">
           <!--密码-->
           <el-form-item :label="$t('login.password')" prop="password">
-            <el-input  type="text" v-model="sendEmailForm.password" autocomplete="off"></el-input>
+            <el-input  type="text" v-model="sendEmailForm.password" autocomplete="off" show-password></el-input>
           </el-form-item>
 
 
@@ -342,12 +342,24 @@ export default {
       }).then(res => {
         if (res.code == 0) {
           console.log(res)
-
+          this.$alert('修改密码成功', '修改密码成功', {
+            confirmButtonText: '确定',
+            callback: action => {
+              this.changePsss=false
+              location.reload();
+            }
+          });
         } else {
           console.log(res)
           if (res.code == '5') {
             this.errorMsg.sendEmailErrMsg = i18n.t('login.noSuchUser')
-          }
+          }else {}
+          this.$alert('修改失败。这可能是由于服务器问题，请稍后再试', '修改失败', {
+            confirmButtonText: '确定',
+            callback: action => {
+              this.changePsss=false
+            }
+          });
         }
       })
     }
