@@ -37,14 +37,15 @@
             </el-input>
           </el-form-item>
           <el-form-item :label="$t('event.type')" prop="category" :error="errorMsg.categoryErrorMsg">
-            <el-radio v-for="(category,index) in categories" :key="index" v-model="form.category" :label="index">{{ category | capitalizeFirstLetter }}</el-radio>
+            <el-radio v-for="(category,index) in categories" :key="index" v-model="form.category" :label="index+1">{{ category | capitalizeFirstLetter }}</el-radio>
           </el-form-item>
           <el-form-item :label="$t('event.coverImage')" prop="cover">
             <el-upload
                 class="upload-demo"
                 drag
-                action="https://jsonplaceholder.typicode.com/posts/"
-                multiple>
+                action="http://localhost:8080/event/upload-cover"
+                multiple
+                :on-success="handleUploadSuccess">
               <i class="el-icon-upload"></i>
               <div class="el-upload__text">{{$t('event.dragFiles')}}<em>{{$t('event.upload')}}</em></div>
               <div class="el-upload__tip" slot="tip">{{$t('event.onlyJpg')}}</div>
@@ -83,6 +84,7 @@
 </template>
 
 <script>
+import axios from 'axios';
 import NavigationBar from '@/components/NavigationBar.vue';
 import i18n from '@/lang';
 import {getEventCategory} from "@/api/event";
@@ -187,10 +189,22 @@ export default {
     }
   },
   methods: {
+    handleUploadSuccess(response, file) {
+      console.log(response)
+      // 这里应该获取后端返回的图片URL，并存储到你的表单数据中
+      this.form.cover = response;
+
+    },
     /*登录验证
      *这里不止是对rules进行校验，后端校验的内容也会出现在这里 */
     /*Submit form event (interaction with backend)*/
     onSubmit(formName) {
+      // axios.post('http://localhost:8080/event/upload-richtxt', { richText: this.form.description }).then(response => {
+      //   this.form.description = response.data; // 设置经过处理的富文本
+      //   // 然后继续你的其他提交逻辑...
+      // }).catch(error => {
+      //   console.error("Error uploading rich text:", error);
+      // });
       this.$refs.formRef.validate((valid) => {
             //let password = encrypt(this.loginForm.password)
             this.errorMsg.nameErrorMsg='',
@@ -237,6 +251,7 @@ export default {
                   }
                 })
               }else{
+                console.log(this.form.cover)
                 //如果不是更新活动，就创建活动
                 publishEvent({
                   name:this.form.name,
