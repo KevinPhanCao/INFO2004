@@ -1,5 +1,6 @@
 package com.example.backend.controller;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -55,6 +56,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.web.multipart.MultipartFile;
 
 import static com.example.backend.util.RichText.sanitizeHTML;
+import static com.example.backend.util.SavePictureToLocal.*;
 
 @RestController
 @RequestMapping("/event")
@@ -124,13 +126,22 @@ public class EventController {
     * 显然有待 负责图片的哥们来修改
     * */
     @PostMapping("/events")
-    public ResponseEntity<EventResponseVO> createEvent(@Parameter(hidden = true) User user, @Valid @RequestBody EventRequestVO requestVO) {
+    public ResponseEntity<EventResponseVO> createEvent(@Parameter(hidden = true) User user, @Valid @RequestBody EventRequestVO requestVO) throws IOException {
+        //should be ==, Use != to test
         if(user.getUser().getOrganization()!=null){
             if(eventRepository.findAllByUser_Id(user.getUser().getId()).size()>2)
                 throw new BackendException(ErrorEnum.ERROR,"individual can only publish one activity");
         }
         Event event = new Event();
         BeanUtils.copyProperties(requestVO, event);
+        event.setPicture("EventCoverUploads/default.png");
+//        if (requestVO.getPictureFile() != null && !requestVO.getName().isEmpty()) {
+//            try {
+//                event.setPicture(saveCoverFileToStorage(requestVO.getPictureFile(),requestVO.getName()));
+//            } catch (NullPointerException e) {
+//                throw new NullPointerException("Error saving the cover file to storage.");
+//            }
+//        }
         String descriptionWithImages = requestVO.getDescription();
         if (requestVO.getImageUrls() != null) {
             for (String imageUrl : requestVO.getImageUrls()) {
@@ -166,7 +177,24 @@ public class EventController {
         return ResponseEntity.ok(responseVO);
     }
 
-
+    @PutMapping("/upload-cover")
+    public ResponseEntity<String> uploadCover(@RequestParam("file") MultipartFile file) {
+        try {
+            String coverURL = saveCoverFileToStorage(file);
+            return ResponseEntity.ok(coverURL);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+    @PostMapping("/upload-richtxt")
+    public ResponseEntity<String> uploadRichTxt(@RequestParam("richText") String richText) {
+        try {
+            String processedText = saveRichTxt(richText);
+            return ResponseEntity.ok(processedText);
+        } catch (IOException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error processing the rich text.");
+        }
+    }
     /*
     *修改event方法，10月26日晚测试成功
     * */

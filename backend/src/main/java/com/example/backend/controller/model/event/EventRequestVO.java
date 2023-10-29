@@ -12,6 +12,7 @@
     import com.fasterxml.jackson.annotation.JsonFormat;
 
     import lombok.Data;
+    import org.springframework.web.multipart.MultipartFile;
 
 
     @Data
@@ -36,8 +37,8 @@
         @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
         private Timestamp endTime;
         private String detail;
-        private String picture;
-
+        //private String picture;
+        private MultipartFile pictureFile;
         private List<String> imageUrls;
     }
 
