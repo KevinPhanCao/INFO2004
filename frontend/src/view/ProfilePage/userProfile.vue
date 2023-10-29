@@ -6,9 +6,7 @@
 
         <div class="avatar">
           <router-link to="/avatar/:userId">
-            <el-avatar>
-              <img src="@/assets/logo.png">
-            </el-avatar>
+            <el-avatar size="small" :src="avatarUrl"></el-avatar>
           </router-link>
         </div>
 
