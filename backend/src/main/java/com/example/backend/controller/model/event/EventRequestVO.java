@@ -26,7 +26,6 @@
         private String location;
         private Double latitude;
         private Double longitude;
-
         private Long categoryId;
         private String keyword;
         @NotNull(message = "allowedSize should not be empty")
