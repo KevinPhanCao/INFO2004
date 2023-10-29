@@ -33,7 +33,7 @@ public class User {
     private String avatar;
     @Column(name = "birth")
     private LocalDateTime birth;
-    @Column(name = "sex")//1 man : 0 woman
+    @Column(name = "sex")//1 woman : 0 unknown 2:man
     private int sex;
     @OneToOne
     @JoinColumn(name = "org_id")

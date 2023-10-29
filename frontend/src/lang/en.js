@@ -166,5 +166,6 @@ export default {
         descriptive:'Descriptive text',
         publish:'Publish',
         reset:'Reset',
+        eventLocation:'Location'
     }
 }

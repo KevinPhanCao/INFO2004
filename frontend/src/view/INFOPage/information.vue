@@ -32,8 +32,8 @@
                 </div>
                  <!--性别-->
                 <div class="left">
-                  <i class="el-icon-male sexual" v-show="user_info.sexual==1" style="color: #2865ee"></i>
-                  <i class="el-icon-female sexual" v-show="user_info.sexual==0" style="color: #ec467a"></i>
+                  <i class="el-icon-male sexual" v-show="user_info.sexual==2" style="color: #2865ee"></i>
+                  <i class="el-icon-female sexual" v-show="user_info.sexual==1" style="color: #ec467a"></i>
                 </div>
 
               </h3>
@@ -51,6 +51,7 @@
             </div>
 
             <div class="follow_info">
+              <div style="clear: both;"></div>
               <span>被关注量:</span>
               <span style="margin-left: 2px">{{ follow_info.followednum }}</span>
               <span v-show="!isLogin">
@@ -69,11 +70,18 @@
 
         </div>
         <!--发布的活动-->
-        <div class="events_related" style="margin-top: 30px">
+        <div v-show="isLogin" class="events_related" style="margin-top: 30px">
           <el-tabs type="border-card">
             <el-tab-pane label="发布的活动" >
+
               <div style="margin-top: 30px"></div>
-              <div class="event_container" v-for="event in event_info">
+              <div v-show="event_info.length<=1" class="empty_notification">
+                  <div>您还没有发布活动</div>
+                  <div style="margin-top: 30px">
+                    <el-button type="primary" plain @click="goPublishEvents">发布活动</el-button>
+                  </div>
+              </div>
+              <div class="event_container" v-show="event_info.length>=1" v-for="event in event_info">
                 <div class="event_info_header">
                   <div class="event_info_header_left left" @click="goEventDetail(event.id)" style="cursor: pointer">
                     <!--TODO-->
@@ -109,29 +117,36 @@
             </el-tab-pane>
             <el-tab-pane :name="this.same_user" label="我参加的活动" >
               <div style="margin-top: 30px"></div>
-              <div class="event_container" v-for="event in attended_event_info">
+              <div v-show="attended_event_info.length<=0" class="empty_notification">>
+                <div>您还没有参加任何活动</div>
+                <div style="margin-top: 30px">
+                  <el-button type="primary" plain @click="goFindEvents">搜索活动</el-button>
+                </div>
+              </div>
+              <div class="event_container" v-show="attended_event_info.length>=1" v-for="event in attended_event_info">
                 <div class="event_info_header">
                   <div class="event_info_header_left left"  @click="goEventDetail(event.id)" style="cursor: pointer">
+                    <!--TODO-->
                     <img src="@/assets/images/event1.png">
                   </div>
                   <!--文本内容-->
                   <div class="event_info_header_right left"  @click="goEventDetail(event.id)" style="cursor: pointer">
                     <!--活动信息-->
                     <div>
-                      <h2 style="color: #e74477">{{ event._name }}</h2>
+                      <h2 style="color: #e74477">{{ event.name }}</h2>
                       <!--描述-->
                       <div style="margin-bottom: 20px;color: #474747;min-height: 120px">
-                        {{ event.description }}
+                        {{event.description}}
                       </div>
 
                       <!--日期-->
                       <div >
                         <i class="el-icon-date"></i>
-                        &nbsp;{{ event._time }}
+                        &nbsp;{{ event.startTime | formatDateShowTime}} 至 {{ event.endTime | formatDateShowTime}}
                       </div>
                       <!--地点-->
                       <div >
-                        <i class="el-icon-map-location"></i> {{ event._location }}
+                        <i class="el-icon-map-location"></i> {{ event.location }}
                       </div>
                     </div>
                   </div>
@@ -140,7 +155,10 @@
             </el-tab-pane>
             <el-tab-pane :name="this.same_user+'2'"  label="可能喜欢的活动">
               <div style="margin-top: 30px"></div>
-              <div class="event_container" v-for="event in preferred_event_info">
+              <div v-show="preferred_event_info.length<=0" class="empty_notification">>
+                很难猜到您的喜好呢，再多看看吧
+              </div>
+              <div class="event_container" v-show="preferred_event_info.length>=1" v-for="event in preferred_event_info">
                 <div class="event_info_header">
                   <div class="event_info_header_left left">
                     <!--TODO-->
@@ -151,6 +169,54 @@
                     <!--活动信息-->
                     <div>
                       <h2 style="color: #e74477" >{{ event.name }}</h2>
+                      <!--描述-->
+                      <div style="margin-bottom: 20px;color: #474747;min-height: 120px">
+                        {{ event.description }}
+                      </div>
+
+                      <!--日期-->
+                      <div >
+                        <i class="el-icon-date"></i>
+                        &nbsp;{{ event.startTime | formatDateShowTime}} 至 {{ event.endTime | formatDateShowTime}}
+                      </div>
+                      <!--地点-->
+                      <div >
+                        <i class="el-icon-map-location"></i> {{ event.location }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </el-tab-pane>
+          </el-tabs>
+        </div>
+        <!--未登录-->
+        <div v-show="!isLogin" class="events_related" style="margin-top: 30px">
+          <el-tabs type="border-card">
+            <el-tab-pane label="发布的活动" >
+
+              <div style="margin-top: 30px"></div>
+              <div v-show="event_info.length<=1" class="empty_notification">
+                <div>您还没有发布活动</div>
+                <div style="margin-top: 30px">
+                  <el-button type="primary" plain @click="goPublishEvents">发布活动</el-button>
+                </div>
+              </div>
+              <div class="event_container" v-show="event_info.length>=1" v-for="event in event_info">
+                <div class="event_info_header">
+                  <div class="event_info_header_left left" @click="goEventDetail(event.id)" style="cursor: pointer">
+                    <!--TODO-->
+                    <img src="@/assets/images/event1.png">
+                  </div>
+                  <!--文本内容-->
+                  <div class="event_info_header_right left" @click="goEventDetail(event.id)" style="cursor: pointer">
+                    <!--活动信息-->
+                    <div>
+                      <h2 style="color: #e74477">{{ event.name }}
+                        <!--控制按钮-->
+                        <el-button v-show="same_user=='same'" type="primary" icon="el-icon-edit" size="mini"  style="margin-left: 40px;" circle></el-button>
+                        <el-button v-show="same_user=='same'" type="danger" icon="el-icon-delete" size="mini" style="margin-left: 10px;" circle></el-button>
+                      </h2>
                       <!--描述-->
                       <div style="margin-bottom: 20px;color: #474747;min-height: 120px">
                         {{ event.description }}
@@ -183,7 +249,7 @@ import {follow} from "@/api/account";
 import {removeFollow} from "@/api/account";
 import {getUserInfo} from "@/api/account";
 import {followedNum, isFollowed} from "../../api/account";
-import {findEventsById, recommendEvents} from "../../api/event";
+import {findEventsById, myEvents, recommendEvents} from "../../api/event";
 import {formatDateShowTime} from "@/utils/formantDate";
 import Cookies from "js-cookie";
 
@@ -210,6 +276,8 @@ export default {
           console.log('same')
           this.same_user='same'
 
+          /*查询我参加的活动*/
+          this.refreshMyEvents()
           /*查询推荐活动*/
           this.refreshRecommendEvents()
         }
@@ -291,16 +359,7 @@ export default {
         individual:true,*/
       },
       event_info:[],
-      attended_event_info:[
-        {
-          _id:'123',
-          _name:'The Opera Gala Concert',
-          _img:'@/assets/images/event1.png',
-          description:'sads asddsa asdasdas adsada',
-          _time:'31 DECEMBER 2023',
-          _location:'SYDNEY OPERA HOUSE'
-        },
-      ],
+      attended_event_info:[],
       preferred_event_info:[],
     }
   },
@@ -344,6 +403,19 @@ export default {
         this.refreshRecommendEvents()
         }
       },*/
+    refreshMyEvents(){
+      myEvents().then(res => {
+        if (res.code == 0) {
+          console.log(res.data)
+          this.attended_event_info=res.data
+        }
+        else {
+          console.log('fail')
+          console.log(res)
+        }
+      })
+    },
+
     refreshRecommendEvents(){
       console.log('refreshRecommendEvents')
       recommendEvents().then(res => {
@@ -370,6 +442,18 @@ export default {
       }).then(() => {
         window.scrollTo(0, 0);
       });
+    },
+
+    //去发布活动页面
+    goPublishEvents(){
+      this.$router.push('/publishEvent')
+    },
+
+    //去搜索活动页
+    goFindEvents(){
+      this.$router.push({
+        path: '/findEvents',
+      })
     },
   },
   filters:{

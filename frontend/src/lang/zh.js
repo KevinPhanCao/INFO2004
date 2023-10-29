@@ -160,6 +160,7 @@ export default {
         descriptionRequire:'需要有效的活动描述',
         numRequire:'需要有效的活动参与人数',
         descriptive:'描述文字',
+        eventLocation:'活动地点'
     }
 
 }

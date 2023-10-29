@@ -126,9 +126,9 @@ public class EventController {
     * 显然有待 负责图片的哥们来修改
     * */
     @PostMapping("/events")
-    public ResponseEntity<EventResponseVO> createEvent(@Parameter(hidden = true) User user, @Valid @RequestBody EventRequestVO requestVO) throws IOException {
-        //should be ==, Use != to test
-        if(user.getUser().getOrganization()!=null){
+
+    public ResponseEntity<EventResponseVO> createEvent(@Parameter(hidden = true) User user, @Valid @RequestBody EventRequestVO requestVO) {
+        if(user.getUser().getOrganization()==null){
             if(eventRepository.findAllByUser_Id(user.getUser().getId()).size()>2)
                 throw new BackendException(ErrorEnum.ERROR,"individual can only publish one activity");
         }
@@ -143,15 +143,15 @@ public class EventController {
 //            }
 //        }
         String descriptionWithImages = requestVO.getDescription();
-        if (requestVO.getImageUrls() != null) {
-            for (String imageUrl : requestVO.getImageUrls()) {
-                if (descriptionWithImages.contains("[img]")) {
-                    descriptionWithImages = descriptionWithImages.replaceFirst("\\[img\\]", "<img src=\"" + imageUrl + "\" alt=\"Uploaded image\" />");
-                } else {
-                    break; // No more [img] tags left in the description
-                }
-            }
-        }
+//        if (requestVO.getImageUrls() != null) {
+//            for (String imageUrl : requestVO.getImageUrls()) {
+//                if (descriptionWithImages.contains("[img]")) {
+//                    descriptionWithImages = descriptionWithImages.replaceFirst("\\[img\\]", "<img src=\"" + imageUrl + "\" alt=\"Uploaded image\" />");
+//                } else {
+//                    break; // No more [img] tags left in the description
+//                }
+//            }
+//        }
         requestVO.setDescription(sanitizeHTML(descriptionWithImages));
         String placeId = googleMapService.getPlaceIdByAddress(requestVO.getLocation());
         if (placeId != null){
