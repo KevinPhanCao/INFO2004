@@ -106,5 +106,36 @@ public class SavePictureToLocal {
         return "http://localhost:8080/EventUploads/" + newFileName;
 
     }
+    public static String saveFileToStorage(MultipartFile file, String originalFileName) throws IOException {
+        // Define the base directory.
+        String baseDir = "uploads";
+
+        // Create the directory if it doesn't exist
+        Path dirPath = Paths.get(baseDir);
+        if (!Files.exists(dirPath)) {
+            Files.createDirectories(dirPath);
+        }
+
+        // Get the file extension from the original file name
+        String fileExtension = getFileExtension(Objects.requireNonNull(file.getOriginalFilename()));
+
+        // Construct file path with userId
+        String newFileName = originalFileName + fileExtension;
+        Path filePath = dirPath.resolve(newFileName);
+
+        // Check for file name collision and adjust the file name if necessary
+        int counter = 1;
+        while (Files.exists(filePath)) {
+            newFileName = originalFileName + "_" + counter + fileExtension;
+            filePath = dirPath.resolve(newFileName);
+            counter++;
+        }
+
+        // Save the file to the file system
+        Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
+
+        // Return the path or URL. Here we return the relative path.
+        return filePath.toString();
+    }
 
 }
