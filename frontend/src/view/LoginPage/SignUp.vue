@@ -158,10 +158,10 @@ export default {
                   Cookies.set("userToken", 123456, {expires: 0.5});
                   this.$store.commit('$_setId', res.data.id);
                   //email
-                  this.$store.commit('$_setEmail', res.data.username)
+                  this.$store.commit('$_setEmail', this.loginForm.email)
                   //name
-                  this.$store.commit('$_setFirstName', res.data.firstName)
-                  this.$store.commit('$_setLastName', res.data.lastName)
+                  this.$store.commit('$_setFirstName', this.loginForm.firstName)
+                  this.$store.commit('$_setLastName', this.loginForm.lastName)
 
                   //跳转
                   let redirectRoute = this.$store.getters.getRedirectRoute;
