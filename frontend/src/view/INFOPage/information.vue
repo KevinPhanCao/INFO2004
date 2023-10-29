@@ -135,18 +135,19 @@
                 </div>
               </div>
             </el-tab-pane>
-            <el-tab-pane :name="this.same_user+'2'"  label="可能喜欢的活动" >
+            <el-tab-pane :name="this.same_user+'2'"  label="可能喜欢的活动">
               <div style="margin-top: 30px"></div>
               <div class="event_container" v-for="event in preferred_event_info">
                 <div class="event_info_header">
                   <div class="event_info_header_left left">
+                    <!--TODO-->
                     <img src="@/assets/images/event1.png">
                   </div>
                   <!--文本内容-->
                   <div class="event_info_header_right left">
                     <!--活动信息-->
                     <div>
-                      <h2 style="color: #e74477">{{ event._name }}</h2>
+                      <h2 style="color: #e74477">{{ event.name }}</h2>
                       <!--描述-->
                       <div style="margin-bottom: 20px;color: #474747;min-height: 120px">
                         {{ event.description }}
@@ -155,11 +156,11 @@
                       <!--日期-->
                       <div >
                         <i class="el-icon-date"></i>
-                        &nbsp;{{ event._time }}
+                        &nbsp;{{ event.startTime | formatDateShowTime}} 至 {{ event.endTime | formatDateShowTime}}
                       </div>
                       <!--地点-->
                       <div >
-                        <i class="el-icon-map-location"></i> {{ event._location }}
+                        <i class="el-icon-map-location"></i> {{ event.location }}
                       </div>
                     </div>
                   </div>
@@ -179,7 +180,7 @@ import {follow} from "@/api/account";
 import {removeFollow} from "@/api/account";
 import {getUserInfo} from "@/api/account";
 import {followedNum, isFollowed} from "../../api/account";
-import {findEventsById} from "../../api/event";
+import {findEventsById, recommendEvents} from "../../api/event";
 import {formatDateShowTime} from "@/utils/formantDate";
 
 export default {
@@ -201,6 +202,9 @@ export default {
         if(this.$store.getters.getId == this.$route.query.userId ){
           console.log('same')
           this.same_user='same'
+
+          /*查询推荐活动*/
+          this.refreshRecommendEvents()
         }
         else {
           /*标记为不是一个人*/
@@ -254,8 +258,6 @@ export default {
     })
 
   },
-
-
   components: {
     NavigationBar
   },
@@ -291,32 +293,7 @@ export default {
           _location:'SYDNEY OPERA HOUSE'
         },
       ],
-      preferred_event_info:[
-        {
-          _id:'123',
-          _name:'The Opera Gala Concert',
-          _img:'@/assets/images/event1.png',
-          description:'sads asddsa asdasdas adsada',
-          _time:'31 DECEMBER 2023',
-          _location:'SYDNEY OPERA HOUSE'
-        },
-        {
-          _id:'123',
-          _name:'The Opera Gala Concert',
-          _img:'@/assets/images/event1.png',
-          description:'sads asddsa asdasdas adsada',
-          _time:'31 DECEMBER 2023',
-          _location:'SYDNEY OPERA HOUSE'
-        },
-        {
-          _id:'123',
-          _name:'The Opera Gala Concert',
-          _img:'@/assets/images/event1.png',
-          description:'sads asddsa asdasdas adsada',
-          _time:'31 DECEMBER 2023',
-          _location:'SYDNEY OPERA HOUSE'
-        },
-      ],
+      preferred_event_info:[],
     }
   },
   methods: {
@@ -346,6 +323,28 @@ export default {
         }
       })
     },
+    refreshTabs(tab){
+      let event_id=tab.$el.id
+      if (event_id.endsWith("same")){
+        console.log("same")
+      }else if(event_id.endsWith("same2")) {
+        console.log("same2")
+        this.refreshRecommendEvents()
+        }
+      },
+    refreshRecommendEvents(){
+      console.log('refreshRecommendEvents')
+      recommendEvents().then(res => {
+        if (res.code == 0) {
+          console.log(res.data)
+          this.preferred_event_info=res.data
+        }
+        else {
+          console.log('fail')
+          console.log(res)
+        }
+      })
+    }
   },
   filters:{
     formatDateShowTime

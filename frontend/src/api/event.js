@@ -112,3 +112,13 @@ export function findEventsById(params) {
         console.log(error)
     });
 }
+
+//推荐的活动
+export function recommendEvents() {
+    return request({
+        url: '/event/recommend',
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}
