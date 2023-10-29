@@ -132,3 +132,15 @@ export function myEvents() {
         console.log(error)
     });
 }
+
+//发布活动
+export function publishEvent(data) {
+    return request({
+        url: '/event/events',
+        method: 'post',
+        data,
+    }, function (error) {
+        // 对请求错误做些什么
+        console.log(error)
+    });
+}

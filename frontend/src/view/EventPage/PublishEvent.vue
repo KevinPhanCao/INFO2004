@@ -2,11 +2,11 @@
   <div class="findEvents">
     <div class="header">
       <!--导航栏-->
-      <NavigationBar :show_full_func="show_full_func"></NavigationBar>
+      <NavigationBar :show_full_func="show_full_func" ></NavigationBar>
     </div>
     <div class="body">
       <div class="form_container">
-        <el-form ref="form" :model="form" label-width="240px">
+        <el-form ref="formRef" :model="form" :rules="loginForm_rules" label-width="240px">
           <el-form-item :label="$t('event.eventName')" prop="name" :error="errorMsg.nameErrorMsg">
             <el-input v-model="form.name"></el-input>
           </el-form-item>
@@ -14,6 +14,7 @@
             <el-date-picker
                 v-model="form.time"
                 type="datetimerange"
+                value-format="timestamp"
                 :range-separator="$t('event.to')"
                 :start-placeholder="$t('event.startTime')"
                 :end-placeholder="$t('event.endTime')"
@@ -21,7 +22,10 @@
             </el-date-picker>
           </el-form-item>
           <el-form-item :label="$t('event.participateNum')" prop="maxSize" :error="errorMsg.maxSizeErrorMsg">
-            <el-input-number v-model="form.maxSize" @change="handleChange" :min="1" :label="$t('event.descriptive')"></el-input-number>
+            <el-input-number v-model="form.maxSize" :min="1" :label="$t('event.descriptive')"></el-input-number>
+          </el-form-item>
+          <el-form-item :label="$t('event.eventLocation')" prop="location" :error="errorMsg.locationErrorMsg">
+            <el-input v-model="form.location"></el-input>
           </el-form-item>
           <el-form-item :label="$t('event.descripition')" prop="description" :error="errorMsg.descriptionErrorMsg">
             <el-input
@@ -33,12 +37,7 @@
             </el-input>
           </el-form-item>
           <el-form-item :label="$t('event.type')" prop="category" :error="errorMsg.categoryErrorMsg">
-            <el-checkbox-group v-model="form.category">
-              <el-checkbox label="美食/餐厅线上活动" name="type"></el-checkbox>
-              <el-checkbox label="地推活动" name="type"></el-checkbox>
-              <el-checkbox label="线下主题活动" name="type"></el-checkbox>
-              <el-checkbox label="单纯品牌曝光" name="type"></el-checkbox>
-            </el-checkbox-group>
+            <el-radio v-for="(category,index) in categories" :key="index" v-model="form.category" :label="index">{{ category | capitalizeFirstLetter }}</el-radio>
           </el-form-item>
           <el-form-item :label="$t('event.coverImage')" prop="cover">
             <el-upload
@@ -86,9 +85,22 @@
 <script>
 import NavigationBar from '@/components/NavigationBar.vue';
 import i18n from '@/lang';
+import {getEventCategory} from "@/api/event";
+import {publishEvent} from "../../api/event";
+import {capitalizeFirstLetter} from "@/utils/formantDate";
 
 export default {
   mounted() {
+    //获取类别
+    getEventCategory().then(res => {
+      if (res.code == 0) {
+        console.log(res.data)
+        this.categories=res.data;
+      } else {
+        console.log('fail')
+        console.log(res)
+      }
+    })
   },
   components: {
     NavigationBar
@@ -97,12 +109,14 @@ export default {
     return {
       /*展示导航栏的内容*/
       show_full_func: true, //是否显示导航栏
+      categories:[],
       /*表单*/
       form: {
         name: '',
         time:'',
         description:'',
         category:'',
+        location:'',
         maxSize:1,
         tags:[],
         cover:'',
@@ -139,6 +153,7 @@ export default {
         descriptionErrorMsg:'',
         maxSizeErrorMsg:'',
         categoryErrorMsg:'',
+        locationErrorMsg:''
       },
       inputVisible: false,
       inputValue: ''
@@ -149,26 +164,50 @@ export default {
      *这里不止是对rules进行校验，后端校验的内容也会出现在这里 */
     /*Submit form event (interaction with backend)*/
     onSubmit(formName) {
-      this.$refs.loginFormRef.validate((valid) => {
+      this.$refs.formRef.validate((valid) => {
             //let password = encrypt(this.loginForm.password)
             this.errorMsg.nameErrorMsg='',
             this.errorMsg.timeErrorMsg = ''
             this.errorMsg.descriptionErrorMsg=''
             this.errorMsg.categoryErrorMsg=''
             this.errorMsg.maxSizeErrorMsg=''
-            /*if (valid) {
-              submitLogin({
+            if (valid) {
+              console.log(this.form)
+              publishEvent({
+                name:this.form.name,
+                description:this.form.description,
+                location:this.form.location,
+                startTime:this.form.time[0],
+                endTime:this.form.time[1],
+                categoryId:this.form.category,
+                keyword:this.form.tags.toString()
               }).then(res => {
                 if (res.code == 0) {
-                  ;
+                  console.log(res.data)
+                  //提示成功
+                  this.$alert('发布成功，下面将跳转到个人中心页', '发布成功', {
+                    confirmButtonText: '确定',
+                    callback: action => {
+                      /*去访问个人页面*/
+                      this.$router.push({
+                        path: '/information',
+                        query: {
+                          userId: this.$store.getters.getId
+                        }
+                      })
+                    }
+                  });
+
                 } else {
-                  ;
+                  this.$alert('发布失败，请稍后再试', '发布失败', {
+                    confirmButtonText: '确定',
+                  });
                 }
               })
             } else {
               console.log('error submit!!');
               return false;
-            }*/
+            }
           }
       );
     },
@@ -191,6 +230,8 @@ export default {
       this.inputVisible = false;
       this.inputValue = '';
     }
+  }, filters:{
+    capitalizeFirstLetter
   }
 }
 </script>
