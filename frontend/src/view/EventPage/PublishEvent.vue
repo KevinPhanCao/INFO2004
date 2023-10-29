@@ -75,7 +75,7 @@
           </el-form-item>
           <el-form-item>
             <el-button type="primary" @click="onSubmit('form')">{{$t('event.publish')}}</el-button>
-            <el-button>{{$t('event.reset')}}</el-button>
+            <el-button @click="resetForm('formRef')">{{$t('event.reset')}}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -146,7 +146,7 @@ export default {
         description:'',
         category:'',
         location:'',
-        maxSize:100,
+        maxSize:1,
         tags:[],
         cover:'',
       },
@@ -166,6 +166,11 @@ export default {
         description: [
           {
             required: true, message:i18n.t('event.descriptionRequire'), trigger: 'blur'
+          }
+        ],
+        location:[
+          {
+            required: true, message:i18n.t('event.locationRequire'), trigger: 'blur'
           }
         ],
         maxSize:[
@@ -312,6 +317,9 @@ export default {
       }
       this.inputVisible = false;
       this.inputValue = '';
+    },
+    resetForm(formName) {
+      this.$refs[formName].resetFields();
     }
   }, filters:{
     capitalizeFirstLetter

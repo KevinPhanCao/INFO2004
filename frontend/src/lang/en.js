@@ -193,6 +193,7 @@ export default {
         Female:'Female',
         Unkonwn:'Unknown',
         publishSuccess:'Publication successful, you will now be redirected to your personal profile page.',
-        publishFail:'Publication failed, please try again later'
+        publishFail:'Publication failed, please try again later',
+        locationRequire:'Location Required'
     }
 }

@@ -188,7 +188,8 @@ export default {
         Female:'女',
         Unkonwn:'未知',
         publishSuccess:'发布成功，下面将跳转到个人中心页',
-        publishFail:'发布失败，请稍后再试'
+        publishFail:'发布失败，请稍后再试',
+        locationRequire:'需要活动位置'
 
     },
 
