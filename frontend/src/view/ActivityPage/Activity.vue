@@ -22,7 +22,31 @@
         </el-menu>
       </el-aside>
       <!--Main -->
-      <el-main>text
+      <el-main>
+
+        <el-table
+          :data="tableData"
+          style="width: 100%">
+          <el-table-column
+            type="index"
+            :index="indexMethod">
+          </el-table-column>
+          <el-table-column
+            prop="date"
+            label="Date"
+            width="180">
+          </el-table-column>
+          <el-table-column
+            prop="name"
+            label="Name"
+            width="180">
+          </el-table-column>
+          <el-table-column
+            prop="address"
+            label="Address">
+          </el-table-column>
+        </el-table>
+
       </el-main>
     </el-container>
   </div>
