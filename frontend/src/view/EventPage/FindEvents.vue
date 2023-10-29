@@ -62,7 +62,7 @@
           <div v-for="(event,index) in events" :key="index" class="TrendingEvents_item card">
             <!--图片-->
             <div class="TrendingEvents_item_img" @click="goEventDetail(event.id)" style="cursor: pointer;">
-              <img src="@/assets/images/event1.png">
+              <img :src="event.picture">
             </div>
             <!--标题-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title" @click="goEventDetail(event.id)" style="cursor: pointer;">
@@ -85,7 +85,7 @@
             <!--发布者-->
             <div class="event_publisher" style="cursor: pointer;">
               <div class="left event_publisher_avatar" @click="goInformation(event.publisherId)">
-                <img src="@/assets/images/event1.png">
+                <img :src="event.publisherAvatar">
               </div>
               <div class="left event_publisher_name"  @click="goInformation(event.publisherId)">
                 {{event.publisherName}}

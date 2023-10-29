@@ -12,7 +12,7 @@
           <el-tab-pane :label="$t('event.info')" name="event_info">
             <div class="event_info_header card">
               <div class="event_info_header_left left">
-                <img src="@/assets/images/event1.png">
+                <img :src="event.picture">
               </div>
               <!--文本内容-->
               <div class="event_info_header_right left">
@@ -120,11 +120,11 @@ export default {
     }).then(res => {
       if (res.code == 0) {
         this.event._name=res.data.name
+        this.event.picture=res.data.picture
         this.event.startTime=res.data.startTime
         this.event.endTime=res.data.endTime
         this.event._location=res.data.location
-        //TODO
-        this.event.publisher_avatar='https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png',
+        this.event.publisher_avatar=res.data.publisherAvatar
         this.event.publisher_name=res.data.publisherName
         this.event.publisher_id=res.data.publisherId
         this.event.nowNum=res.data.numParticipation
@@ -173,6 +173,7 @@ export default {
       event:{
         _name:'',
         startTime:'',
+        picture:'',
         endTime:'',
         _location:'',
         publisher_avatar:'',

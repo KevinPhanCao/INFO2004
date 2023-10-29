@@ -37,7 +37,7 @@
           <div v-for="event in events" class="TrendingEvents_item card" @click="goEventDetail(event.id)">
             <!--图片-->
             <div class="TrendingEvents_item_img">
-              <img src="@/assets/images/event1.png">
+              <img :src="event.picture">
             </div>
             <!--标题-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">{{event.name}}</div>
