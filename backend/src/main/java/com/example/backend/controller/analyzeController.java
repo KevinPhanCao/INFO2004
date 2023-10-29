@@ -28,12 +28,16 @@ public class analyzeController {
     public int[] getSexRatio(Long eventId){
         //先通过event 去 participation 拿到user id，拿到每个user的性别人数。
         List<Participation> participations = participationRepository.findAllByEvent_Id(eventId);
-        int[] res = new int[2];
+        int[] res = new int[3];
         for(Participation participation: participations){
             if(participation.getUser().getSex()==0)
-                res[0]++;
-            else
-                res[1]++;
+                res[2]++;
+            else {
+                if (participation.getUser().getSex() == 1)
+                    res[0]++;
+                else
+                    res[1]++;
+            }
         }
         return res;
 

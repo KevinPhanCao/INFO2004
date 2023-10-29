@@ -29,8 +29,8 @@ public class FollowController {
     }
 
     @GetMapping("/num")
-    public int numFollow(@Parameter(hidden = true) com.example.backend.security.user.User user){
-        List<Follow> allByFollowed_id = followRepository.findAllByFollowed_Id(user.getUser().getId());
+    public int numFollow(Long userId){
+        List<Follow> allByFollowed_id = followRepository.findAllByFollowed_Id(userId);
         return allByFollowed_id.size();
     }
 

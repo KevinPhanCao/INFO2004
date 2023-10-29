@@ -33,6 +33,9 @@ public class PasswordController {
 
     @PostMapping("/forget")
     public void forgetPassword(@Valid @RequestBody ForgetPasswordRequestVO requestVO) {
+        if (userService.findByEmail(requestVO.getEmail()).isEmpty()) {
+            throw new BackendException(ErrorEnum.ERROR, "Email not found");
+        }
         String code = VerifyCodeUtils.generateToken(6);
         codes.put(requestVO.getEmail(), code);
         mailClient.sendMail(requestVO.getEmail(), "Password Reset", "Verify Code: " + code);
