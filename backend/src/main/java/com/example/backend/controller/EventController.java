@@ -173,8 +173,8 @@ public class EventController {
     *修改event方法，10月26日晚测试成功
     * */
     @PutMapping("/events")
-    public void saveEvent(@Parameter(hidden = true) User user,Long id, @Valid @RequestBody EventRequestVO requestVO) {
-        eventService.findById(id).ifPresent(event -> {
+    public void saveEvent(@Parameter(hidden = true) User user, @Valid @RequestBody EventRequestVO requestVO) {
+        eventService.findById(requestVO.getId()).ifPresent(event -> {
             BeanUtils.copyProperties(requestVO, event);
             event.setStartTime(requestVO.getStartTime().toLocalDateTime());
             event.setEndTime(requestVO.getEndTime().toLocalDateTime());
