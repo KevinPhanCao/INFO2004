@@ -85,7 +85,7 @@ export default {
 .share{
   height: 100%;
   width:100%;
-  background-color: rgba(95, 95, 95, 0.2);
+  background-color: rgba(95, 95, 95, 0.8);
   display: flex;
   justify-content: center;
   align-items: center;

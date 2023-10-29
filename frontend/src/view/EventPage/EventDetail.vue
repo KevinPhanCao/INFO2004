@@ -79,10 +79,7 @@
           </el-tab-pane>
           <!--评论-->
           <el-tab-pane :label="$t('event.comments')" name="comments">
-            <div class="empty_notification" v-show="this.messages.length<=0">
-              还没有人评论哦~
-            </div>
-            <div style="margin-left: 20px;margin-top: 50px" v-show="this.messages.length>=1">
+            <div style="margin-left: 20px;margin-top: 50px">
               <Comments :messages="this.messages" :eventID="this.event_id" ></Comments>
             </div>
           </el-tab-pane>

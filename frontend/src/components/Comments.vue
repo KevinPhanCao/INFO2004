@@ -1,5 +1,8 @@
 <template>
   <div class="comment">
+    <div class="empty_notification" v-show="this.messages.length<=0">
+      还没有人评论哦~
+    </div>
     <div v-for="msg in messages">
       <!--头像-->
       <div class="left">
@@ -27,7 +30,7 @@
         <div class="left">
           <el-avatar size="medium" :src="avatarUrl1"></el-avatar>
         </div>
-        <div class="left" style="width: 80%">
+        <div class="left" style="width: 70vw">
           <el-input
               type="textarea" class="left reply_input_text"
               :autosize="{ minRows: 2, maxRows: 20}"
@@ -98,10 +101,24 @@ export default {
   float: left;
 }
 
+.empty_notification{
+  height: 100px;
+  color: #525252;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-direction: column;
+}
+
 .comment{
   padding-left: 20px;
   width: 100%;
   overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
 }
 .content{
   margin-left: 20px;
@@ -140,4 +157,5 @@ export default {
 .reply_input_text{
   margin-left: 20px;
 }
+
 </style>
