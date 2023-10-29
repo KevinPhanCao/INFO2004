@@ -17,21 +17,42 @@
             <template slot="title">
               <span>{{$t('home.helpCenter')}}</span>
             </template>
-              <el-menu-item index="User Guide">{{$t('home.newUserGuide')}}</el-menu-item>
-              <el-menu-item index="Event Guide">{{$t('home.eventGuidelines')}}</el-menu-item>
-              <el-menu-item index="Review Standards">{{$t('home.reviewStandards')}}</el-menu-item>
+              <el-menu-item index="User Guide" @click="changeIMG('User Guide')">{{$t('home.newUserGuide')}}</el-menu-item>
+              <el-menu-item index="Event Guide" @click="changeIMG('Event Guide')">{{$t('home.eventGuidelines')}}</el-menu-item>
+              <el-menu-item index="Review Standards" @click="changeIMG('Review Standards')">{{$t('home.reviewStandards')}}</el-menu-item>
           </el-submenu>
           <el-submenu index="2">
             <template slot="title">
               <span>{{$t('home.aboutUs')}}</span>
             </template>
-              <el-menu-item index="Company Introduction">{{$t('home.companyIntroduction')}}</el-menu-item>
-              <el-menu-item index="Privacy Policy">{{$t('home.privacyPolicy')}}</el-menu-item>
+              <el-menu-item index="Company Introduction" @click="changeIMG('Company Introduction')">{{$t('home.companyIntroduction')}}</el-menu-item>
+              <el-menu-item index="Privacy Policy" @click="changeIMG('Privacy Policy')">{{$t('home.privacyPolicy')}}</el-menu-item>
           </el-submenu>
         </el-menu>
 
       </div>
-      <div class="context left"></div>
+      <div class="context left">
+        <div class="contextImgs" v-show="page=='User Guide' || active_page=='User Guide'">
+          <img src="@/assets/images/ANOPage/ANO_page-0001.jpg">
+        </div>
+        <div class="contextImgs" v-show="page=='Event Guide' || active_page=='Event Guide'">
+          <img src="@/assets/images/ANOPage/ANO_page-0002.jpg">
+        </div>
+        <div class="contextImgs" v-show="page=='Review Standards' || active_page=='Review Standards'">
+          <img src="@/assets/images/ANOPage/ANO_page-0003.jpg">
+        </div>
+        <div class="contextImgs" v-show="page=='Company Introduction' || active_page=='Company Introduction'">
+          <img src="@/assets/images/ANOPage/ANO_page-0004.jpg">
+        </div>
+        <div class="contextImgs" v-show="page=='Privacy Policy' || active_page=='Privacy Policy'">
+          <img src="@/assets/images/ANOPage/ANO_page-0005.jpg">
+          <img src="@/assets/images/ANOPage/ANO_page-0006.jpg">
+          <img src="@/assets/images/ANOPage/ANO_page-0007.jpg">
+        </div>
+
+
+        
+      </div>
     </div>
   </div>
 </div>
@@ -51,12 +72,16 @@ export default {
       /*展示导航栏的内容*/
       show_full_func: true, //是否显示导航栏
       active_page: '',
+      page:'',
     }
   },
   components: {
     NavigationBar
   },
   methods: {
+    changeIMG(page_name){
+      this.page=page_name
+    }
   }
 }
 </script>
@@ -72,11 +97,9 @@ export default {
 /*-----------body-----------*/
 .body{
   min-height: 100%;
-  height: 100%;
   width: 100%;
   margin-bottom: 30px;
   //background-color: #0000d4;
-  overflow:hidden
 }
 
 .body_container{
@@ -97,7 +120,6 @@ export default {
 
 
 .context{
-  height: 100%;
   width: 75%;
   margin-left: 2%;
   //background-color: yellow;
@@ -153,4 +175,10 @@ export default {
   margin-right: 25px;
 }
 
+.contextImgs{
+  width: 90%;
+  img{
+    width: 100%;
+  }
+}
 </style>
