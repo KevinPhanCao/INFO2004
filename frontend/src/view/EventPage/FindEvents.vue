@@ -30,7 +30,7 @@
               </el-form-item>
               <el-form-item :label="$t('event.type')" prop="category">
                 <el-checkbox-group v-model="eventForm.category">
-                  <el-checkbox v-for="category in categories" :label="category | capitalizeFirstLetter" name="category"></el-checkbox>
+                  <el-checkbox v-for="(category,index) in categories" :key="index" :label="category | capitalizeFirstLetter" name="category"></el-checkbox>
                 </el-checkbox-group>
               </el-form-item>
               </div>

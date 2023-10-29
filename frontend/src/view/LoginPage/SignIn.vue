@@ -265,7 +265,7 @@ export default {
                   this.$store.commit('$_setLastName', res.data.lastName)
 
                   //avatar
-                  //this.$store.commit('$_setAvatarUrl', res.data.avatar)
+                  this.$store.commit('$_setAvatarUrl', res.data.avatar)
 
                   //跳转
                   let redirectRoute = this.$store.getters.getRedirectRoute;
