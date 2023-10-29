@@ -75,7 +75,7 @@
             <el-tab-pane label="发布的活动" >
 
               <div style="margin-top: 30px"></div>
-              <div v-show="event_info.length<=1" class="empty_notification">
+              <div v-show="event_info.length<=0" class="empty_notification">
                   <div>您还没有发布活动</div>
                   <div style="margin-top: 30px">
                     <el-button type="primary" plain @click="goPublishEvents">发布活动</el-button>
@@ -88,16 +88,16 @@
                     <img src="@/assets/images/event1.png">
                   </div>
                   <!--文本内容-->
-                  <div class="event_info_header_right left" @click="goEventDetail(event.id)" style="cursor: pointer">
+                  <div class="event_info_header_right left" style="cursor: pointer">
                     <!--活动信息-->
                     <div>
-                      <h2 style="color: #e74477">{{ event.name }}
+                      <h2 style="color: #e74477"><span @click="goEventDetail(event.id)">{{ event.name }}</span>
                         <!--控制按钮-->
-                          <el-button v-show="same_user=='same'" type="primary" icon="el-icon-edit" size="mini"  style="margin-left: 40px;" circle></el-button>
+                          <el-button v-show="same_user=='same'" @click="goPublishEvent_update(event.id)" type="primary" icon="el-icon-edit" size="mini"  style="margin-left: 40px;" circle></el-button>
                           <el-button v-show="same_user=='same'" type="danger" icon="el-icon-delete" size="mini" style="margin-left: 10px;" circle></el-button>
                       </h2>
                       <!--描述-->
-                      <div style="margin-bottom: 20px;color: #474747;min-height: 120px">
+                      <div style="margin-bottom: 20px;color: #474747;min-height: 120px" @click="goEventDetail(event.id)">
                         {{ event.description }}
                       </div>
 
@@ -213,9 +213,6 @@
                     <!--活动信息-->
                     <div>
                       <h2 style="color: #e74477">{{ event.name }}
-                        <!--控制按钮-->
-                        <el-button v-show="same_user=='same'" type="primary" icon="el-icon-edit" size="mini"  style="margin-left: 40px;" circle></el-button>
-                        <el-button v-show="same_user=='same'" type="danger" icon="el-icon-delete" size="mini" style="margin-left: 10px;" circle></el-button>
                       </h2>
                       <!--描述-->
                       <div style="margin-bottom: 20px;color: #474747;min-height: 120px">
@@ -249,7 +246,7 @@ import {follow} from "@/api/account";
 import {removeFollow} from "@/api/account";
 import {getUserInfo} from "@/api/account";
 import {followedNum, isFollowed} from "../../api/account";
-import {findEventsById, myEvents, recommendEvents} from "../../api/event";
+import {findEventsById, myEvents, recommendEvents} from "@/api/event";
 import {formatDateShowTime} from "@/utils/formantDate";
 import Cookies from "js-cookie";
 
@@ -447,6 +444,14 @@ export default {
     //去发布活动页面
     goPublishEvents(){
       this.$router.push('/publishEvent')
+    },
+    goPublishEvent_update(eventID){
+      this.$router.push({
+        path: '/publishEvent',
+        query: {
+          eventID: eventID.toString()
+        }
+      })
     },
 
     //去搜索活动页

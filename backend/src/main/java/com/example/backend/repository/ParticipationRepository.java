@@ -21,4 +21,6 @@ public interface ParticipationRepository extends JpaRepository<Participation,Lon
     void deleteByUser_IdAndEvent_Id(Long userId, Long eventId);
 
     List<Participation> findAllByEvent_Id(Long eventId);
+
+    List<Participation> findAllByEvent_IdOrderByEvent_IdDesc(Long eventId);
 }

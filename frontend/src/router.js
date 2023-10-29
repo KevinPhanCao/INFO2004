@@ -2,11 +2,12 @@ import Vue from 'vue'
 import Router from 'vue-router'
 
 import ElementUI from 'element-ui';
+import locale from "../node_modules/element-ui/lib/locale/lang/en"
 import 'element-ui/lib/theme-chalk/index.css';
 //import { component } from 'vue/types/umd';
 //import { component } from 'vue/types/umd';
 
-Vue.use(ElementUI);
+Vue.use(ElementUI,{locale});
 Vue.use(Router)
 
 export default new Router({

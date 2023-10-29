@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.*;
 import com.example.backend.controller.model.UserSignupRequestVO;
 import com.example.backend.entity.User;
 import com.example.backend.service.OrganizationService;
-import com.example.backend.service.RoleService;
+
 import com.example.backend.service.UserService;
 import org.springframework.web.multipart.MultipartFile;
 

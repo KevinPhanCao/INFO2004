@@ -129,7 +129,7 @@ public class EventServiceImpl implements EventService {
             publishersId.add(follow.getFollowed().getId());
         }
         for(Long publisherId: publishersId){
-            List<Event> allByUser_id = eventRepository.findAllByUser_Id(publisherId);
+            List<Event> allByUser_id = eventRepository.findAllByUser_IdOrderByIdDesc(publisherId);
             res.addAll(allByUser_id);
         }
         return res;

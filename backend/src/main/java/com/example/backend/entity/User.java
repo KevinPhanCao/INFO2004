@@ -38,9 +38,6 @@ public class User {
     @OneToOne
     @JoinColumn(name = "org_id")
     private Organization organization;
-    @OneToOne
-    @JoinColumn(name = "role_id")
-    private Role role;
     @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
     @JsonManagedReference
     private Set<Participation> participations = new HashSet<>();

@@ -17,6 +17,7 @@
 
     @Data
     public class EventRequestVO {
+        private Long id;//update 时 会传入
         @NotEmpty(message = "name should not be empty")
         private String name;
         @NotEmpty(message = "description should not be empty")
