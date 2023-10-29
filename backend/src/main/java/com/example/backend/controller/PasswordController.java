@@ -36,7 +36,7 @@ public class PasswordController {
         if (userService.findByEmail(requestVO.getEmail()).isEmpty()) {
             throw new BackendException(ErrorEnum.ERROR, "Email not found");
         }
-        String code = VerifyCodeUtils.generateToken(6);
+        String code = VerifyCodeUtils.generateToken(4);
         codes.put(requestVO.getEmail(), code);
         mailClient.sendMail(requestVO.getEmail(), "Password Reset", "Verify Code: " + code);
     }
