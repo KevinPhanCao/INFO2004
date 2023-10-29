@@ -12,7 +12,7 @@
           <el-tab-pane :label="$t('event.info')" name="event_info">
             <div class="event_info_header card">
               <div class="event_info_header_left left">
-                <img src="@/assets/images/event1.png">
+                <img :src="event.picture">
               </div>
               <!--文本内容-->
               <div class="event_info_header_right left">
@@ -54,7 +54,7 @@
                   </div>
                   <div v-show="!isLogin">
                     <!--参加活动-->
-                    <span style="font-size: 0.9em;margin-left: 4px;color: gray">登录以参加活动</span>
+                    <span style="font-size: 0.9em;margin-left: 4px;color: gray"> {{$t('event.loginToJoin')}}</span>
                   </div>
                 </div>
               </div>
@@ -64,7 +64,7 @@
             </div>
           </el-tab-pane>
           <el-tab-pane :label="$t('event.statistics')" name="statistics" >
-            <div class="empty_notification" v-if="event.nowNum==0">还没有人参加活动哦~</div>
+            <div class="empty_notification" v-if="event.nowNum==0">{{$t('event.noBodyJoinEvent')}}</div>
             <div class="statistics_container" v-if="event.nowNum!=0">
               <!--年龄分布-->
               <div class="age left">
@@ -120,11 +120,11 @@ export default {
     }).then(res => {
       if (res.code == 0) {
         this.event._name=res.data.name
+        this.event.picture=res.data.picture
         this.event.startTime=res.data.startTime
         this.event.endTime=res.data.endTime
         this.event._location=res.data.location
-        //TODO
-        this.event.publisher_avatar='https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png',
+        this.event.publisher_avatar=res.data.publisherAvatar
         this.event.publisher_name=res.data.publisherName
         this.event.publisher_id=res.data.publisherId
         this.event.nowNum=res.data.numParticipation
@@ -173,6 +173,7 @@ export default {
       event:{
         _name:'',
         startTime:'',
+        picture:'',
         endTime:'',
         _location:'',
         publisher_avatar:'',
@@ -257,11 +258,10 @@ export default {
       }).then(res => {
         if (res.code == 0) {
           this.statistics.age.data= [
-              //TODO
             {value: res.data[0], name: '10~20'},
             {value: res.data[1], name: '20~30'},
             {value: res.data[2], name: '30~50'},
-            {value: res.data[3], name: '50以上'},
+            {value: res.data[3], name:  i18n.t('event.Above50') },
           ]
         } else {
           console.log('fail')
@@ -272,7 +272,7 @@ export default {
         eventId:this.event_id
       }).then(res => {
         if (res.code == 0) {
-          this.statistics.sexual.xAxis=['男','女','未知']
+          this.statistics.sexual.xAxis=[ i18n.t('event.Male'),i18n.t('event.Female'),i18n.t('event.Unkonwn')]
           this.statistics.sexual.data=[
             {
               value: res.data[3],

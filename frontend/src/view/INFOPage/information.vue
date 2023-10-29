@@ -5,7 +5,8 @@
       <NavigationBar :show_full_func="show_full_func" @change_login_status="change_login_status"></NavigationBar>
     </div>
     <div class="body">
-      <div v-show="!user_exists" class="empty_notification"> 该用户不存在~</div>
+      <div v-show="!user_exists" class="empty_notification">
+        {{$t('login.noSuchUser')}}</div>
       <div v-show="user_exists" class="body_container">
         <!--信息界面-->
         <div class="user_info">
@@ -52,14 +53,17 @@
 
             <div class="follow_info">
               <div style="clear: both;"></div>
-              <span>被关注量:</span>
+              <span>{{$t('event.followedBy')}}</span>
               <span style="margin-left: 2px">{{ follow_info.followednum }}</span>
               <span v-show="!isLogin">
-                <el-button @click="goSignIn" type="info" size="mini" style="margin-left: 30px">登陆后关注</el-button>
+                <el-button @click="goSignIn" type="info" size="mini" style="margin-left: 30px">
+                  {{$t('event.FollowAfterLoggingIn')}}</el-button>
                 </span>
               <span v-show="isLogin && same_user=='not_same'">
-                <el-button v-show="!follow_info.followed" @click="ToFollow" type="primary" size="mini" style="margin-left: 10px" >关注</el-button>
-                <el-button v-show="follow_info.followed" @click="CancelFollow" type="info" size="mini" style="margin-left: 10px">取消关注</el-button>
+                <el-button v-show="!follow_info.followed" @click="ToFollow" type="primary" size="mini" style="margin-left: 10px" >
+                  {{$t('event.Follow')}} </el-button>
+                <el-button v-show="follow_info.followed" @click="CancelFollow" type="info" size="mini" style="margin-left: 10px">
+                  {{$t('event.Unfollow')}}</el-button>
               </span>
 
             </div>
@@ -72,20 +76,19 @@
         <!--发布的活动-->
         <div v-show="isLogin" class="events_related" style="margin-top: 30px">
           <el-tabs type="border-card">
-            <el-tab-pane label="发布的活动" >
+            <el-tab-pane :label="$t('event.PublishedEvents')" >
 
               <div style="margin-top: 30px"></div>
               <div v-show="event_info.length<=0" class="empty_notification">
-                  <div>您还没有发布活动</div>
+                  <div>{{$t('event.noPostedEvent')}}</div>
                   <div style="margin-top: 30px">
-                    <el-button type="primary" plain @click="goPublishEvents">发布活动</el-button>
+                    <el-button type="primary" plain @click="goPublishEvents">{{$t('home.publishEvents')}}</el-button>
                   </div>
               </div>
               <div class="event_container" v-show="event_info.length>=1" v-for="event in event_info">
                 <div class="event_info_header">
                   <div class="event_info_header_left left" @click="goEventDetail(event.id)" style="cursor: pointer">
-                    <!--TODO-->
-                    <img src="@/assets/images/event1.png">
+                    <img :src="event_info.picture">
                   </div>
                   <!--文本内容-->
                   <div class="event_info_header_right left" style="cursor: pointer">
@@ -104,7 +107,7 @@
                       <!--日期-->
                       <div >
                         <i class="el-icon-date"></i>
-                        &nbsp;{{ event.startTime | formatDateShowTime}} 至 {{ event.endTime | formatDateShowTime}}
+                        &nbsp;{{ event.startTime | formatDateShowTime}} {{$t('event.To')}} {{ event.endTime | formatDateShowTime}}
                       </div>
                       <!--地点-->
                       <div >
@@ -115,19 +118,19 @@
                 </div>
               </div>
             </el-tab-pane>
-            <el-tab-pane :name="this.same_user" label="我参加的活动" >
+            <el-tab-pane :name="this.same_user" :label="$t('event.ParticipatingEvents')" >
               <div style="margin-top: 30px"></div>
-              <div v-show="attended_event_info.length<=0" class="empty_notification">>
-                <div>您还没有参加任何活动</div>
+              <div v-show="attended_event_info.length<=0" class="empty_notification">
+                <div>{{$t('event.notJoinEvent')}}</div>
                 <div style="margin-top: 30px">
-                  <el-button type="primary" plain @click="goFindEvents">搜索活动</el-button>
+                  <el-button type="primary" plain @click="goFindEvents">
+                    {{$t('event.searchEvent')}}</el-button>
                 </div>
               </div>
               <div class="event_container" v-show="attended_event_info.length>=1" v-for="event in attended_event_info">
                 <div class="event_info_header">
                   <div class="event_info_header_left left"  @click="goEventDetail(event.id)" style="cursor: pointer">
-                    <!--TODO-->
-                    <img src="@/assets/images/event1.png">
+                    <img :src="attended_event_info.picture">
                   </div>
                   <!--文本内容-->
                   <div class="event_info_header_right left"  @click="goEventDetail(event.id)" style="cursor: pointer">
@@ -142,7 +145,7 @@
                       <!--日期-->
                       <div >
                         <i class="el-icon-date"></i>
-                        &nbsp;{{ event.startTime | formatDateShowTime}} 至 {{ event.endTime | formatDateShowTime}}
+                        &nbsp;{{ event.startTime | formatDateShowTime}} {{$t('event.To')}}  {{ event.endTime | formatDateShowTime}}
                       </div>
                       <!--地点-->
                       <div >
@@ -153,16 +156,15 @@
                 </div>
               </div>
             </el-tab-pane>
-            <el-tab-pane :name="this.same_user+'2'"  label="可能喜欢的活动">
+            <el-tab-pane :name="this.same_user+'2'" :label="$t('event.RecommendedEvents')">
               <div style="margin-top: 30px"></div>
               <div v-show="preferred_event_info.length<=0" class="empty_notification">>
-                很难猜到您的喜好呢，再多看看吧
+                {{$t('event.noRecommend')}}
               </div>
               <div class="event_container" v-show="preferred_event_info.length>=1" v-for="event in preferred_event_info">
                 <div class="event_info_header">
                   <div class="event_info_header_left left">
-                    <!--TODO-->
-                    <img src="@/assets/images/event1.png" @click="goEventDetail(event.id)" style="cursor: pointer">
+                    <img :src="preferred_event_info.picture" @click="goEventDetail(event.id)" style="cursor: pointer">
                   </div>
                   <!--文本内容-->
                   <div class="event_info_header_right left" @click="goEventDetail(event.id)" style="cursor: pointer">
@@ -177,7 +179,7 @@
                       <!--日期-->
                       <div >
                         <i class="el-icon-date"></i>
-                        &nbsp;{{ event.startTime | formatDateShowTime}} 至 {{ event.endTime | formatDateShowTime}}
+                        &nbsp;{{ event.startTime | formatDateShowTime}} {{$t('event.To')}} {{ event.endTime | formatDateShowTime}}
                       </div>
                       <!--地点-->
                       <div >
@@ -193,20 +195,19 @@
         <!--未登录-->
         <div v-show="!isLogin" class="events_related" style="margin-top: 30px">
           <el-tabs type="border-card">
-            <el-tab-pane label="发布的活动" >
+            <el-tab-pane :label="$t('event.PublishedEvents')">
 
               <div style="margin-top: 30px"></div>
               <div v-show="event_info.length<=1" class="empty_notification">
-                <div>您还没有发布活动</div>
+                <div>{{$t('event.noPostedEvent')}}</div>
                 <div style="margin-top: 30px">
-                  <el-button type="primary" plain @click="goPublishEvents">发布活动</el-button>
+                  <el-button type="primary" plain @click="goPublishEvents"> {{$t('home.publishEvents')}}</el-button>
                 </div>
               </div>
               <div class="event_container" v-show="event_info.length>=1" v-for="event in event_info">
                 <div class="event_info_header">
                   <div class="event_info_header_left left" @click="goEventDetail(event.id)" style="cursor: pointer">
-                    <!--TODO-->
-                    <img src="@/assets/images/event1.png">
+                    <img :src="event_info.picture">
                   </div>
                   <!--文本内容-->
                   <div class="event_info_header_right left" @click="goEventDetail(event.id)" style="cursor: pointer">
@@ -222,7 +223,7 @@
                       <!--日期-->
                       <div >
                         <i class="el-icon-date"></i>
-                        &nbsp;{{ event.startTime | formatDateShowTime}} 至 {{ event.endTime | formatDateShowTime}}
+                        &nbsp;{{ event.startTime | formatDateShowTime}} {{$t('event.To')}} {{ event.endTime | formatDateShowTime}}
                       </div>
                       <!--地点-->
                       <div >
@@ -241,6 +242,8 @@
 </template>
 
 <script>
+import i18n from "@/lang";
+
 import NavigationBar from '@/components/NavigationBar.vue'
 import {follow} from "@/api/account";
 import {removeFollow} from "@/api/account";
@@ -429,9 +432,9 @@ export default {
     },
 
     deleteEvents(eventID){
-      this.$confirm('此操作将永久删除该活动, 是否继续?', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+      this.$confirm( i18n.t('event.deleteEvent') , i18n.t('event.hint'), {
+        confirmButtonText: i18n.t('event.confirm'),
+        cancelButtonText:  i18n.t('event.cancel'),
         type: 'warning'
       }).then(() => {
         //删除活动
@@ -439,7 +442,6 @@ export default {
           id:eventID
         }).then(res => {
           if (res.code == 0) {
-            console.log("删除成功")
             location.reload();
           }
           else {
@@ -449,12 +451,12 @@ export default {
         })
         this.$message({
           type: 'success',
-          message: '删除成功!'
+          message: i18n.t('event.Deleted')
         });
       }).catch(() => {
         this.$message({
           type: 'info',
-          message: '已取消删除'
+          message: i18n.t('event.CancelDeletion')
         });
       });
 
