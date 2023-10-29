@@ -21,7 +21,7 @@ spring:
       maximum-pool-size: 10
       idle-timeout: 60000
   session:
-    timeout: 259200
+    timeout: 12h
   servlet:
     multipart:
       max-file-size: -1
@@ -46,7 +46,7 @@ server:
         name: SESSION
         max-age: -1
       session:
-        timeout: 259200
+        timeout: 12h
 
 google:
   maps:
