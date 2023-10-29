@@ -18,6 +18,13 @@ import i18n from './lang'
 import './assets/style/global.css'
 
 router.beforeEach((to, from, next) => {
+    /*如果访问登陆页面，则记录路由*/
+    if (to.name == 'login' && from.name !== 'login') {
+        // 如果访问的不是登录页面，则保存当前路由
+        store.commit('$_setRedirectRoute', from.fullPath)
+    }
+
+    /*如果访问的是需要登陆的页面，则记录路由*/
     if (to.matched.some(record => record.meta.requiresAuth)) {
         if (!Cookies.get('userToken')) {
             // 用户未登录，将当前路由保存下来
