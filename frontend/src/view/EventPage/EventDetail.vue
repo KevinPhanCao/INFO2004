@@ -275,7 +275,7 @@ export default {
           this.statistics.sexual.xAxis=[ i18n.t('event.Male'),i18n.t('event.Female'),i18n.t('event.Unkonwn')]
           this.statistics.sexual.data=[
             {
-              value: res.data[3],
+              value: res.data[1],
               // 设置单个柱子的样式
               itemStyle: {
                 color: '#ff4760',
@@ -284,7 +284,7 @@ export default {
                 opacity: 0.5
               }
             },{
-              value: res.data[1],
+              value: res.data[0],
               // 设置单个柱子的样式
               itemStyle: {
                 color: '#1b2da7',
@@ -293,7 +293,7 @@ export default {
                 opacity: 0.5
               }
             },{
-              value: res.data[0],
+              value: res.data[2],
               // 设置单个柱子的样式
               itemStyle: {
                 color: '#939393',
