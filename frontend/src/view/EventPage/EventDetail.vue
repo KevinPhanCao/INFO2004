@@ -272,10 +272,10 @@ export default {
         eventId:this.event_id
       }).then(res => {
         if (res.code == 0) {
-          this.statistics.sexual.xAxis=['男','女']
+          this.statistics.sexual.xAxis=['男','女','未知']
           this.statistics.sexual.data=[
             {
-              value: res.data[1],
+              value: res.data[3],
               // 设置单个柱子的样式
               itemStyle: {
                 color: '#ff4760',
@@ -284,11 +284,20 @@ export default {
                 opacity: 0.5
               }
             },{
-              value: res.data[0],
+              value: res.data[1],
               // 设置单个柱子的样式
               itemStyle: {
                 color: '#1b2da7',
                 shadowColor: '#1b2da7',
+                borderType: 'dashed',
+                opacity: 0.5
+              }
+            },{
+              value: res.data[0],
+              // 设置单个柱子的样式
+              itemStyle: {
+                color: '#939393',
+                shadowColor: '#939393',
                 borderType: 'dashed',
                 opacity: 0.5
               }
@@ -507,7 +516,7 @@ export default {
 .statistics_container{
   width: 100%;
   margin-top: 20px;
-  max-height: 60vh;
+  max-height: 65vh;
   overflow: hidden;
 }
 
