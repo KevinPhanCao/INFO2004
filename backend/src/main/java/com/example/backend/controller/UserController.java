@@ -53,7 +53,7 @@ public class UserController {
             throw new BackendException(ErrorEnum.ERROR, "Email is already in use");
         }
         if (user.getAvatar() == null || user.getAvatar().isEmpty()) {
-            user.setAvatar("default_avatar.png");
+            user.setAvatar("http://localhost:8080/AvatarUploads/default_avatar.png");
         }
         user = userService.signup(user);
         UserIdResponseVO responseVO = new UserIdResponseVO();
