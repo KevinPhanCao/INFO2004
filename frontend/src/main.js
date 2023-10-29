@@ -19,6 +19,15 @@ import i18n from './lang'
 
 import './assets/style/global.css'
 
+import VueQuillEditor from 'vue-quill-editor'
+
+// 引入 Quill 的 CSS 样式
+import 'quill/dist/quill.core.css'
+import 'quill/dist/quill.snow.css'
+import 'quill/dist/quill.bubble.css'
+
+// 使用 Vue.use() 注册为全局组件
+Vue.use(VueQuillEditor)
 router.beforeEach((to, from, next) => {
     /*如果访问登陆页面，则记录路由*/
     if (to.name == 'login' && from.name !== 'login') {

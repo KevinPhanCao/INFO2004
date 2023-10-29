@@ -11,5 +11,9 @@ public class WebConfig implements WebMvcConfigurer {
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         registry.addResourceHandler("/AvatarUploads/**")
                 .addResourceLocations("file:backend/src/main/resources/public/AvatarUploads/");
+        registry.addResourceHandler("/EventCoverUploads/**")
+                .addResourceLocations("file:backend/src/main/resources/public/EventCoverUploads/");
     }
+
+
 }
