@@ -37,7 +37,7 @@
           <div v-for="event in events" class="TrendingEvents_item card" @click="goEventDetail(event.id)">
             <!--图片-->
             <div class="TrendingEvents_item_img">
-              <img src="@/assets/images/event1.png">
+              <img :src="event.picture">
             </div>
             <!--标题-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">{{event.name}}</div>
@@ -123,7 +123,7 @@
 
           </div>
           <!--机构认证-->
-          <div class="publish_events_guide_article card left">
+          <div class="publish_events_guide_article card left" @click="goOrgIdentity">
             <!--图片-->
             <div class="publish_events_guide_article_img">
               <img src="@/assets/images/HomePage/organization_identity.jpg">
@@ -289,6 +289,11 @@ export default {
     //跳到发布活动页面
     goPublishEvent(){
       this.$router.push('/publishEvent')
+    },
+
+    //跳到企业认证页面
+    goOrgIdentity(){
+      this.$router.push('/orgIdentity')
     }
   },
   filters:{

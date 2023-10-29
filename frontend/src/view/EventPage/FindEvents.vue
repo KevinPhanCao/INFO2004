@@ -36,8 +36,8 @@
               </div>
             </el-collapse-transition>
             <el-form-item>
-              <el-button  type="primary" @click="findEvents">Advanced Search</el-button>
-              <el-button  @click="resetForm('eventForm')">Reset</el-button>
+              <el-button  type="primary" @click="findEvents">{{$t('event.AdvancedSearch')}}</el-button>
+              <el-button  @click="resetForm('eventForm')">{{$t('event.reset')}}</el-button>
             </el-form-item>
           </el-form>
         <div @click="show3 = !show3" class="moreOption">
@@ -62,7 +62,7 @@
           <div v-for="(event,index) in events" :key="index" class="TrendingEvents_item card">
             <!--图片-->
             <div class="TrendingEvents_item_img" @click="goEventDetail(event.id)" style="cursor: pointer;">
-              <img src="@/assets/images/event1.png">
+              <img :src="event.picture">
             </div>
             <!--标题-->
             <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title" @click="goEventDetail(event.id)" style="cursor: pointer;">
@@ -85,7 +85,7 @@
             <!--发布者-->
             <div class="event_publisher" style="cursor: pointer;">
               <div class="left event_publisher_avatar" @click="goInformation(event.publisherId)">
-                <img src="@/assets/images/event1.png">
+                <img :src="event.publisherAvatar">
               </div>
               <div class="left event_publisher_name"  @click="goInformation(event.publisherId)">
                 {{event.publisherName}}

@@ -76,6 +76,10 @@ export default new Router({
             component: () => import('@/view/ANOPage/ANO.vue')
         },
         {
+            path: '/orgIdentity',
+            component: () => import('@/view/OrgIdentityPage/OrgIdentity.vue')
+        },
+        {
             path: '/map',
             component: () => import('@/view/Map.vue')
         },

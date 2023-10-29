@@ -37,8 +37,9 @@
         @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
         private Timestamp endTime;
         private String detail;
-        //private String picture;
+        private String picture;
         private MultipartFile pictureFile;
         private List<String> imageUrls;
+        private String richDescription;
     }
 

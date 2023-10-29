@@ -27,6 +27,9 @@
           <el-form-item :label="$t('event.eventLocation')" prop="location" :error="errorMsg.locationErrorMsg">
             <el-input v-model="form.location"></el-input>
           </el-form-item>
+          <el-form-item :label="$t('event.richDescription')" prop="richDescription">
+            <quill-editor v-model="form.richDescription"></quill-editor>
+          </el-form-item>
           <el-form-item :label="$t('event.descripition')" prop="description" :error="errorMsg.descriptionErrorMsg">
             <el-input
                 type="textarea"
@@ -37,14 +40,15 @@
             </el-input>
           </el-form-item>
           <el-form-item :label="$t('event.type')" prop="category" :error="errorMsg.categoryErrorMsg">
-            <el-radio v-for="(category,index) in categories" :key="index" v-model="form.category" :label="index">{{ category | capitalizeFirstLetter }}</el-radio>
+            <el-radio v-for="(category,index) in categories" :key="index" v-model="form.category" :label="index+1">{{ category | capitalizeFirstLetter }}</el-radio>
           </el-form-item>
           <el-form-item :label="$t('event.coverImage')" prop="cover">
             <el-upload
                 class="upload-demo"
                 drag
-                action="https://jsonplaceholder.typicode.com/posts/"
-                multiple>
+                action="http://localhost:8080/event/upload-cover"
+                multiple
+                :on-success="handleUploadSuccess">
               <i class="el-icon-upload"></i>
               <div class="el-upload__text">{{$t('event.dragFiles')}}<em>{{$t('event.upload')}}</em></div>
               <div class="el-upload__tip" slot="tip">{{$t('event.onlyJpg')}}</div>
@@ -74,7 +78,7 @@
           </el-form-item>
           <el-form-item>
             <el-button type="primary" @click="onSubmit('form')">{{$t('event.publish')}}</el-button>
-            <el-button>{{$t('event.reset')}}</el-button>
+            <el-button @click="resetForm('formRef')">{{$t('event.reset')}}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -83,11 +87,17 @@
 </template>
 
 <script>
+import axios from 'axios';
 import NavigationBar from '@/components/NavigationBar.vue';
 import i18n from '@/lang';
 import {getEventCategory} from "@/api/event";
 import {publishEvent, updateEvent,getEvents} from "@/api/event";
 import {capitalizeFirstLetter} from "@/utils/formantDate";
+
+import 'quill/dist/quill.core.css'
+import 'quill/dist/quill.snow.css'
+import 'quill/dist/quill.bubble.css'
+import { quillEditor  } from 'vue-quill-editor'
 
 export default {
   mounted() {
@@ -129,7 +139,8 @@ export default {
     }
   },
   components: {
-    NavigationBar
+    NavigationBar,
+    quillEditor
   },
   data(){
     return {
@@ -144,9 +155,10 @@ export default {
         description:'',
         category:'',
         location:'',
-        maxSize:100,
+        maxSize:1,
         tags:[],
         cover:'',
+        richDescription: '',
       },
       // 表单验证规则对象
       /*form validation rules*/
@@ -164,6 +176,11 @@ export default {
         description: [
           {
             required: true, message:i18n.t('event.descriptionRequire'), trigger: 'blur'
+          }
+        ],
+        location:[
+          {
+            required: true, message:i18n.t('event.locationRequire'), trigger: 'blur'
           }
         ],
         maxSize:[
@@ -187,17 +204,29 @@ export default {
     }
   },
   methods: {
+    handleUploadSuccess(response, file) {
+      console.log(response)
+      // 这里应该获取后端返回的图片URL，并存储到你的表单数据中
+      this.form.cover = response;
+
+    },
     /*登录验证
      *这里不止是对rules进行校验，后端校验的内容也会出现在这里 */
     /*Submit form event (interaction with backend)*/
     onSubmit(formName) {
+      // axios.post('http://localhost:8080/event/upload-richtxt', { richText: this.form.description }).then(response => {
+      //   this.form.description = response.data; // 设置经过处理的富文本
+      //   // 然后继续你的其他提交逻辑...
+      // }).catch(error => {
+      //   console.error("Error uploading rich text:", error);
+      // });
       this.$refs.formRef.validate((valid) => {
             //let password = encrypt(this.loginForm.password)
-            this.errorMsg.nameErrorMsg='',
-            this.errorMsg.timeErrorMsg = ''
-            this.errorMsg.descriptionErrorMsg=''
-            this.errorMsg.categoryErrorMsg=''
-            this.errorMsg.maxSizeErrorMsg=''
+            this.errorMsg.nameErrorMsg='';
+            this.errorMsg.timeErrorMsg = '';
+            this.errorMsg.descriptionErrorMsg='';
+            this.errorMsg.categoryErrorMsg='';
+            this.errorMsg.maxSizeErrorMsg='';
             if (valid) {
               console.log(this.form)
               if (this.$route.query.eventID){
@@ -212,13 +241,14 @@ export default {
                   categoryId:this.form.category,
                   keyword:this.form.tags.toString(),
                   allowedSize:this.form.maxSize,
-                  picture:this.form.cover
+                  picture:this.form.cover,
+                  detail:this.form.richDescription
                 }).then(res => {
                   if (res.code == 0) {
                     console.log(res.data)
                     //提示成功
-                    this.$alert('发布成功，下面将跳转到个人中心页', '发布成功', {
-                      confirmButtonText: '确定',
+                    this.$alert(i18n.t('event.publishSuccess'), i18n.t('event.hint'), {
+                      confirmButtonText: i18n.t('event.confirm'),
                       callback: action => {
                         /*去访问个人页面*/
                         this.$router.push({
@@ -231,12 +261,13 @@ export default {
                     });
 
                   } else {
-                    this.$alert('发布失败，请稍后再试', '发布失败', {
-                      confirmButtonText: '确定',
+                    this.$alert(i18n.t('event.publishFail'), i18n.t('event.hint'), {
+                      confirmButtonText: i18n.t('event.confirm'),
                     });
                   }
                 })
               }else{
+                console.log(this.form.cover)
                 //如果不是更新活动，就创建活动
                 publishEvent({
                   name:this.form.name,
@@ -247,13 +278,14 @@ export default {
                   categoryId:this.form.category,
                   keyword:this.form.tags.toString(),
                   allowedSize:this.form.maxSize,
-                  picture:this.form.cover
+                  picture:this.form.cover,
+                  detail:this.form.richDescription
                 }).then(res => {
                   if (res.code == 0) {
                     console.log(res.data)
                     //提示成功
-                    this.$alert('发布成功，下面将跳转到个人中心页', '发布成功', {
-                      confirmButtonText: '确定',
+                    this.$alert(i18n.t('event.publishSuccess'), i18n.t('event.hint'), {
+                      confirmButtonText: i18n.t('event.confirm'),
                       callback: action => {
                         /*去访问个人页面*/
                         this.$router.push({
@@ -266,8 +298,8 @@ export default {
                     });
 
                   } else {
-                    this.$alert('发布失败，请稍后再试', '发布失败', {
-                      confirmButtonText: '确定',
+                    this.$alert(i18n.t('event.publishFail'), i18n.t('event.hint'), {
+                      confirmButtonText: i18n.t('event.confirm'),
                     });
                   }
                 })
@@ -297,6 +329,9 @@ export default {
       }
       this.inputVisible = false;
       this.inputValue = '';
+    },
+    resetForm(formName) {
+      this.$refs[formName].resetFields();
     }
   }, filters:{
     capitalizeFirstLetter
