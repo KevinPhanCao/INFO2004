@@ -44,4 +44,5 @@ public class LoginController {
             throw new BackendException(ErrorEnum.SYSTEM_ERROR);
         }
     }
+
 }
