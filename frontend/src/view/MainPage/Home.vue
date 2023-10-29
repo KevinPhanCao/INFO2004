@@ -78,7 +78,7 @@
         <div class="latest_events_context left">
           <el-collapse v-model="activeName" accordion>
 
-            <el-collapse-item v-for="(category,index) in categories" :key="index" :title="category | upperCase" name="1">
+            <el-collapse-item v-for="(category,index) in categories" :key="index" :title="category | upperCase" :name="category">
               <div v-for="event in latestEvents[index]" class="latest_events_contexts_item">
                 <!--标题-->
                 <div class="TrendingEvents_item_txt TrendingEvents_item_txt_title">{{event.name}}</div>
@@ -211,7 +211,7 @@ export default {
       /*展示导航栏的内容*/
       show_full_func: false, //是否显示导航栏
       /*控制最新活动的*/
-      activeName: '1',
+      activeName: this.categories[0],
       /*推薦的内容*/
       trendingEvents:null,
       /*类别*/
