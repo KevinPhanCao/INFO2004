@@ -44,8 +44,8 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void signup(User user) {
-        userRepository.save(user);
+    public User signup(User user) {
+        return userRepository.save(user);
     }
 
     @Override
