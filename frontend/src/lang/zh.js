@@ -90,6 +90,8 @@ export default {
         passwordLackLetter:'密码必须包含至少一个字母',
         passwordNotMatch:'两次输入的密码不一致',
         requireFirstName:'必须填写名字',
+        mailExist:'该邮箱地址已被注册',
+        hasSendEmail:'秒',
 
         easterEgg:'你在干嘛？？'
     },

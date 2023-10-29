@@ -13,6 +13,7 @@ import javax.validation.Valid;
 import com.example.backend.controller.model.event.EventSearchRequest;
 import com.example.backend.controller.model.event.LatestEvent;
 import com.example.backend.entity.EventCategory;
+import com.example.backend.entity.Participation;
 import com.example.backend.exception.BackendException;
 import com.example.backend.exception.ErrorEnum;
 import com.example.backend.repository.CategoryRepository;
@@ -70,6 +71,8 @@ public class EventController {
     private EventRepository eventRepository;
     @Autowired
     private ParticipationService participationService;
+    @Autowired
+    private ParticipationRepository participationRepository;
 
     //暂时无用
     @GetMapping("/events")
@@ -109,7 +112,10 @@ public class EventController {
                         responseVO.setPublisherId(event.getUser().getOrganization().getId());
                     }
                     responseVO.setPublisherAvatar(event.getUser().getAvatar());
-
+                    if(event.getEndTime().isBefore(LocalDateTime.now()))
+                        responseVO.setValid(false);
+                    else
+                        responseVO.setValid(true);
                     return responseVO;
                 })
                 .orElseThrow(() -> new BackendException(ErrorEnum.ERROR, "no such event"));
@@ -119,6 +125,10 @@ public class EventController {
     * */
     @PostMapping("/events")
     public ResponseEntity<EventResponseVO> createEvent(@Parameter(hidden = true) User user, @Valid @RequestBody EventRequestVO requestVO) {
+        if(user.getUser().getOrganization()!=null){
+            if(eventRepository.findAllByUser_Id(user.getUser().getId()).size()>2)
+                throw new BackendException(ErrorEnum.ERROR,"individual can only publish one activity");
+        }
         Event event = new Event();
         BeanUtils.copyProperties(requestVO, event);
         String descriptionWithImages = requestVO.getDescription();
@@ -366,10 +376,42 @@ public class EventController {
     * 根据发布者获取活动信息
     * */
     @GetMapping("/byPublisher")
-    public List<EventResponseVO> getByPulisher(Long publisherId){
+    public List<EventResponseVO> getByPublisher(Long publisherId){
         List<Event> allByUser_id = eventRepository.findAllByUser_Id(publisherId);
         List<EventResponseVO> res  = new ArrayList<>();
         for(Event event: allByUser_id){
+            EventResponseVO eventResponseVO = new EventResponseVO();
+            BeanUtils.copyProperties(event,eventResponseVO);
+            if(event.getCategory()!=null)
+                eventResponseVO.setCategoryName(event.getCategory().getName());
+            eventResponseVO.setNumParticipation(event.getParticipations().size());
+            //个人发布的
+            if(event.getUser().getOrganization()==null){
+                eventResponseVO.setPublisherName(event.getUser().getFirstName()+" "+event.getUser().getLastName());
+                eventResponseVO.setPublisherId(event.getUser().getId());
+            }
+            else {//组织发布
+                eventResponseVO.setPublisherName(event.getUser().getOrganization().getName());
+                eventResponseVO.setPublisherId(event.getUser().getOrganization().getId());
+            }
+            eventResponseVO.setPublisherAvatar(event.getUser().getAvatar());
+            res.add(eventResponseVO);
+        }
+        return res;
+    }
+
+
+    @GetMapping("/myParticipate")
+    public List<EventResponseVO> getMyParticipate(@Parameter(hidden = true) User user){
+        List<Participation> allByUser_id = participationRepository.findAllByUser_Id(user.getUser().getId());
+        List<Event> events = new ArrayList<>();
+        for(Participation participation: allByUser_id){
+            Optional<Event> byId = eventRepository.findById(participation.getEvent().getId());
+            if (byId.isPresent())
+                events.add(byId.get());
+        }
+        List<EventResponseVO> res = new ArrayList<>();
+        for(Event event: events){
             EventResponseVO eventResponseVO = new EventResponseVO();
             BeanUtils.copyProperties(event,eventResponseVO);
             if(event.getCategory()!=null)

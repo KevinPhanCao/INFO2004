@@ -91,10 +91,10 @@ public class UserController {
                 responseV0.setOrg_name(user.getOrganization().getName());
                 responseV0.setOrg_address(user.getOrganization().getAddress());
                 responseV0.setOrg_phone(user.getOrganization().getPhone());
-                responseV0.setIndividual(true);
+                responseV0.setIndividual(false);
             }
             else
-                responseV0.setIndividual(false);
+                responseV0.setIndividual(true);
             return responseV0;
         }
         else
