@@ -32,8 +32,8 @@
                 </div>
                  <!--性别-->
                 <div class="left">
-                  <i class="el-icon-male sexual" v-show="user_info.sexual==1" style="color: #2865ee"></i>
-                  <i class="el-icon-female sexual" v-show="user_info.sexual==0" style="color: #ec467a"></i>
+                  <i class="el-icon-male sexual" v-show="user_info.sexual==2" style="color: #2865ee"></i>
+                  <i class="el-icon-female sexual" v-show="user_info.sexual==1" style="color: #ec467a"></i>
                 </div>
 
               </h3>
@@ -51,6 +51,7 @@
             </div>
 
             <div class="follow_info">
+              <div style="clear: both;"></div>
               <span>被关注量:</span>
               <span style="margin-left: 2px">{{ follow_info.followednum }}</span>
               <span v-show="!isLogin">
