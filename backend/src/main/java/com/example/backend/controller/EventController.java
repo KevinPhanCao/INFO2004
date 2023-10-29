@@ -125,6 +125,10 @@ public class EventController {
     * */
     @PostMapping("/events")
     public ResponseEntity<EventResponseVO> createEvent(@Parameter(hidden = true) User user, @Valid @RequestBody EventRequestVO requestVO) {
+        if(user.getUser().getOrganization()!=null){
+            if(eventRepository.findAllByUser_Id(user.getUser().getId()).size()>2)
+                throw new BackendException(ErrorEnum.ERROR,"individual can only publish one activity");
+        }
         Event event = new Event();
         BeanUtils.copyProperties(requestVO, event);
         String descriptionWithImages = requestVO.getDescription();
