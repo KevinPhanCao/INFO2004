@@ -90,6 +90,14 @@ export default new Router({
         {
             path: '/avatar',
             component: () => import('@/view/AvatarUploadPage.vue')
-        }
+        },
+        {
+            path: '/schedule',
+            component: () => import('@/view/ActivityPage/ActivityTime.vue')
+        },
+        {
+            path: '/trends',
+            component: () => import('@/view/ActivityPage/ActivityTrends.vue')
+        },
     ]
 })

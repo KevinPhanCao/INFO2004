@@ -22,7 +22,15 @@
         </el-menu>
       </el-aside>
       <!--Main -->
-      <el-main>text
+      <el-main>
+        <el-table :data="tableData">
+          <el-table-column prop="date" label="Date" width="140">
+          </el-table-column>
+          <el-table-column prop="name" label="Name" width="120">
+          </el-table-column>
+          <el-table-column prop="address" label="Address">
+          </el-table-column>
+        </el-table>
       </el-main>
     </el-container>
   </div>
@@ -30,19 +38,27 @@
 
 <script>
 
-import i18n from '@/lang'
+import i18n from '@/lang';
 import NavigationBar from "../../components/NavigationBar";
+import axios from 'axios';
 
 export default {
   data() {
+    const item = {
+      date: '2016-05-02',
+      name: 'Tom',
+      address: 'No. 189, Grove St, Los Angeles'
+    };
     return {
-      show_extra_func: true,
+      tableData: Array(20).fill(item)
     }
   },
-  components: {
-    NavigationBar
-  },
+  show_full_func: true,
+  editingNotification: null,
 
+  components: {
+    NavigationBar,
+  },
   methods: {
     changeLang(lang) {
       this.$store.commit('$_setLang', lang)
@@ -51,14 +67,14 @@ export default {
     goActivity() {
       this.$router.push('/activity')
     },
-    goMessage() {
-      this.$router.push('/onlineChat')
-    },
     goProfile() {
       this.$router.push('/profile')
     },
+    goMessage() {
+      this.$router.push('/onlineChat')
+    },
   }
-}
+};
 </script>
 
 <style lang="scss" scoped>
