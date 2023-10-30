@@ -48,7 +48,7 @@ export default new Router({
             path: '/findEvents',
             component: () => import('@/view/EventPage/FindEvents.vue')
         },{
-            path: '/',
+            path: '/publishEvent',
             component: () => import('@/view/EventPage/PublishEvent.vue'),
             meta: { requiresAuth: true }
         },

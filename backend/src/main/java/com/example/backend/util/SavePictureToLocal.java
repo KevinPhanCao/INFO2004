@@ -117,7 +117,7 @@ public class SavePictureToLocal {
         Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
 
         // Return the path or URL. Here we return the relative path, but with forward slashes.
-        return "http://localhost:8080/EventUploads/" + newFileName;
+        return "http://localhost:8080/EventCoverUploads/" + newFileName;
 
     }
     public static String saveFileToStorage(MultipartFile file, String originalFileName) throws IOException {
