@@ -418,7 +418,7 @@ public class EventController {
 
     @GetMapping("/myParticipate")
     public List<EventResponseVO> getMyParticipate(@Parameter(hidden = true) User user){
-        List<Participation> allByUser_id = participationRepository.findAllByEvent_IdOrderByEvent_IdDesc(user.getUser().getId());
+        List<Participation> allByUser_id = participationRepository.findAllByUser_Id(user.getUser().getId());
         List<Event> events = new ArrayList<>();
         for(Participation participation: allByUser_id){
             Optional<Event> byId = eventRepository.findById(participation.getEvent().getId());
