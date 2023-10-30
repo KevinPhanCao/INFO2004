@@ -357,4 +357,8 @@ export default {
 /deep/.ql-blank{
   min-height: 400px;
 }
+
+/deep/.ql-editor{
+  min-height: 400px;
+}
 </style>
