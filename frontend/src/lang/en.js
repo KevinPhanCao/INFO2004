@@ -51,7 +51,7 @@ export default {
         save: 'Save',
         cancel: 'Cancel',
         notification: 'Notification',
-        edit: 'Edit',
+        edit: 'Profile',
         activity: 'Activity',
         chat: 'Chat',
         text: 'Edit Profile',
