@@ -59,8 +59,8 @@
                 </div>
               </div>
             </div>
-            <div class="event_info_detail card">
-                富文本区域
+            <div class="event_info_detail">
+              <div v-html="event.richText"></div>
             </div>
           </el-tab-pane>
           <el-tab-pane :label="$t('event.statistics')" name="statistics" >
@@ -129,6 +129,7 @@ export default {
         this.event.publisher_id=res.data.publisherId
         this.event.nowNum=res.data.numParticipation
         this.event.maxNum=res.data.allowedSize
+        this.event.richText=res.data.detail
       } else {
         console.log('fail')
         console.log(res)
@@ -182,6 +183,7 @@ export default {
         participated:false, //是否参加了
         nowNum:'', //现在的人数
         maxNum:'', //最多有多少人
+        richText:''
       },
       statistics:{
         age: {
@@ -435,7 +437,6 @@ export default {
 
 .empty_notification{
   height: 100px;
-  color: #525252;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -470,7 +471,6 @@ export default {
   width: 95%;
   margin-left: 2px;
   min-height: 300px;
-  background-color: #dbd9d9;
   margin-top: 20px;
 }
 

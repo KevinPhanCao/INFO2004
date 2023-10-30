@@ -18,6 +18,7 @@
                 :range-separator="$t('event.to')"
                 :start-placeholder="$t('event.startTime')"
                 :end-placeholder="$t('event.endTime')"
+
                 align="right">
             </el-date-picker>
           </el-form-item>
