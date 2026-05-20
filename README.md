@@ -3,7 +3,7 @@
 ## How to use github:
 
 ### 0.clone:
-`git clone https://github.sydney.edu.au/jyon5793/ELEC5619_Group52_Assignment2.git`
+`git clone [https://github.com/KevinPhanCao/INFO2004.git]`
 
 ### 0.set account
 ```
