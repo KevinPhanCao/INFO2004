@@ -1,4 +1,4 @@
-# ELEC5619_Group52_Assignment2
+# INFO2004_Group1_Assessment
 
 ## How to use github:
 
