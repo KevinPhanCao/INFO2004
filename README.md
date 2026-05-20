@@ -7,7 +7,7 @@
 
 ### 0.set account
 ```
-git config --global user.email "your Unikey@uni.sydney.edu.au"
+git config --global user.email "your Unikey@student.westernsydney.edu.au"
 git config --global user.name "your name"
 ```
 
